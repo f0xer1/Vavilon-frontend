@@ -14,7 +14,7 @@ export function AddItemButtons({ blockId }: { blockId: string }) {
   return (
     <SimpleGrid cols={3} spacing="xs">
       {buttons.map(({ label, path }) => (
-        <Button key={path} variant="default" size="sm" px={4} onClick={() => navigate(path)}>
+        <Button key={path} variant="default" size="sm" px="xxs" onClick={() => navigate(path)}>
           {label}
         </Button>
       ))}

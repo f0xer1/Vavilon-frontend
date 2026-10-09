@@ -30,8 +30,8 @@ export function BlockRow({ info, today, onClick, showCourse = true, trailing }: 
   return (
     <Paper withBorder radius="md">
       <Group wrap="nowrap" gap="xs" pr={trailing ? 'xs' : 0}>
-        <UnstyledButton onClick={onClick} p="sm" style={{ flex: 1, minWidth: 0 }}>
-          <Stack gap={6}>
+        <UnstyledButton onClick={onClick} p="sm" flex={1} miw={0}>
+          <Stack gap="xxs">
             <Group justify="space-between" wrap="nowrap" gap="xs">
               <Text fw={600} truncate>
                 {info.block.title}

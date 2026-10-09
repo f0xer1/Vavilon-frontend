@@ -13,7 +13,7 @@ export function NoteSheet({ note, cloze }: { note: Item; cloze: ClozeRevealState
 
   return (
     <div className={`${deckClasses.surface} ${classes.sheet}`} data-swipeable={cloze.allShown}>
-      <Group gap={6} className={classes.label}>
+      <Group gap="xxs" className={classes.label}>
         <IconNotes size={16} />
         <Text size="xs" fw={700} tt="uppercase">
           {t.session.note.label}

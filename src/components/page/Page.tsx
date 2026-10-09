@@ -31,7 +31,7 @@ export function Page({ title, backTo, actions, children }: PageProps) {
         <Title order={3} className={classes.title} lineClamp={1}>
           {title}
         </Title>
-        {actions && <Group gap={4}>{actions}</Group>}
+        {actions && <Group gap="xxs">{actions}</Group>}
       </header>
       <Container size="sm" px="md" py="md">
         {children}

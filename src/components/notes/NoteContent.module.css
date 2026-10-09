@@ -1,5 +1,5 @@
 .note {
-  line-height: 1.6;
+  line-height: var(--mantine-line-height-lg);
   overflow-wrap: anywhere;
 }
 
@@ -12,8 +12,8 @@
 }
 
 .note :global(.cloze) {
-  padding: 0 4px;
-  border-radius: 6px;
+  padding: 0 var(--mantine-spacing-xxs);
+  border-radius: var(--mantine-radius-sm);
   background: var(--mantine-color-yellow-light);
 }
 
@@ -25,12 +25,12 @@
   display: inline-block;
   max-width: 100%;
   min-width: 2.5em;
-  padding: 0 6px;
+  padding: 0 var(--mantine-spacing-xxs);
   vertical-align: bottom;
   border: 0;
-  border-radius: 6px;
+  border-radius: var(--mantine-radius-sm);
   font: inherit;
-  line-height: 1.45;
+  line-height: var(--mantine-line-height-sm);
   color: transparent;
   background: repeating-linear-gradient(
     -45deg,
@@ -51,7 +51,7 @@
 }
 
 .blank:focus-visible {
-  outline: 2px solid var(--mantine-color-blue-filled);
+  outline: 2px solid var(--mantine-primary-color-filled);
   outline-offset: 2px;
 }
 

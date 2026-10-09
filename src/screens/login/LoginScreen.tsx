@@ -1,5 +1,6 @@
 import {
   Alert,
+  Box,
   Button,
   Center,
   Image,
@@ -55,8 +56,10 @@ export function LoginScreen() {
 
   return (
     <Center mih="100dvh" p="md">
-      <form
-        style={{ width: '100%', maxWidth: 360 }}
+      <Box
+        component="form"
+        w="100%"
+        maw={360}
         onSubmit={(event) => {
           event.preventDefault();
           void submit();
@@ -91,7 +94,7 @@ export function LoginScreen() {
             {t.login.signIn}
           </Button>
         </Stack>
-      </form>
+      </Box>
     </Center>
   );
 }

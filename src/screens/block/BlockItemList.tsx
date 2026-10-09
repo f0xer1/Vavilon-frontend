@@ -1,4 +1,13 @@
-import { EmptyState, Group, Paper, Stack, Text, ThemeIcon, UnstyledButton } from '@mantine/core';
+import {
+  Box,
+  EmptyState,
+  Group,
+  Paper,
+  Stack,
+  Text,
+  ThemeIcon,
+  UnstyledButton,
+} from '@mantine/core';
 import { IconBell, IconCards, IconNotes } from '@tabler/icons-react';
 import { useNavigate } from 'react-router';
 import type { Item } from '../../db/types';
@@ -17,7 +26,7 @@ export function BlockItemList({ blockId, items }: { blockId: string; items: Item
     );
   }
   return (
-    <Stack gap={6}>
+    <Stack gap="xxs">
       <Text size="sm" c="dimmed">
         {t.common.counts.items(items.length)}
       </Text>
@@ -43,14 +52,14 @@ function ItemRow({ blockId, item }: { blockId: string; item: Item }) {
               <IconNotes size={14} />
             </ThemeIcon>
           )}
-          <div style={{ flex: 1, minWidth: 0 }}>
-            <Text fw={500} truncate>
+          <Box flex={1} miw={0}>
+            <Text fw={600} truncate>
               {item.front}
             </Text>
             <Text size="sm" c="dimmed" truncate>
               {plainPreview(item.back)}
             </Text>
-          </div>
+          </Box>
           {item.remindOn && <IconBell size={16} color="var(--mantine-primary-color-filled)" />}
         </Group>
       </UnstyledButton>

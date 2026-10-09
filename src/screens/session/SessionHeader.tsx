@@ -30,7 +30,7 @@ export function SessionHeader(props: SessionHeaderProps) {
   const { shown, total } = roundProgress(props.card.segment);
   return (
     <div className={classes.header}>
-      <Group justify="space-between" wrap="nowrap" mb={6}>
+      <Group justify="space-between" wrap="nowrap" mb="xxs">
         <Text size="sm" c="dimmed" truncate>
           {headerLabel(t, props)}
         </Text>

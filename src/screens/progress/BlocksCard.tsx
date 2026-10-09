@@ -32,7 +32,7 @@ export function BlocksCard({ counts, history, settings }: BlocksCardProps) {
           </Text>
         </Group>
         <Group gap="xs" align="baseline">
-          <Text fz={40} fw={800} lh={1} c="green">
+          <Text fz="h1" fw={700} lh="h1" c="green">
             {mastered}
           </Text>
           <Text fw={700}>{t.progress.blocks.masteredOf(total)}</Text>
@@ -61,7 +61,7 @@ export function BlocksCard({ counts, history, settings }: BlocksCardProps) {
             <ThemeIcon variant="light" color="green" radius="xl">
               <IconSeeding size={18} />
             </ThemeIcon>
-            <Stack gap={2}>
+            <Stack gap="xxs">
               <Text size="sm" fw={700}>
                 {t.progress.blocks.noMastered}
               </Text>

@@ -14,6 +14,7 @@ const iosFriendlySize = { defaultProps: { size: 'md' } };
 export const theme = createTheme({
   primaryColor: 'indigo',
   defaultRadius: 'md',
+  spacing: { xxs: 'calc(var(--mantine-spacing-xs) / 2)' },
   components: {
     Button: Button.extend(iosFriendlySize),
     TextInput: TextInput.extend(iosFriendlySize),

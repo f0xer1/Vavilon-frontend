@@ -1,4 +1,4 @@
-import { Group, Paper, SimpleGrid, Stack, Text, Title } from '@mantine/core';
+import { Box, Group, Paper, SimpleGrid, Stack, Text, Title } from '@mantine/core';
 import { useState } from 'react';
 import { useMessages } from '../../i18n/context';
 import type { Day } from '../../lib/day';
@@ -21,7 +21,7 @@ function Fact({ value, label, alert }: { value: string; label: string; alert?: b
       radius="md"
       bg={alert ? 'var(--mantine-color-red-light)' : 'var(--mantine-color-default-hover)'}
     >
-      <Text size="xl" fw={800} c={alert ? 'red' : undefined} lh={1.1}>
+      <Text size="xl" fw={700} c={alert ? 'red' : undefined}>
         {value}
       </Text>
       <Text size="xs" c="dimmed">
@@ -80,7 +80,7 @@ export function ActivityCard({ activity, setBack, onTimePct, firstDay, today }: 
               <span key={level} className={classes.cell} data-level={level} />
             ))}
             {t.progress.activity.more}
-            <span className={classes.cell} data-set-back="true" style={{ marginLeft: 6 }} />
+            <Box component="span" className={classes.cell} data-set-back="true" ml="xxs" />
             {t.progress.activity.resetKey}
           </span>
         </Group>
