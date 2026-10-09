@@ -1,0 +1,53 @@
+.sheet {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mantine-spacing-sm);
+  height: 100%;
+  padding: var(--mantine-spacing-lg);
+  overflow-y: auto;
+}
+
+.label {
+  color: var(--mantine-color-dimmed);
+}
+
+.title {
+  padding-bottom: var(--mantine-spacing-sm);
+  border-bottom: 1px solid var(--mantine-color-default-border);
+}
+
+.body {
+  position: relative;
+}
+
+.body > :first-child {
+  transition: filter 320ms ease-out;
+}
+
+.body[data-veiled="true"] > :first-child {
+  filter: blur(7px);
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.veil {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: var(--mantine-radius-md);
+  font: inherit;
+  font-weight: 600;
+  color: var(--mantine-color-text);
+  background: transparent;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .body > :first-child {
+    transition: none;
+  }
+}

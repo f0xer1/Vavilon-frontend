@@ -1,5 +1,6 @@
 import { CardSide } from '../CardSide';
 import type { CardFaces } from '../cardFaces';
+import deckClasses from '../deck/Deck.module.css';
 import classes from './SwipeCard.module.css';
 import { useOverflows } from './useOverflows';
 
@@ -15,7 +16,7 @@ function Face({ text, lang, shown, back }: FaceProps) {
   return (
     <div
       ref={ref}
-      className={back ? `${classes.face} ${classes.back}` : classes.face}
+      className={`${deckClasses.surface} ${classes.face} ${back ? classes.back : ''}`}
       data-scrollable={overflows}
       inert={!shown}
     >

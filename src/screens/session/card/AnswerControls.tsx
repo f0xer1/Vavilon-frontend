@@ -1,10 +1,10 @@
 import { ActionIcon, Button, Group } from '@mantine/core';
 import { IconArrowBackUp, IconCheck, IconX } from '@tabler/icons-react';
-import { useMessages } from '../../../../i18n/context';
-import type { RoundTally } from '../../../../lib/session';
-import classes from './SwipeCard.module.css';
+import { useMessages } from '../../../i18n/context';
+import type { RoundTally } from '../../../lib/session';
+import classes from './AnswerControls.module.css';
 
-interface SwipeControlsProps {
+interface AnswerControlsProps {
   tally: RoundTally;
   progress: number;
   onAnswer: (known: boolean) => void;
@@ -13,7 +13,7 @@ interface SwipeControlsProps {
 
 const emphasis = (amount: number) => ({ transform: `scale(${1 + 0.15 * Math.max(0, amount)})` });
 
-export function SwipeControls({ tally, progress, onAnswer, onUndo }: SwipeControlsProps) {
+export function AnswerControls({ tally, progress, onAnswer, onUndo }: AnswerControlsProps) {
   const t = useMessages();
   return (
     <Group justify="space-between" wrap="nowrap">

@@ -12,14 +12,59 @@
 }
 
 .note :global(.cloze) {
-  padding: 0 3px;
-  border-radius: 4px;
+  padding: 0 4px;
+  border-radius: 6px;
   background: var(--mantine-color-yellow-light);
 }
 
-.note[data-hidden] :global(.cloze) {
+.note[data-interactive] :global(.cloze) {
+  animation: reveal 320ms ease-out;
+}
+
+.blank {
+  display: inline-block;
+  max-width: 100%;
+  min-width: 2.5em;
+  padding: 0 6px;
+  vertical-align: bottom;
+  border: 0;
+  border-radius: 6px;
+  font: inherit;
+  line-height: 1.45;
   color: transparent;
-  background: var(--mantine-color-default-hover);
-  border-bottom: 2px solid var(--mantine-color-dimmed);
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--mantine-color-default-hover),
+    var(--mantine-color-default-hover) 6px,
+    var(--mantine-color-default-border) 6px,
+    var(--mantine-color-default-border) 8px
+  );
+  cursor: pointer;
   user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 120ms ease-out;
+}
+
+.blank:hover {
+  transform: translateY(-1px);
+}
+
+.blank:focus-visible {
+  outline: 2px solid var(--mantine-color-blue-filled);
+  outline-offset: 2px;
+}
+
+@keyframes reveal {
+  from {
+    color: transparent;
+    background: var(--mantine-color-default-hover);
+    transform: scale(0.9);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .note[data-interactive] :global(.cloze) {
+    animation: none;
+  }
 }

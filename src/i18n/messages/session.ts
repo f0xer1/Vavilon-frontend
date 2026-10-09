@@ -7,9 +7,14 @@ const en = {
   deletedItem: 'This item was deleted.',
   saveFailed: 'Couldn’t save the answer — try again',
   flip: {
-    showAnswer: 'Show answer',
     didntKnow: 'Didn’t know',
     knewIt: 'Knew it',
+  },
+  note: {
+    label: 'Note',
+    revealAll: 'Show all',
+    showText: 'Tap to show the text',
+    revealWord: 'Show the hidden word',
   },
   swipe: {
     hint: 'Tap the card to flip it. Swipe right if you know it, left if you don’t.',
@@ -45,9 +50,14 @@ const uk: typeof en = {
   deletedItem: 'Цей елемент видалено.',
   saveFailed: 'Не вдалося зберегти відповідь — спробуй ще раз',
   flip: {
-    showAnswer: 'Показати відповідь',
     didntKnow: 'Не знаю',
     knewIt: 'Знаю',
+  },
+  note: {
+    label: 'Нотатка',
+    revealAll: 'Показати все',
+    showText: 'Торкнись, щоб побачити текст',
+    revealWord: 'Показати сховане слово',
   },
   swipe: {
     hint: 'Торкнись картки, щоб перевернути. Свайп вправо — знаю, вліво — не знаю.',
@@ -83,9 +93,14 @@ const pl: typeof en = {
   deletedItem: 'Ten element został usunięty.',
   saveFailed: 'Nie udało się zapisać odpowiedzi — spróbuj ponownie',
   flip: {
-    showAnswer: 'Pokaż odpowiedź',
     didntKnow: 'Nie wiem',
     knewIt: 'Wiem',
+  },
+  note: {
+    label: 'Notatka',
+    revealAll: 'Pokaż wszystko',
+    showText: 'Stuknij, aby zobaczyć tekst',
+    revealWord: 'Pokaż ukryte słowo',
   },
   swipe: {
     hint: 'Stuknij fiszkę, aby ją odwrócić. Przesuń w prawo, jeśli wiesz, w lewo — jeśli nie.',
