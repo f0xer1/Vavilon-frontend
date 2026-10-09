@@ -1,0 +1,10 @@
+.tally {
+  min-width: 96px;
+  transition: transform 120ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tally {
+    transition-duration: 1ms;
+  }
+}

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { hasCloze, plainPreview, stripCloze } from './cloze';
+import { countCloze, hasCloze, plainPreview, stripCloze } from './cloze';
 
 describe('cloze', () => {
   it('detects hidden fragments', () => {
@@ -15,6 +15,18 @@ describe('cloze', () => {
 
   it('strips the markup but keeps the text', () => {
     expect(stripCloze('Ja {{mam}} {{psa}}')).toBe('Ja mam psa');
+  });
+});
+
+describe('countCloze', () => {
+  it('counts hidden fragments', () => {
+    expect(countCloze('ja {{mam}}, ty {{masz}}')).toBe(2);
+    expect(countCloze('bez luk')).toBe(0);
+  });
+
+  it('ignores fragments inside code, which stay visible', () => {
+    expect(countCloze('ja {{mam}} `{{kod}}`')).toBe(1);
+    expect(countCloze('```\n{{blok}}\n```\n- ty {{masz}}')).toBe(1);
   });
 });
 

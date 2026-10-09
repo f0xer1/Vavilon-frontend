@@ -3,6 +3,9 @@ import { useEffect, useEffectEvent } from 'react';
 const isTyping = (target: EventTarget | null) =>
   target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement;
 
+const isControl = (target: EventTarget | null) =>
+  target instanceof Element && target.closest('button, a, [role="button"]') !== null;
+
 interface CardShortcuts {
   onFlip?: () => void;
   onAnswer?: (correct: boolean) => void;
@@ -18,7 +21,7 @@ export function useCardShortcuts({ onFlip, onAnswer, onUndo }: CardShortcuts) {
       return;
     }
     if (event.repeat) return;
-    if (onFlip && (event.key === ' ' || event.key === 'Enter')) {
+    if (onFlip && (event.key === ' ' || event.key === 'Enter') && !isControl(event.target)) {
       event.preventDefault();
       onFlip();
     } else if (onAnswer && (event.key === 'ArrowLeft' || event.key === '1')) {

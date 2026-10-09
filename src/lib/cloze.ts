@@ -4,6 +4,12 @@ export function hasCloze(text: string): boolean {
   return new RegExp(CLOZE_PATTERN.source).test(text);
 }
 
+const MARKDOWN_CODE = /```[\s\S]*?```|`[^`\n]*`/g;
+
+export function countCloze(text: string): number {
+  return text.replace(MARKDOWN_CODE, '').match(CLOZE_PATTERN)?.length ?? 0;
+}
+
 export function stripCloze(text: string): string {
   return text.replace(CLOZE_PATTERN, '$1');
 }

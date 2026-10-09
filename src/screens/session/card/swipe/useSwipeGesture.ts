@@ -1,11 +1,6 @@
 import { type PointerEvent, useRef, useState } from 'react';
-import {
-  releasedSwipe,
-  releaseVelocity,
-  type SwipeDirection,
-  swipeProgress,
-  TAP_SLOP_PX,
-} from './swipeGesture';
+import type { AnswerDirection } from '../deck/answerDirection';
+import { releasedSwipe, releaseVelocity, swipeProgress, TAP_SLOP_PX } from './swipeGesture';
 
 interface Drag {
   pointerId: number;
@@ -21,7 +16,7 @@ interface Drag {
 interface SwipeGestureOptions {
   enabled: boolean;
   onTap: () => void;
-  onSwipe: (direction: SwipeDirection) => void;
+  onSwipe: (direction: AnswerDirection) => void;
 }
 
 const isInteractive = (target: EventTarget) =>

@@ -1,4 +1,4 @@
-export type SwipeDirection = 'left' | 'right';
+import type { AnswerDirection } from '../deck/answerDirection';
 
 export const TAP_SLOP_PX = 8;
 
@@ -7,15 +7,11 @@ const FLICK_MIN_DISTANCE_PX = 30;
 const FLICK_MIN_VELOCITY = 0.5;
 const VELOCITY_TTL_MS = 100;
 
-export const isKnown = (direction: SwipeDirection) => direction === 'right';
-
-export const directionOf = (known: boolean): SwipeDirection => (known ? 'right' : 'left');
-
 export function releasedSwipe(
   offset: number,
   velocity: number,
   width: number,
-): SwipeDirection | null {
+): AnswerDirection | null {
   const far = Math.abs(offset) >= width * COMMIT_DISTANCE_RATIO;
   const flicked =
     Math.abs(offset) >= FLICK_MIN_DISTANCE_PX &&

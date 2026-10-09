@@ -1,11 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import {
-  directionOf,
-  isKnown,
-  releasedSwipe,
-  releaseVelocity,
-  swipeProgress,
-} from './swipeGesture';
+import { releasedSwipe, releaseVelocity, swipeProgress } from './swipeGesture';
 
 const width = 300;
 
@@ -45,14 +39,5 @@ describe('swipeProgress', () => {
     expect(swipeProgress(-52.5, width)).toBeCloseTo(-0.5);
     expect(swipeProgress(400, width)).toBe(1);
     expect(swipeProgress(50, 0)).toBe(0);
-  });
-});
-
-describe('directions', () => {
-  it('maps right to known and left to missed', () => {
-    expect(isKnown('right')).toBe(true);
-    expect(isKnown('left')).toBe(false);
-    expect(directionOf(true)).toBe('right');
-    expect(directionOf(false)).toBe('left');
   });
 });

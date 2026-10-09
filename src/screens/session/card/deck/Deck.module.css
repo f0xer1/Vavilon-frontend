@@ -1,0 +1,46 @@
+.deck {
+  position: relative;
+  width: 100%;
+  height: clamp(260px, 52dvh, 520px);
+}
+
+.deck::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--mantine-radius-lg);
+  border: 1px solid var(--mantine-color-default-border);
+  background: var(--mantine-color-default);
+  transform: translateY(14px) scale(0.94);
+}
+
+.slot {
+  position: absolute;
+  inset: 0;
+  transition: transform 240ms ease-out;
+  animation: enter 200ms ease-out;
+}
+
+.slot[data-dragging="true"] {
+  transition: none;
+}
+
+.surface {
+  border-radius: var(--mantine-radius-lg);
+  border: 1px solid var(--mantine-color-default-border);
+  background: var(--mantine-color-body);
+  box-shadow: var(--mantine-shadow-md);
+}
+
+@keyframes enter {
+  from {
+    transform: translateY(14px) scale(0.94);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slot {
+    transition-duration: 1ms;
+    animation: none;
+  }
+}
