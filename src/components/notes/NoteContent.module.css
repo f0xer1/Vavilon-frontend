@@ -1,0 +1,25 @@
+.note {
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.note > :first-child {
+  margin-top: 0;
+}
+
+.note > :last-child {
+  margin-bottom: 0;
+}
+
+.note :global(.cloze) {
+  padding: 0 3px;
+  border-radius: 4px;
+  background: var(--mantine-color-yellow-light);
+}
+
+.note[data-hidden] :global(.cloze) {
+  color: transparent;
+  background: var(--mantine-color-default-hover);
+  border-bottom: 2px solid var(--mantine-color-dimmed);
+  user-select: none;
+}

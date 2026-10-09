@@ -1,0 +1,46 @@
+import { Button, Group, Stack, Text, Title } from '@mantine/core';
+import { IconPlayerPlay } from '@tabler/icons-react';
+import { BlockRow } from '../../components/blocks/BlockRow';
+import {
+  reviewAllRequest,
+  type StartRequest,
+  singleBlockRequest,
+} from '../../components/session/startRequests';
+import type { Day } from '../../lib/day';
+import type { BlockInfo } from '../../lib/overview';
+
+interface ReviewSectionProps {
+  blocks: BlockInfo[];
+  today: Day;
+  onStart: (request: StartRequest) => void;
+}
+
+export function ReviewSection({ blocks, today, onStart }: ReviewSectionProps) {
+  if (blocks.length === 0) return null;
+  const itemCount = blocks.reduce((total, info) => total + info.itemCount, 0);
+  return (
+    <Stack gap="xs">
+      <Group justify="space-between">
+        <Title order={4}>Повторити</Title>
+        <Text c="dimmed" size="sm">
+          {blocks.length} бл. · {itemCount} ел.
+        </Text>
+      </Group>
+      <Button
+        size="lg"
+        leftSection={<IconPlayerPlay size={20} />}
+        onClick={() => onStart(reviewAllRequest(blocks))}
+      >
+        Почати все
+      </Button>
+      {blocks.map((info) => (
+        <BlockRow
+          key={info.block.id}
+          info={info}
+          today={today}
+          onClick={() => onStart(singleBlockRequest(info))}
+        />
+      ))}
+    </Stack>
+  );
+}
