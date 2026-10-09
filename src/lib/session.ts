@@ -5,6 +5,11 @@ export type SessionDirection = 'forward' | 'backward' | 'mixed';
 export type SessionKind = 'blocks' | 'course' | 'reminders';
 export type Side = 'forward' | 'backward';
 
+export interface SessionPrefs {
+  mode: SessionMode;
+  direction: SessionDirection;
+}
+
 export interface Segment {
   blockId: string | null;
   itemIds: string[];

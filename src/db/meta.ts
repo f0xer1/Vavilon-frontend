@@ -1,5 +1,5 @@
 import type { LanguagePair } from '../lib/languages';
-import type { Session, SessionDirection, SessionMode } from '../lib/session';
+import type { Session } from '../lib/session';
 import { database } from './database';
 
 export interface Auth {
@@ -15,17 +15,11 @@ export interface SyncState {
   error: string | null;
 }
 
-export interface SessionPrefs {
-  mode: SessionMode;
-  direction: SessionDirection;
-}
-
 export interface MetaValues {
   auth: Auth;
   syncCursor: string | null;
   syncState: SyncState;
   activeSession: Session;
-  sessionPrefs: SessionPrefs;
   lastLanguagePair: LanguagePair;
   swipeHintSeen: boolean;
 }

@@ -146,6 +146,35 @@ describe('weekLoad', () => {
   });
 });
 
+describe('suggestedLevel', () => {
+  const perfectPass = (at: number, stage: number) =>
+    event('b', { at, stage, firstTryPct: 100, mode: 'flip', direction: 'forward' });
+  const levelOfBlock = (events: BlockEvent[]) =>
+    buildBlockInfos({
+      blocks: [block('b')],
+      courses: [],
+      items: [item('1', 'b')],
+      events,
+      today,
+      settings: DEFAULT_SETTINGS,
+    })[0]?.suggestedLevel;
+
+  it('follows the stage and climbs after two perfect passes', () => {
+    expect(levelOfBlock([])).toBe(1);
+    expect(levelOfBlock([perfectPass(1, 1)])).toBe(2);
+    expect(levelOfBlock([perfectPass(1, 1), perfectPass(2, 2)])).toBe(2);
+    expect(levelOfBlock([event('b', { at: 1, stage: 1 }), event('b', { at: 2, stage: 2 })])).toBe(
+      2,
+    );
+    expect(levelOfBlock([perfectPass(1, 3), perfectPass(2, 4)])).toBe(3);
+  });
+
+  it('starts over after a reset', () => {
+    const reset = event('b', { at: 3, type: 'reset', stage: 0, dueOn: null });
+    expect(levelOfBlock([perfectPass(1, 1), perfectPass(2, 2), reset])).toBe(1);
+  });
+});
+
 describe('streak', () => {
   const completedOn = (date: string, extra: Partial<BlockEvent> = {}) =>
     event('b', { date, at: Number(date.slice(-2)), dueOn: addDays(date, 1), ...extra });

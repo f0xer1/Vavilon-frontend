@@ -29,3 +29,15 @@ export function isCorrectAnswer(input: string, expected: string): boolean {
   const normalized = normalizeAnswer(input);
   return normalized !== '' && acceptedAnswers(expected).includes(normalized);
 }
+
+function firstVariant(expected: string): string {
+  return expected.split(VARIANT_SEPARATOR)[0]?.trim() || expected.trim();
+}
+
+export function maxHintLetters(expected: string): number {
+  return Math.max(1, Math.floor([...firstVariant(expected)].length / 2));
+}
+
+export function answerHint(expected: string, letters: number): string {
+  return [...firstVariant(expected)].slice(0, letters).join('');
+}

@@ -1,4 +1,5 @@
 import type { Day } from '../lib/day';
+import type { SessionPrefs } from '../lib/session';
 import {
   completeBlock,
   NEW_BLOCK_PROGRESS,
@@ -32,6 +33,7 @@ interface EventInput {
   counted: boolean;
   progress: Progress;
   firstTryPct?: number;
+  prefs?: SessionPrefs;
 }
 
 function blockEvent(input: EventInput): BlockEvent {
@@ -45,6 +47,7 @@ function blockEvent(input: EventInput): BlockEvent {
     stage: input.progress.stage,
     dueOn: input.progress.dueOn,
     firstTryPct: input.firstTryPct ?? null,
+    ...input.prefs,
     deletedAt: null,
     ...markChanged(),
   };
@@ -72,9 +75,14 @@ export async function addResetEvent(blockId: string, today: Day): Promise<void> 
   );
 }
 
+export interface CompletionInput {
+  blockId: string;
+  firstTryPct: number;
+  prefs: SessionPrefs;
+}
+
 export async function recordCompletion(
-  blockId: string,
-  firstTryPct: number,
+  { blockId, firstTryPct, prefs }: CompletionInput,
   today: Day,
   settings: SrsSettings,
 ): Promise<{ counted: boolean; next: Progress }> {
@@ -90,6 +98,7 @@ export async function recordCompletion(
         counted: result.counted,
         progress: result.next,
         firstTryPct,
+        prefs,
       }),
     );
     return result;
