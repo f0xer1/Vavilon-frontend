@@ -23,8 +23,8 @@ export function StreakCard({ streaks, summary, atRisk, firstDay, today }: Streak
           <ThemeIcon size={56} radius="xl" variant="light" color={atRisk ? 'gray' : 'orange'}>
             <IconFlame size={30} />
           </ThemeIcon>
-          <Stack gap={2} style={{ minWidth: 0 }}>
-            <Text fz={34} fw={800} lh={1}>
+          <Stack gap="xxs" miw={0}>
+            <Text fz="h1" fw={700} lh="h1">
               {streaks.current}{' '}
               <Text span fz="sm" fw={400} c="dimmed">
                 {t.progress.streak.dayStreak(streaks.current)}

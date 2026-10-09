@@ -34,7 +34,7 @@ export function BlockSummary({ info, today }: { info: BlockInfo; today: Day }) {
             </Text>
           </Group>
           {progress.dueOn && (
-            <Text size="sm" fw={500}>
+            <Text size="sm" fw={600}>
               {t.format.day(progress.dueOn)}
             </Text>
           )}

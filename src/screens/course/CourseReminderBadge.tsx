@@ -9,7 +9,7 @@ export function CourseReminderBadge({ course, today }: { course: Course; today: 
   const t = useMessages();
   if (!course.remindOn) return null;
   return (
-    <Group gap={4}>
+    <Group gap="xxs">
       <Badge
         size="lg"
         variant="light"

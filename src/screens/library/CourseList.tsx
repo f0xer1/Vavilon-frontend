@@ -1,4 +1,4 @@
-import { Group, Paper, Stack, Text, Title, UnstyledButton } from '@mantine/core';
+import { Box, Group, Paper, Stack, Text, Title, UnstyledButton } from '@mantine/core';
 import { IconChevronRight } from '@tabler/icons-react';
 import { useNavigate } from 'react-router';
 import type { Course } from '../../db/types';
@@ -16,14 +16,14 @@ export function CourseList({ courses, infos }: { courses: Course[]; infos: Block
         <Paper key={course.id} withBorder>
           <UnstyledButton w="100%" p="sm" onClick={() => navigate(`/library/courses/${course.id}`)}>
             <Group justify="space-between" wrap="nowrap">
-              <div style={{ minWidth: 0 }}>
+              <Box miw={0}>
                 <Text fw={600} truncate>
                   {course.title}
                 </Text>
                 <Text size="sm" c="dimmed">
                   {t.common.counts.blocks(blocksOfCourse(infos, course.id).length)}
                 </Text>
-              </div>
+              </Box>
               <IconChevronRight size={18} color="var(--mantine-color-dimmed)" />
             </Group>
           </UnstyledButton>

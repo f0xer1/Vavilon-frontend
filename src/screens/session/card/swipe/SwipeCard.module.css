@@ -52,11 +52,12 @@
 .stamp {
   position: absolute;
   top: var(--mantine-spacing-lg);
-  padding: 2px 10px;
+  padding: 0 var(--mantine-spacing-xs);
   border: 3px solid currentColor;
   border-radius: var(--mantine-radius-md);
-  font-size: 18px;
-  font-weight: 800;
+  font-size: var(--mantine-font-size-lg);
+  font-weight: var(--mantine-font-weight-bold);
+  line-height: var(--mantine-line-height-xs);
   text-transform: uppercase;
   pointer-events: none;
 }

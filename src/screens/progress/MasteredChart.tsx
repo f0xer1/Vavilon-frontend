@@ -4,7 +4,7 @@ import classes from './Progress.module.css';
 
 const WIDTH = 320;
 const HEIGHT = 120;
-const LEFT = 30;
+const LEFT = 36;
 const RIGHT = 8;
 const TOP = 8;
 const BOTTOM = 22;
@@ -48,7 +48,13 @@ export function MasteredChart({ points }: { points: WeeklyPoint[] }) {
             y1={y(tick)}
             y2={y(tick)}
           />
-          <text className={classes.axis} x={LEFT - 6} y={y(tick) + 3.5} textAnchor="end">
+          <text
+            className={classes.axis}
+            x={LEFT - 6}
+            y={y(tick)}
+            textAnchor="end"
+            dominantBaseline="central"
+          >
             {tick}
           </text>
         </g>

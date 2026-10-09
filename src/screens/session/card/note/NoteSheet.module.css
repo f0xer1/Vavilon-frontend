@@ -48,7 +48,7 @@
   border: 0;
   border-radius: var(--mantine-radius-md);
   font: inherit;
-  font-weight: 600;
+  font-weight: var(--mantine-font-weight-medium);
   color: var(--mantine-color-text);
   background: transparent;
   cursor: pointer;
