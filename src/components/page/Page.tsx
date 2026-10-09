@@ -17,12 +17,7 @@ export function Page({ title, backTo, actions, children }: PageProps) {
     <>
       <header className={classes.header}>
         {backTo && (
-          <ActionIcon
-            variant="subtle"
-            size="lg"
-            aria-label="Назад"
-            onClick={() => navigate(backTo)}
-          >
+          <ActionIcon variant="subtle" size="lg" aria-label="Back" onClick={() => navigate(backTo)}>
             <IconChevronLeft />
           </ActionIcon>
         )}

@@ -2,6 +2,7 @@ import { Group, Paper, Stack, Text, UnstyledButton } from '@mantine/core';
 import type { ReactNode } from 'react';
 import type { Day } from '../../lib/day';
 import type { BlockInfo } from '../../lib/overview';
+import { pluralize } from '../../lib/plural';
 import { StageDots } from './StageDots';
 import { StatusBadge } from './StatusBadge';
 
@@ -16,7 +17,7 @@ interface BlockRowProps {
 function blockDetails(info: BlockInfo, showCourse: boolean): string {
   return [
     showCourse ? info.course?.title : undefined,
-    `${info.itemCount} ел.`,
+    pluralize(info.itemCount, 'item'),
     info.lastFirstTryPct === null ? undefined : `${info.lastFirstTryPct}%`,
   ]
     .filter(Boolean)

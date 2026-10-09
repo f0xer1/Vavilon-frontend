@@ -21,12 +21,12 @@ export function ScheduleScreen() {
   const blocksWithItems = infos.filter((info) => info.itemCount > 0);
 
   return (
-    <Page title="Розклад">
+    <Page title="Schedule">
       {blocksWithItems.length === 0 ? (
         <EmptyState
           icon={<IconCalendarOff />}
-          title="Розклад порожній"
-          description="Блоки з'являться тут після того, як ти додаси в них елементи."
+          title="Schedule is empty"
+          description="Blocks show up here once you add items to them."
         />
       ) : (
         <Stack gap="lg">
@@ -53,7 +53,7 @@ export function ScheduleScreen() {
       <DateDialog
         opened={moving !== null}
         onClose={() => setMoving(null)}
-        title={moving ? `Перенести «${moving.block.title}»` : ''}
+        title={moving ? `Reschedule “${moving.block.title}”` : ''}
         today={today}
         initial={moving?.progress.dueOn ?? null}
         onSave={(day) => {

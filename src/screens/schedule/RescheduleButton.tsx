@@ -7,7 +7,7 @@ export function RescheduleButton({ info, onClick }: { info: BlockInfo; onClick: 
   if (info.progress.stage === 0) return null;
   return (
     <Stack gap={0} align="center">
-      <ActionIcon variant="subtle" size="lg" aria-label="Перенести" onClick={onClick}>
+      <ActionIcon variant="subtle" size="lg" aria-label="Reschedule" onClick={onClick}>
         <IconCalendarEvent size={20} />
       </ActionIcon>
       {info.progress.dueOn && (

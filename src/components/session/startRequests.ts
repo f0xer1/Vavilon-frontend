@@ -25,7 +25,7 @@ export function singleBlockRequest(info: BlockInfo, hint?: string): StartRequest
 export function reviewAllRequest(blocks: BlockInfo[]): StartRequest {
   return {
     kind: 'blocks',
-    title: 'Усі повторення на сьогодні',
+    title: 'All reviews for today',
     blockIds: blocks.map((info) => info.block.id),
     languagePair: commonLanguagePair(blocks),
   };
@@ -39,10 +39,10 @@ export function courseRequest(course: Course, infos: BlockInfo[]): StartRequest 
     courseId: course.id,
     blockIds: blocks.map((info) => info.block.id),
     languagePair: commonLanguagePair(blocks),
-    hint: 'Блоки йдуть по черзі. У розклад зараховуються лише ті, що на повторенні сьогодні.',
+    hint: 'Blocks go one by one. Only blocks due today count toward the schedule.',
   };
 }
 
 export function remindersRequest(): StartRequest {
-  return { kind: 'reminders', title: 'Нагадування', blockIds: [], languagePair: null };
+  return { kind: 'reminders', title: 'Reminders', blockIds: [], languagePair: null };
 }

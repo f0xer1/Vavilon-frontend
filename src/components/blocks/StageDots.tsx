@@ -6,7 +6,7 @@ const DOT_SIZE = 7;
 export function StageDots({ stage }: { stage: number }) {
   const extraStages = stage - DOT_STAGES.length;
   return (
-    <Group gap={3} wrap="nowrap" aria-label={`Етап ${stage}`}>
+    <Group gap={3} wrap="nowrap" aria-label={`Stage ${stage}`}>
       {DOT_STAGES.map((dotStage) => (
         <span
           key={dotStage}

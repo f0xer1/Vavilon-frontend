@@ -5,9 +5,9 @@ export function AddItemButtons({ blockId }: { blockId: string }) {
   const navigate = useNavigate();
   const blockPath = `/library/blocks/${blockId}`;
   const buttons = [
-    { label: '+ Картка', path: `${blockPath}/items/new?kind=card` },
-    { label: '+ Нотатка', path: `${blockPath}/items/new?kind=note` },
-    { label: '+ Список', path: `${blockPath}/import` },
+    { label: '+ Card', path: `${blockPath}/items/new?kind=card` },
+    { label: '+ Note', path: `${blockPath}/items/new?kind=note` },
+    { label: '+ List', path: `${blockPath}/import` },
   ];
   return (
     <SimpleGrid cols={3} spacing="xs">

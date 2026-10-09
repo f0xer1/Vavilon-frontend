@@ -32,10 +32,10 @@ describe('isCorrectAnswer', () => {
   });
 
   it('accepts any of the listed variants', () => {
-    expect(isCorrectAnswer('собака', 'пес, собака')).toBe(true);
-    expect(isCorrectAnswer('пес', 'пес; собака')).toBe(true);
-    expect(isCorrectAnswer('собака', 'пес / собака')).toBe(true);
-    expect(isCorrectAnswer('пес, собака', 'пес, собака')).toBe(true);
+    expect(isCorrectAnswer('dog', 'hound, dog')).toBe(true);
+    expect(isCorrectAnswer('hound', 'hound; dog')).toBe(true);
+    expect(isCorrectAnswer('dog', 'hound / dog')).toBe(true);
+    expect(isCorrectAnswer('hound, dog', 'hound, dog')).toBe(true);
   });
 
   it('accepts answers with or without parenthesized parts', () => {

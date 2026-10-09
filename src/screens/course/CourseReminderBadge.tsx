@@ -15,12 +15,12 @@ export function CourseReminderBadge({ course, today }: { course: Course; today: 
         rightSection={
           <CloseButton
             size="xs"
-            aria-label="Прибрати нагадування"
+            aria-label="Remove reminder"
             onClick={() => void setCourseReminder(course.id, null)}
           />
         }
       >
-        Нагадування: {relativeDay(course.remindOn, today)}
+        Reminder: {relativeDay(course.remindOn, today)}
       </Badge>
     </Group>
   );

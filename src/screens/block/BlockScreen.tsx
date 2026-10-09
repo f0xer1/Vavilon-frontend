@@ -65,7 +65,7 @@ export function BlockScreen() {
       <DateDialog
         opened={rescheduling}
         onClose={() => setRescheduling(false)}
-        title="Перенести повторення"
+        title="Reschedule review"
         today={today}
         initial={progress.dueOn}
         onSave={(day) => {

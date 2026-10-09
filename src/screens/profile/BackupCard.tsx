@@ -3,17 +3,17 @@ import { notifications } from '@mantine/notifications';
 import { IconDownload, IconUpload } from '@tabler/icons-react';
 import { exportBackup, InvalidBackupError, importBackup } from '../../db/backup';
 import { useToday } from '../../db/hooks';
+import { pluralize } from '../../lib/plural';
 import { shareOrDownload } from './shareFile';
 
 async function importFile(file: File | null) {
   if (!file) return;
   try {
     const { imported, skipped } = await importBackup(JSON.parse(await file.text()));
-    const skippedNote = skipped > 0 ? `, пропущено (новіші вже є): ${skipped}` : '';
-    notifications.show({ message: `Імпортовано записів: ${imported}${skippedNote}` });
+    const skippedNote = skipped > 0 ? `, ${skipped} skipped (newer ones already exist)` : '';
+    notifications.show({ message: `Imported ${pluralize(imported, 'record')}${skippedNote}` });
   } catch (error) {
-    const message =
-      error instanceof InvalidBackupError ? error.message : 'Не вдалося прочитати файл';
+    const message = error instanceof InvalidBackupError ? error.message : 'Couldn’t read the file';
     notifications.show({ color: 'red', message });
   }
 }
@@ -29,9 +29,9 @@ export function BackupCard() {
   return (
     <Paper withBorder p="md">
       <Stack gap="xs">
-        <Title order={5}>Резервна копія</Title>
+        <Title order={5}>Backup</Title>
         <Text size="sm" c="dimmed">
-          Усі дані у файлі JSON. Імпорт нічого не стирає: новіші записи лишаються.
+          All data in a JSON file. Import never deletes anything: newer records are kept.
         </Text>
         <Group grow>
           <Button
@@ -39,12 +39,12 @@ export function BackupCard() {
             leftSection={<IconDownload size={18} />}
             onClick={() => void exportFile()}
           >
-            Експорт
+            Export
           </Button>
           <FileButton onChange={(file) => void importFile(file)} accept="application/json,.json">
             {(props) => (
               <Button variant="default" leftSection={<IconUpload size={18} />} {...props}>
-                Імпорт
+                Import
               </Button>
             )}
           </FileButton>

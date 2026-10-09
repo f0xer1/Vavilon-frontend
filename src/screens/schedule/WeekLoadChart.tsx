@@ -10,7 +10,7 @@ export function WeekLoadChart({ infos, today }: { infos: BlockInfo[]; today: Day
   return (
     <Paper withBorder p="sm">
       <Text size="sm" c="dimmed" mb="xs">
-        Навантаження на тиждень (блоків)
+        Blocks due this week
       </Text>
       <Group gap={6} align="flex-end" wrap="nowrap" h={96}>
         {days.map(({ day, count }) => {
@@ -33,7 +33,7 @@ export function WeekLoadChart({ infos, today }: { infos: BlockInfo[]; today: Day
                 }}
               />
               <Text size="xs" c={isToday ? undefined : 'dimmed'} fw={isToday ? 700 : 400}>
-                {isToday ? 'сьог.' : formatWeekday(day)}
+                {isToday ? 'Today' : formatWeekday(day)}
               </Text>
             </Stack>
           );

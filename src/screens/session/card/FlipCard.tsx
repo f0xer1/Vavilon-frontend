@@ -36,15 +36,15 @@ export function FlipCard({ item, faces, onAnswer }: FlipCardProps) {
   const controls = revealed ? (
     <Group grow>
       <Button size="lg" color="red" variant="light" onClick={() => onAnswer(false)}>
-        Не знав
+        Didn’t know
       </Button>
       <Button size="lg" color="green" onClick={() => onAnswer(true)}>
-        Знав
+        Knew it
       </Button>
     </Group>
   ) : (
     <Button size="lg" fullWidth onClick={reveal}>
-      Показати відповідь
+      Show answer
     </Button>
   );
 

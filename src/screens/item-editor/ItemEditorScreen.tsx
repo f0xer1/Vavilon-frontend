@@ -6,8 +6,8 @@ import { DeleteItemButton } from './DeleteItemButton';
 import { ItemForm } from './ItemForm';
 
 const titles = {
-  new: { card: 'Нова картка', note: 'Нова нотатка' },
-  existing: { card: 'Картка', note: 'Нотатка' },
+  new: { card: 'New card', note: 'New note' },
+  existing: { card: 'Card', note: 'Note' },
 };
 
 export function ItemEditorScreen() {

@@ -25,7 +25,7 @@ export function MissedItems({ itemIds, items, today }: MissedItemsProps) {
 
   return (
     <Stack gap="xs">
-      <Text fw={600}>Були помилки ({itemIds.length})</Text>
+      <Text fw={600}>Mistakes ({itemIds.length})</Text>
       {itemIds.map((id) => {
         const item = items.get(id);
         if (!item) return null;
@@ -41,7 +41,7 @@ export function MissedItems({ itemIds, items, today }: MissedItemsProps) {
         disabled={reminded}
         onClick={() => void remind()}
       >
-        {reminded ? 'Нагадаю завтра' : 'Нагадати про помилки завтра'}
+        {reminded ? 'Reminder set for tomorrow' : 'Remind me tomorrow'}
       </Button>
     </Stack>
   );

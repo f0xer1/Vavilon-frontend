@@ -5,11 +5,11 @@ import type { SegmentResult } from '../../../lib/session';
 const GOOD_RESULT_PCT = 80;
 
 function scheduleDescription(result: SegmentResult, today: Day): string {
-  if (!result.blockId) return 'Нагадування виконано';
+  if (!result.blockId) return 'Reminders done';
   const schedule = result.schedule;
-  if (!schedule?.counted) return 'Вільна практика — розклад не змінився';
-  if (!schedule.dueOn) return 'Зараховано';
-  return `Етап ${schedule.stage} · наступне повторення ${relativeDay(schedule.dueOn, today)}`;
+  if (!schedule?.counted) return 'Free practice — schedule unchanged';
+  if (!schedule.dueOn) return 'Counted';
+  return `Stage ${schedule.stage} · next review: ${relativeDay(schedule.dueOn, today)}`;
 }
 
 interface ResultRowProps {
@@ -23,7 +23,7 @@ export function ResultRow({ result, blockTitle, today }: ResultRowProps) {
     <Paper withBorder p="sm">
       <Group justify="space-between" wrap="nowrap">
         <Text fw={600} truncate>
-          {blockTitle ?? 'Нагадування'}
+          {blockTitle ?? 'Reminders'}
         </Text>
         <Text fw={600} c={result.firstTryPct >= GOOD_RESULT_PCT ? 'green' : 'orange'}>
           {result.firstTryPct}%

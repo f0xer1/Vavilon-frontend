@@ -134,12 +134,12 @@ export interface ScheduleGroup {
 }
 
 const SCHEDULE_GROUP_TITLES: Record<ScheduleGroupKey, string> = {
-  overdue: 'Прострочено',
-  today: 'Сьогодні',
-  tomorrow: 'Завтра',
-  week: 'Наступні 7 днів',
-  later: 'Пізніше',
-  new: 'Нові',
+  overdue: 'Overdue',
+  today: 'Due today',
+  tomorrow: 'Tomorrow',
+  week: 'Next 7 days',
+  later: 'Later',
+  new: 'New',
 };
 
 function scheduleGroupKey(info: BlockInfo, today: Day): ScheduleGroupKey {

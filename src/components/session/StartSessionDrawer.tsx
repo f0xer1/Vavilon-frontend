@@ -16,17 +16,17 @@ import { directionOptions } from './directionLabels';
 import type { StartRequest } from './startRequests';
 
 const MODE_OPTIONS: { value: SessionMode; label: string }[] = [
-  { value: 'flip', label: 'Картки' },
-  { value: 'write', label: 'Письмо' },
+  { value: 'flip', label: 'Cards' },
+  { value: 'write', label: 'Write' },
 ];
 
 async function confirmReplacingUnfinishedSession(today: Day): Promise<boolean> {
   const active = await readActiveSession(today);
   if (!active || isFinished(active)) return true;
   return confirm({
-    title: 'Почати нову сесію?',
-    message: 'Незавершену сесію буде втрачено (зараховані блоки лишаться зарахованими).',
-    confirmLabel: 'Почати нову',
+    title: 'Start a new session?',
+    message: 'The unfinished session will be lost. Completed blocks stay counted.',
+    confirmLabel: 'Start new',
   });
 }
 
@@ -109,7 +109,7 @@ function StartSessionForm({ request, initialPrefs, onStarted }: StartSessionForm
         data={directionOptions(request.languagePair)}
       />
       <Button size="lg" loading={starting} onClick={() => void start()}>
-        Почати
+        Start
       </Button>
     </Stack>
   );

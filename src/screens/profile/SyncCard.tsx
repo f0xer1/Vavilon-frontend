@@ -2,25 +2,29 @@ import { Badge, Button, Group, Paper, Stack, Text } from '@mantine/core';
 import { IconRefresh } from '@tabler/icons-react';
 import { useMeta } from '../../db/hooks';
 import type { SyncStatus } from '../../db/meta';
+import { UI_LOCALE } from '../../lib/locale';
 import { syncNow } from '../../sync/autoSync';
 
 const STATUS_BADGES: Record<SyncStatus, { label: string; color: string }> = {
-  idle: { label: 'Синхронізовано', color: 'green' },
-  syncing: { label: 'Синхронізація…', color: 'blue' },
-  offline: { label: 'Офлайн', color: 'gray' },
-  error: { label: 'Помилка', color: 'red' },
-  unauthorized: { label: 'Потрібен вхід', color: 'orange' },
+  idle: { label: 'Synced', color: 'green' },
+  syncing: { label: 'Syncing…', color: 'blue' },
+  offline: { label: 'Offline', color: 'gray' },
+  error: { label: 'Error', color: 'red' },
+  unauthorized: { label: 'Sign-in needed', color: 'orange' },
 };
 
-const dateTimeFormat = new Intl.DateTimeFormat('uk-UA', { dateStyle: 'short', timeStyle: 'short' });
+const dateTimeFormat = new Intl.DateTimeFormat(UI_LOCALE, {
+  dateStyle: 'short',
+  timeStyle: 'short',
+});
 
 export function SyncCard() {
   const auth = useMeta('auth').value;
   const syncState = useMeta('syncState').value;
   const badge = STATUS_BADGES[syncState?.status ?? 'idle'];
   const lastSync = syncState?.lastSyncAt
-    ? `Остання синхронізація: ${dateTimeFormat.format(syncState.lastSyncAt)}`
-    : 'Ще не синхронізовано';
+    ? `Last sync: ${dateTimeFormat.format(syncState.lastSyncAt)}`
+    : 'Not synced yet';
 
   return (
     <Paper withBorder p="md">
@@ -40,7 +44,7 @@ export function SyncCard() {
           loading={syncState?.status === 'syncing'}
           onClick={() => void syncNow()}
         >
-          Синхронізувати
+          Sync now
         </Button>
       </Stack>
     </Paper>

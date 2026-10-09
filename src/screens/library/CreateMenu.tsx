@@ -10,16 +10,16 @@ export function CreateMenu({ onCreateCourse, onCreateBlock }: CreateMenuProps) {
   return (
     <Menu position="bottom-end">
       <Menu.Target>
-        <ActionIcon variant="filled" size="lg" radius="xl" aria-label="Створити">
+        <ActionIcon variant="filled" size="lg" radius="xl" aria-label="Create">
           <IconPlus />
         </ActionIcon>
       </Menu.Target>
       <Menu.Dropdown>
         <Menu.Item leftSection={<IconFolderPlus size={18} />} onClick={onCreateCourse}>
-          Курс
+          Course
         </Menu.Item>
         <Menu.Item leftSection={<IconSquarePlus size={18} />} onClick={onCreateBlock}>
-          Блок
+          Block
         </Menu.Item>
       </Menu.Dropdown>
     </Menu>

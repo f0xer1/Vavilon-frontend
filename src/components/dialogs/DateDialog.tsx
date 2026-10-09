@@ -3,10 +3,10 @@ import { useState } from 'react';
 import { addDays, type Day, isDay } from '../../lib/day';
 
 const QUICK_CHOICES = [
-  { days: 1, label: 'Завтра' },
-  { days: 3, label: 'Через 3 дні' },
-  { days: 7, label: 'Через тиждень' },
-  { days: 14, label: 'Через 2 тижні' },
+  { days: 1, label: 'Tomorrow' },
+  { days: 3, label: 'In 3 days' },
+  { days: 7, label: 'In a week' },
+  { days: 14, label: 'In 2 weeks' },
 ];
 
 interface DateDialogProps {
@@ -55,7 +55,7 @@ function DateForm({
       </Group>
       <TextInput
         type="date"
-        label="Дата"
+        label="Date"
         value={value}
         min={today}
         onChange={(event) => setValue(event.currentTarget.value)}
@@ -63,11 +63,11 @@ function DateForm({
       <Group justify={onClear ? 'space-between' : 'flex-end'}>
         {onClear && (
           <Button variant="subtle" color="red" onClick={onClear}>
-            Прибрати
+            Clear
           </Button>
         )}
         <Button disabled={!valid} onClick={() => valid && onSave(value)}>
-          Зберегти
+          Save
         </Button>
       </Group>
     </Stack>

@@ -1,21 +1,21 @@
-import { Button, Group } from '@mantine/core';
+import { Button, Stack } from '@mantine/core';
 import { IconLogout } from '@tabler/icons-react';
 import { signOut } from './signOut';
 
 export function SignOutButtons() {
   return (
-    <Group grow>
+    <Stack gap="xs">
       <Button
         variant="light"
         color="red"
         leftSection={<IconLogout size={18} />}
         onClick={() => void signOut(false)}
       >
-        Вийти
+        Sign out
       </Button>
       <Button variant="subtle" color="red" onClick={() => void signOut(true)}>
-        Вийти всюди
+        Sign out everywhere
       </Button>
-    </Group>
+    </Stack>
   );
 }

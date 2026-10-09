@@ -9,9 +9,9 @@ export function DeleteItemButton({ item, backTo }: { item: Item; backTo: string 
   const navigate = useNavigate();
   const remove = async () => {
     const confirmed = await confirm({
-      title: 'Видалити?',
-      message: 'Елемент буде видалено з блоку. Прогрес блоку не зміниться.',
-      confirmLabel: 'Видалити',
+      title: 'Delete item?',
+      message: 'The item will be removed from the block. Block progress won’t change.',
+      confirmLabel: 'Delete',
       danger: true,
     });
     if (!confirmed) return;
@@ -23,7 +23,7 @@ export function DeleteItemButton({ item, backTo }: { item: Item; backTo: string 
       variant="subtle"
       color="red"
       size="lg"
-      aria-label="Видалити"
+      aria-label="Delete"
       onClick={() => void remove()}
     >
       <IconTrash />

@@ -1,13 +1,14 @@
 import { Badge } from '@mantine/core';
 import { type Day, relativeDay } from '../../lib/day';
 import type { BlockInfo } from '../../lib/overview';
+import { pluralize } from '../../lib/plural';
 
 export function StatusBadge({ info, today }: { info: BlockInfo; today: Day }) {
   switch (info.status) {
     case 'new':
       return (
         <Badge variant="light" color="gray">
-          Новий
+          New
         </Badge>
       );
     case 'scheduled':
@@ -17,17 +18,17 @@ export function StatusBadge({ info, today }: { info: BlockInfo; today: Day }) {
         </Badge>
       );
     case 'due':
-      return <Badge variant="light">Сьогодні</Badge>;
+      return <Badge variant="light">Today</Badge>;
     case 'late':
       return (
         <Badge variant="light" color="orange">
-          Запізнення {info.daysLate} дн.
+          {pluralize(info.daysLate, 'day')} late
         </Badge>
       );
     case 'overdue':
       return (
         <Badge variant="light" color="red">
-          Етап скинеться
+          Stage will reset
         </Badge>
       );
   }

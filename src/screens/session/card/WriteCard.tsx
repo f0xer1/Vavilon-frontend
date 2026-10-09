@@ -28,11 +28,11 @@ export function WriteCard({ faces, onAnswer }: WriteCardProps) {
   const controls = checked ? (
     <Stack gap="xs">
       <Button size="lg" autoFocus onClick={() => onAnswer(verdict)}>
-        Далі
+        Next
       </Button>
       {!verdict && (
         <Button variant="subtle" onClick={() => onAnswer(true)}>
-          Зарахувати як правильно
+          Count as correct
         </Button>
       )}
     </Stack>
@@ -47,7 +47,7 @@ export function WriteCard({ faces, onAnswer }: WriteCardProps) {
         <TextInput
           value={input}
           onChange={(event) => setInput(event.currentTarget.value)}
-          placeholder="Відповідь"
+          placeholder="Answer"
           lang={faces.answerLang}
           autoFocus
           autoCapitalize="none"
@@ -57,9 +57,9 @@ export function WriteCard({ faces, onAnswer }: WriteCardProps) {
         />
         <Group grow>
           <Button variant="default" onClick={() => setVerdict(false)}>
-            Не знаю
+            Don’t know
           </Button>
-          <Button type="submit">Перевірити</Button>
+          <Button type="submit">Check</Button>
         </Group>
       </Stack>
     </form>
@@ -72,7 +72,7 @@ function Verdict({ correct, input, faces }: { correct: boolean; input: string; f
   return (
     <Alert
       color={correct ? 'green' : 'red'}
-      title={correct ? 'Правильно' : 'Неправильно'}
+      title={correct ? 'Correct' : 'Incorrect'}
       icon={correct ? <IconCheck /> : undefined}
     >
       <Stack gap={4}>

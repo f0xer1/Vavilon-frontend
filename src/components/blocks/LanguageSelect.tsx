@@ -18,7 +18,7 @@ export function LanguageSelect({ label, value, onChange }: LanguageSelectProps) 
       onChange={(code) => code && onChange(code)}
       searchable
       allowDeselect={false}
-      nothingFoundMessage="Немає такої мови"
+      nothingFoundMessage="No matching language"
     />
   );
 }

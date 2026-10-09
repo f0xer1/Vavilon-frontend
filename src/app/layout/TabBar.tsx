@@ -3,10 +3,10 @@ import { NavLink } from 'react-router';
 import classes from './TabBar.module.css';
 
 const TABS = [
-  { to: '/', label: 'Сьогодні', icon: IconSun, end: true },
-  { to: '/library', label: 'Бібліотека', icon: IconBooks, end: false },
-  { to: '/schedule', label: 'Розклад', icon: IconCalendarEvent, end: false },
-  { to: '/profile', label: 'Профіль', icon: IconUserCircle, end: false },
+  { to: '/', label: 'Today', icon: IconSun, end: true },
+  { to: '/library', label: 'Library', icon: IconBooks, end: false },
+  { to: '/schedule', label: 'Schedule', icon: IconCalendarEvent, end: false },
+  { to: '/profile', label: 'Profile', icon: IconUserCircle, end: false },
 ];
 
 export function TabBar() {

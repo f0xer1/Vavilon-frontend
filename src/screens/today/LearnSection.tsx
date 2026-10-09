@@ -14,7 +14,7 @@ export function LearnSection({ blocks, today, onStart }: LearnSectionProps) {
   if (blocks.length === 0) return null;
   return (
     <Stack gap="xs">
-      <Title order={4}>Вивчити</Title>
+      <Title order={4}>Learn</Title>
       {blocks.map((info) => (
         <BlockRow
           key={info.block.id}

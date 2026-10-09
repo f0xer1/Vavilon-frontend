@@ -49,10 +49,10 @@ beforeEach(clearLocalData);
 describe('exchangeAllChanges', () => {
   it('pushes pending records, marks them clean and stores the cursor', async () => {
     const server = inMemoryServer();
-    const courseId = await createCourse('Польська');
+    const courseId = await createCourse('Polish');
     await exchangeAllChanges('token', server.transport);
 
-    expect(server.stored('courses', courseId)?.data).toMatchObject({ title: 'Польська' });
+    expect(server.stored('courses', courseId)?.data).toMatchObject({ title: 'Polish' });
     expect(server.requests[0]?.changes[0]?.data).not.toHaveProperty('dirty');
     expect((await database.courses.get(courseId))?.dirty).toBe(0);
     expect(await getMeta('syncCursor')).toBe('1');
@@ -60,15 +60,15 @@ describe('exchangeAllChanges', () => {
 
   it('restores everything on a fresh device', async () => {
     const server = inMemoryServer();
-    const blockId = await createBlock({ title: 'Їжа', courseId: null, ...languages });
-    await addItems(blockId, [{ kind: 'card', front: 'chleb', back: 'хліб' }], '2026-10-01');
+    const blockId = await createBlock({ title: 'Food', courseId: null, ...languages });
+    await addItems(blockId, [{ kind: 'card', front: 'chleb', back: 'bread' }], '2026-10-01');
     await recordCompletion(blockId, 100, '2026-10-01', DEFAULT_SETTINGS);
     await exchangeAllChanges('token', server.transport);
 
     await clearLocalData();
     await exchangeAllChanges('token', server.transport);
 
-    expect((await database.blocks.get(blockId))?.title).toBe('Їжа');
+    expect((await database.blocks.get(blockId))?.title).toBe('Food');
     expect(await database.items.where('blockId').equals(blockId).count()).toBe(1);
     expect(await getBlockProgress(blockId)).toEqual({ stage: 1, dueOn: '2026-10-02' });
     expect(await database.items.where('dirty').equals(1).count()).toBe(0);
@@ -125,7 +125,7 @@ describe('exchangeAllChanges', () => {
 
   it('two devices end up with the same block progress', async () => {
     const server = inMemoryServer();
-    const blockId = await createBlock({ title: 'Їжа', courseId: null, ...languages });
+    const blockId = await createBlock({ title: 'Food', courseId: null, ...languages });
     await addItems(blockId, [{ kind: 'card', front: 'a', back: 'b' }], '2026-10-01');
     await recordCompletion(blockId, 100, '2026-10-01', DEFAULT_SETTINGS);
     await exchangeAllChanges('token', server.transport);

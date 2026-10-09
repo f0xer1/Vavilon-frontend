@@ -15,7 +15,7 @@ const languages = { frontLang: 'pl-PL', backLang: 'uk-UA' };
 beforeEach(clearLocalData);
 
 async function blockWithCards(count: number) {
-  const blockId = await createBlock({ title: 'Їжа', courseId: null, ...languages });
+  const blockId = await createBlock({ title: 'Food', courseId: null, ...languages });
   const cards = Array.from({ length: count }, (_, i) => ({
     kind: 'card' as const,
     front: `f${i}`,
@@ -27,9 +27,9 @@ async function blockWithCards(count: number) {
 
 describe('courses', () => {
   it('creates dirty records with timestamps and clean titles', async () => {
-    const id = await createCourse('  Польська  ');
+    const id = await createCourse('  Polish  ');
     const course = await database.courses.get(id);
-    expect(course).toMatchObject({ title: 'Польська', dirty: 1, deletedAt: null, remindOn: null });
+    expect(course).toMatchObject({ title: 'Polish', dirty: 1, deletedAt: null, remindOn: null });
     expect(course?.updatedAt).toBeGreaterThan(0);
   });
 
@@ -83,7 +83,7 @@ describe('items', () => {
     const blockId = await blockWithCards(1);
     const [item] = await database.items.where('blockId').equals(blockId).toArray();
     const id = item?.id as string;
-    await updateItem(id, { kind: 'card', front: 'new', back: 'нове' });
+    await updateItem(id, { kind: 'card', front: 'new', back: 'changed' });
     await setItemsReminder([id], '2026-10-05');
     expect(await database.items.get(id)).toMatchObject({ front: 'new', remindOn: '2026-10-05' });
     await setItemsReminder([id], null);

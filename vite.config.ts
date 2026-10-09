@@ -80,8 +80,8 @@ export default defineConfig(({ mode }) => {
         manifest: {
           name: 'Vavilon',
           short_name: 'Vavilon',
-          description: 'Картки, нотатки та інтервальні повторення',
-          lang: 'uk',
+          description: 'Flashcards, notes and spaced repetition',
+          lang: 'en',
           start_url: '/',
           scope: '/',
           display: 'standalone',

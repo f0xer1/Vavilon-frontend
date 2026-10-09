@@ -20,14 +20,14 @@ export function RemindersSection({ reminders, infos, onStart }: RemindersSection
   if (reminders.items.length === 0 && reminders.courses.length === 0) return null;
   return (
     <Stack gap="xs">
-      <Title order={4}>Нагадування</Title>
+      <Title order={4}>Reminders</Title>
       {reminders.items.length > 0 && (
         <Button
           variant="light"
           leftSection={<IconBell size={18} />}
           onClick={() => onStart(remindersRequest())}
         >
-          Повторити елементи ({reminders.items.length})
+          Review items ({reminders.items.length})
         </Button>
       )}
       {reminders.courses.map((course) => (
@@ -54,10 +54,10 @@ function CourseReminder({ course, onRun }: { course: Course; onRun: () => void }
             variant="subtle"
             onClick={() => void setCourseReminder(course.id, null)}
           >
-            Готово
+            Done
           </Button>
           <Button size="xs" onClick={onRun}>
-            Запустити
+            Start
           </Button>
         </Group>
       </Group>

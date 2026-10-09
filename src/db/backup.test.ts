@@ -11,15 +11,15 @@ beforeEach(clearLocalData);
 
 describe('backup', () => {
   it('round-trips all data, including deletions', async () => {
-    const courseId = await createCourse('Курс');
+    const courseId = await createCourse('Course');
     const blockId = await createBlock({
-      title: 'Блок',
+      title: 'Block',
       courseId,
       frontLang: 'pl-PL',
       backLang: 'uk-UA',
     });
-    await addItems(blockId, [{ kind: 'note', front: 'Правило', back: 'Ja {{mam}}' }], '2026-10-01');
-    const deletedCourseId = await createCourse('Видалений');
+    await addItems(blockId, [{ kind: 'note', front: 'Rule', back: 'Ja {{mam}}' }], '2026-10-01');
+    const deletedCourseId = await createCourse('Deleted');
     await deleteCourseKeepingBlocks(deletedCourseId);
 
     const file = JSON.parse(JSON.stringify(await exportBackup()));
@@ -32,13 +32,13 @@ describe('backup', () => {
   });
 
   it('keeps newer local records', async () => {
-    const id = await createCourse('Старе');
+    const id = await createCourse('Old');
     const file = await exportBackup();
     await new Promise((resolve) => setTimeout(resolve, 2));
-    await renameCourse(id, 'Нове');
+    await renameCourse(id, 'New');
 
     expect(await importBackup(file)).toEqual({ imported: 0, skipped: 1 });
-    expect((await database.courses.get(id))?.title).toBe('Нове');
+    expect((await database.courses.get(id))?.title).toBe('New');
   });
 
   it('rejects foreign files', async () => {

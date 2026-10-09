@@ -5,6 +5,7 @@ import { useSettings } from '../../db/hooks';
 import { type Day, formatDay, relativeDay } from '../../lib/day';
 import { languageName } from '../../lib/languages';
 import type { BlockInfo } from '../../lib/overview';
+import { pluralize } from '../../lib/plural';
 import { intervalForStage } from '../../lib/srs';
 
 export function BlockSummary({ info, today }: { info: BlockInfo; today: Day }) {
@@ -13,8 +14,8 @@ export function BlockSummary({ info, today }: { info: BlockInfo; today: Day }) {
   const languages = `${languageName(block.frontLang)} → ${languageName(block.backLang)}`;
   const stageText =
     progress.stage > 0
-      ? `етап ${progress.stage} · ${intervalForStage(progress.stage, settings)} дн.`
-      : 'ще не вивчений';
+      ? `Stage ${progress.stage} · every ${pluralize(intervalForStage(progress.stage, settings), 'day')}`
+      : 'Not learned yet';
 
   return (
     <Paper withBorder p="md">
@@ -40,8 +41,8 @@ export function BlockSummary({ info, today }: { info: BlockInfo; today: Day }) {
         </Group>
         {info.lastFirstTryPct !== null && info.lastCompletedOn && (
           <Text size="sm" c="dimmed">
-            Останнє проходження {relativeDay(info.lastCompletedOn, today)}: {info.lastFirstTryPct}%
-            з першої спроби
+            Last completed {relativeDay(info.lastCompletedOn, today)}: {info.lastFirstTryPct}% on
+            the first try
           </Text>
         )}
       </Stack>

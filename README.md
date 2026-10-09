@@ -1,14 +1,14 @@
 # Vavilon — frontend
 
-PWA для вивчення мов: картки й нотатки, зібрані в блоки та курси, з інтервальними повтореннями (1 → 3 → 7 → 14 днів, далі ×2).
+A language-learning PWA: flashcards and notes grouped into blocks and courses, with spaced repetition (1 → 3 → 7 → 14 days, then ×2).
 
-Працює офлайн: усі дані зберігаються на пристрої (IndexedDB), бекенд потрібен лише для синхронізації між пристроями й резервної копії.
+Works offline: all data lives on the device (IndexedDB); the backend is only needed for syncing between devices and for backups.
 
-## Стек
+## Stack
 
 React 19, Vite 8, TypeScript 7, Mantine 9, React Router 8, Dexie (IndexedDB), vite-plugin-pwa, Vitest, Biome.
 
-## Запуск
+## Getting started
 
 ```sh
 npm install
@@ -16,45 +16,45 @@ cp .env.example .env
 npm run dev
 ```
 
-`VITE_API_URL` — адреса бекенду. Локально це `Vavilon-backend` (`npm run dev`), користувача для входу створює `npm run user:create` у бекенді.
+`VITE_API_URL` is the backend address. Locally that is `Vavilon-backend` (`npm run dev`); create the user to sign in with via `npm run user:create` in the backend.
 
-## Скрипти
+## Scripts
 
-| Команда | Що робить |
+| Command | What it does |
 |---|---|
-| `npm run dev` | дев-сервер на `http://localhost:5173` |
-| `npm run build` | перевірка типів і продакшн-збірка в `dist/`; без `VITE_API_URL` збірка зупиняється з помилкою |
-| `npm run check` | типи, Biome і тести |
-| `npm run format` | автоформатування Biome |
+| `npm run dev` | dev server at `http://localhost:5173` |
+| `npm run build` | type check and production build into `dist/`; fails without `VITE_API_URL` |
+| `npm run check` | types, Biome and tests |
+| `npm run format` | Biome auto-formatting |
 
-## Структура
+## Structure
 
 ```
 src/
-  app/                  провайдери, роутинг, тема, перевірка входу
-    layout/             каркас із нижніми вкладками
-  components/           спільні компоненти, згруповані за темою
+  app/                  providers, routing, theme, sign-in guard
+    layout/             shell with the bottom tab bar
+  components/           shared components grouped by topic
     page/ dialogs/ banners/ blocks/ courses/ notes/ speech/ session/
-  screens/              екрани, кожен у своїй папці разом зі своїми частинами
+  screens/              screens, each in its own folder with its parts
     today/ library/ course/ block/ item-editor/ import/ schedule/ profile/ session/ login/
-  db/                   IndexedDB (Dexie): схема, курси, блоки, елементи, прогрес, налаштування, сесії, резервна копія, хуки
-  sync/                 API-клієнт, обмін змінами з сервером, автоматична синхронізація
-  lib/                  чиста логіка з тестами: дати, інтервали, рушій сесії, відповіді, прихований текст, імпорт списку
+  db/                   IndexedDB (Dexie): schema, courses, blocks, items, progress, settings, sessions, backup, hooks
+  sync/                 API client, change exchange with the server, automatic sync
+  lib/                  pure logic with tests: dates, intervals, session engine, answers, hidden text, list import
 ```
 
-## Як влаштовано
+## How it works
 
-- **Прогрес блоку — журнал подій.** Події (`completed`, `reset`, `rescheduled`) тільки додаються й зберігають стан після себе; стан блоку — остання зарахована подія. Тому повторення на двох пристроях не затирають одне одне, а зміна налаштувань діє тільки наперед.
-- **Синхронізація.** Кожен запис має `updatedAt` / `deletedAt`; змінені локально записи позначені `dirty`. `POST /api/sync` відправляє зміни порціями (до 500 записів і ~1.5 МБ) і забирає нові записи сервера за курсором; при конфлікті перемагає новіший запис.
-- **Дати повторень** — рядки `YYYY-MM-DD` за локальним часом; новий день починається о 04:00 (налаштовується).
-- **Безпека.** Токен сесії зберігається в IndexedDB і передається в заголовку `Authorization`. Строгий CSP додається в `index.html` під час збірки, решта заголовків — у `vercel.json`. Markdown нотаток рендериться без сирого HTML.
+- **Block progress is an event log.** Events (`completed`, `reset`, `rescheduled`) are only appended and store the state after themselves; a block's state is its latest counted event. So reviews on two devices never overwrite each other, and settings changes only apply going forward.
+- **Sync.** Every record has `updatedAt` / `deletedAt`; records changed locally are marked `dirty`. `POST /api/sync` sends changes in batches (up to 500 records and ~1.5 MB) and pulls new server records by cursor; on conflict the newer record wins.
+- **Review dates** are `YYYY-MM-DD` strings in local time; a new day starts at 04:00 (configurable).
+- **Security.** The session token is stored in IndexedDB and sent in the `Authorization` header. A strict CSP is added to `index.html` at build time; the other headers live in `vercel.json`. Note markdown is rendered without raw HTML.
 
-## Деплой (Vercel)
+## Deploy (Vercel)
 
-1. Новий проєкт Vercel з цього репозиторію (Framework: Vite).
-2. Змінна середовища `VITE_API_URL=https://<backend>.vercel.app`.
-3. Адресу фронтенду додати в `FRONTEND_ORIGINS` бекенду.
+1. Create a Vercel project from this repository (Framework: Vite).
+2. Set the environment variable `VITE_API_URL=https://<backend>.vercel.app`.
+3. Add the frontend address to the backend's `FRONTEND_ORIGINS`.
 
-## Встановлення на iPhone
+## Installing on iPhone
 
-Відкрий сайт у Safari → «Поділитися» → «На початковий екран». Далі запускай тільки з іконки (у неї окреме сховище від Safari) і входь уже в ній.
+Open the site in Safari → Share → Add to Home Screen. From then on launch it only from the icon (it has storage separate from Safari) and sign in there.

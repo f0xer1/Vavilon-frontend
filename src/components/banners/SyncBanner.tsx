@@ -7,10 +7,10 @@ export function SyncBanner() {
   const navigate = useNavigate();
   if (syncState.value?.status !== 'unauthorized') return null;
   return (
-    <Alert color="orange" radius={0} title="Синхронізація зупинена">
-      Сесія завершилась. Дані на цьому пристрої в безпеці — увійди знову, щоб синхронізувати.
+    <Alert color="orange" radius={0} title="Sign in to sync">
+      Your session has ended. Data on this device is safe.
       <Button size="xs" mt="xs" display="block" onClick={() => navigate('/login')}>
-        Увійти
+        Sign in
       </Button>
     </Alert>
   );

@@ -20,7 +20,7 @@ export function ContinueSessionButton({ today }: { today: Day }) {
       leftSection={<IconPlayerPlay size={20} />}
       onClick={() => navigate('/session')}
     >
-      Продовжити сесію
+      Continue session
     </Button>
   );
 }

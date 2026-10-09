@@ -18,10 +18,10 @@ export function CourseFormModal({ opened, onClose, course, onCreated }: CourseFo
   };
 
   return (
-    <Modal opened={opened} onClose={onClose} title={course ? 'Курс' : 'Новий курс'} centered>
+    <Modal opened={opened} onClose={onClose} title={course ? 'Course' : 'New course'} centered>
       <CourseForm
         initialTitle={course?.title ?? ''}
-        submitLabel={course ? 'Зберегти' : 'Створити'}
+        submitLabel={course ? 'Save' : 'Create'}
         onSubmit={save}
       />
     </Modal>
@@ -46,8 +46,8 @@ function CourseForm({ initialTitle, submitLabel, onSubmit }: CourseFormProps) {
     >
       <Stack>
         <TextInput
-          label="Назва"
-          placeholder="Польська A1"
+          label="Title"
+          placeholder="Polish A1"
           value={title}
           onChange={(event) => setTitle(event.currentTarget.value)}
           data-autofocus

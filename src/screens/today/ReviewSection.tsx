@@ -8,6 +8,7 @@ import {
 } from '../../components/session/startRequests';
 import type { Day } from '../../lib/day';
 import type { BlockInfo } from '../../lib/overview';
+import { pluralize } from '../../lib/plural';
 
 interface ReviewSectionProps {
   blocks: BlockInfo[];
@@ -21,9 +22,9 @@ export function ReviewSection({ blocks, today, onStart }: ReviewSectionProps) {
   return (
     <Stack gap="xs">
       <Group justify="space-between">
-        <Title order={4}>Повторити</Title>
+        <Title order={4}>Review</Title>
         <Text c="dimmed" size="sm">
-          {blocks.length} бл. · {itemCount} ел.
+          {pluralize(blocks.length, 'block')} · {pluralize(itemCount, 'item')}
         </Text>
       </Group>
       <Button
@@ -31,7 +32,7 @@ export function ReviewSection({ blocks, today, onStart }: ReviewSectionProps) {
         leftSection={<IconPlayerPlay size={20} />}
         onClick={() => onStart(reviewAllRequest(blocks))}
       >
-        Почати все
+        Start all
       </Button>
       {blocks.map((info) => (
         <BlockRow

@@ -34,21 +34,21 @@ function SettingsForm({ settings }: { settings: SrsSettings }) {
       graceRatio: Number(gracePercent) / 100,
       dayStartHour: Number(dayStartHour),
     });
-    notifications.show({ message: 'Налаштування збережено' });
+    notifications.show({ message: 'Settings saved' });
   };
 
   return (
     <Stack>
-      <Title order={5}>Повторення</Title>
+      <Title order={5}>Reviews</Title>
       <TextInput
-        label="Інтервали між повтореннями, днів"
+        label="Intervals between reviews, days"
         value={intervalsText}
         onChange={(event) => setIntervalsText(event.currentTarget.value)}
-        error={intervals ? undefined : 'Цілі числа за зростанням, наприклад 1, 3, 7, 14'}
+        error={intervals ? undefined : 'Whole numbers in ascending order, e.g. 1, 3, 7, 14'}
         inputMode="numeric"
       />
       <NumberInput
-        label="Після останнього інтервалу множити на"
+        label="After the last interval, multiply by"
         value={multiplier}
         onChange={setMultiplier}
         min={1}
@@ -57,8 +57,8 @@ function SettingsForm({ settings }: { settings: SrsSettings }) {
         decimalScale={1}
       />
       <NumberInput
-        label="Запас на запізнення, % інтервалу"
-        description="Якщо запізнення більше — блок почне з першого етапу. 0 — суворо."
+        label="Grace period, % of interval"
+        description="If later than that, the block restarts from stage 1. 0 means strict."
         value={gracePercent}
         onChange={setGracePercent}
         min={0}
@@ -66,14 +66,14 @@ function SettingsForm({ settings }: { settings: SrsSettings }) {
         step={5}
       />
       <NumberInput
-        label="Новий день починається о (год)"
+        label="New day starts at (hour)"
         value={dayStartHour}
         onChange={setDayStartHour}
         min={0}
         max={12}
       />
       <Button onClick={() => void save()} disabled={!intervals}>
-        Зберегти
+        Save
       </Button>
     </Stack>
   );

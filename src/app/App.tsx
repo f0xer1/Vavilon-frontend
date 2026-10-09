@@ -16,7 +16,7 @@ export function App() {
   usePersistentStorage();
   return (
     <MantineProvider theme={theme} defaultColorScheme="auto">
-      <ModalsProvider labels={{ confirm: 'Так', cancel: 'Скасувати' }}>
+      <ModalsProvider labels={{ confirm: 'Yes', cancel: 'Cancel' }}>
         <Notifications position="top-center" autoClose={2500} />
         <RouterProvider router={router} />
       </ModalsProvider>

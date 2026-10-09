@@ -14,9 +14,9 @@ function headerLabel({ session, card, blocks }: SessionHeaderProps): string {
   const blockTitle = card.segment.blockId ? blocks.get(card.segment.blockId)?.title : undefined;
   const segmentCount = session.segments.length;
   return [
-    blockTitle ?? 'Нагадування',
+    blockTitle ?? 'Reminders',
     segmentCount > 1 ? `${card.segmentIndex + 1}/${segmentCount}` : null,
-    card.segment.round > 1 ? `коло ${card.segment.round}` : null,
+    card.segment.round > 1 ? `round ${card.segment.round}` : null,
   ]
     .filter(Boolean)
     .join(' · ');
@@ -35,7 +35,7 @@ export function SessionHeader(props: SessionHeaderProps) {
           <Text size="sm" c="dimmed">
             {shown + 1}/{total}
           </Text>
-          <CloseButton aria-label="Вийти" onClick={() => navigate('/')} />
+          <CloseButton aria-label="Exit" onClick={() => navigate('/')} />
         </Group>
       </Group>
       <Progress value={(shown / total) * 100} size="sm" />

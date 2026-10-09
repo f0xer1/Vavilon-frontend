@@ -19,9 +19,9 @@ export function UpdateBanner() {
       style={{ zIndex: 200 }}
     >
       <Group justify="space-between" wrap="nowrap">
-        <Text size="sm">Є нова версія апки</Text>
+        <Text size="sm">New version available</Text>
         <Button size="xs" onClick={() => void updateServiceWorker(true)}>
-          Оновити
+          Update
         </Button>
       </Group>
     </Paper>

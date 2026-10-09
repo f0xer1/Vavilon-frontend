@@ -62,9 +62,9 @@ export function SessionScreen() {
       ) : (
         <div className={classes.body}>
           <Text ta="center" c="dimmed">
-            Цей елемент видалено.
+            This item was deleted.
           </Text>
-          <Button onClick={() => onAnswer(true)}>Далі</Button>
+          <Button onClick={() => onAnswer(true)}>Next</Button>
         </div>
       )}
     </div>

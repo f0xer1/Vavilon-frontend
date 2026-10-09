@@ -7,7 +7,7 @@ import { SyncCard } from './SyncCard';
 
 export function ProfileScreen() {
   return (
-    <Page title="Профіль">
+    <Page title="Profile">
       <Stack gap="md">
         <SyncCard />
         <SettingsCard />

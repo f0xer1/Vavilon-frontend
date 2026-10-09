@@ -24,8 +24,8 @@ async function signIn(username: string, password: string): Promise<void> {
 }
 
 function loginErrorMessage(error: unknown): string {
-  if (error instanceof ApiError && error.isNetworkError) return 'Немає зв’язку з сервером';
-  return 'Невірний логін або пароль. Якщо спроб було багато — зачекай кілька хвилин.';
+  if (error instanceof ApiError && error.isNetworkError) return 'Can’t reach the server';
+  return 'Wrong username or password. After many attempts, wait a few minutes.';
 }
 
 export function LoginScreen() {
@@ -68,7 +68,7 @@ export function LoginScreen() {
           </Title>
           {error && <Alert color="red">{error}</Alert>}
           <TextInput
-            label="Логін"
+            label="Username"
             value={username}
             onChange={(event) => setUsername(event.currentTarget.value)}
             autoComplete="username"
@@ -78,14 +78,14 @@ export function LoginScreen() {
             required
           />
           <PasswordInput
-            label="Пароль"
+            label="Password"
             value={password}
             onChange={(event) => setPassword(event.currentTarget.value)}
             autoComplete="current-password"
             required
           />
           <Button type="submit" loading={submitting} disabled={!username.trim() || !password}>
-            Увійти
+            Sign in
           </Button>
         </Stack>
       </form>

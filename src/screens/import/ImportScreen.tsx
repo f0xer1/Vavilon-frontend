@@ -11,14 +11,15 @@ import { isBlockScheduled } from '../../db/progress';
 import type { Block } from '../../db/types';
 import { languageName } from '../../lib/languages';
 import { parseList } from '../../lib/listImport';
+import { pluralize } from '../../lib/plural';
 import { ImportPreview } from './ImportPreview';
 
 const ACCEPTED_FILES = '.csv,.txt,.tsv,text/plain,text/csv';
 
 function formatHint(block: Block): string {
-  const front = languageName(block.frontLang).toLowerCase();
-  const back = languageName(block.backLang).toLowerCase();
-  return `Один рядок — одна картка: «${front} — ${back}». Розділювач: тире, табуляція, «;» або кома (CSV).`;
+  const front = languageName(block.frontLang);
+  const back = languageName(block.backLang);
+  return `One line per card: “${front} — ${back}”. Separator: dash, tab, “;” or comma (CSV).`;
 }
 
 export function ImportScreen() {
@@ -47,18 +48,18 @@ function ImportForm({ block }: { block: Block }) {
     setImporting(true);
     const cards = parsed.rows.map(({ front, back }) => ({ kind: 'card' as const, front, back }));
     await addItems(block.id, cards, today);
-    notifications.show({ message: `Додано карток: ${cards.length}` });
+    notifications.show({ message: `Added ${pluralize(cards.length, 'card')}` });
     navigate(backTo);
   };
 
   return (
-    <Page title="Імпорт списку" backTo={backTo}>
+    <Page title="Import list" backTo={backTo}>
       <Stack>
         <Text size="sm" c="dimmed">
           {formatHint(block)}
         </Text>
         <Textarea
-          placeholder={'pies — пес\nkot — кіт\nchleb — хліб'}
+          placeholder={'pies — dog\nkot — cat\nchleb — bread'}
           value={text}
           onChange={(event) => setText(event.currentTarget.value)}
           autosize
@@ -70,7 +71,7 @@ function ImportForm({ block }: { block: Block }) {
           <FileButton onChange={(file) => void loadFile(file)} accept={ACCEPTED_FILES}>
             {(props) => (
               <Button variant="default" leftSection={<IconFileUpload size={18} />} {...props}>
-                Вибрати файл
+                Choose file
               </Button>
             )}
           </FileButton>
@@ -82,7 +83,7 @@ function ImportForm({ block }: { block: Block }) {
           loading={importing}
           onClick={() => void importRows()}
         >
-          {parsed.rows.length > 0 ? `Додати карток: ${parsed.rows.length}` : 'Додати'}
+          {parsed.rows.length > 0 ? `Add ${pluralize(parsed.rows.length, 'card')}` : 'Add'}
         </Button>
       </Stack>
     </Page>

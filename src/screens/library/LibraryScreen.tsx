@@ -27,7 +27,7 @@ export function LibraryScreen() {
 
   return (
     <Page
-      title="Бібліотека"
+      title="Library"
       actions={<CreateMenu onCreateCourse={createCourse} onCreateBlock={createBlock} />}
     >
       <Stack gap="lg">
@@ -37,7 +37,7 @@ export function LibraryScreen() {
         <CourseList courses={courses} infos={infos} />
         {looseBlocks.length > 0 && (
           <Stack gap="xs">
-            <Title order={4}>{courses.length > 0 ? 'Блоки без курсу' : 'Блоки'}</Title>
+            <Title order={4}>{courses.length > 0 ? 'Blocks without a course' : 'Blocks'}</Title>
             {looseBlocks.map((info) => (
               <BlockRow
                 key={info.block.id}

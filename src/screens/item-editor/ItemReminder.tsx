@@ -20,14 +20,10 @@ export function ItemReminder({ item }: { item: Item }) {
           variant="light"
           leftSection={<IconBell size={14} />}
           rightSection={
-            <CloseButton
-              size="xs"
-              aria-label="Прибрати нагадування"
-              onClick={() => setReminder(null)}
-            />
+            <CloseButton size="xs" aria-label="Remove reminder" onClick={() => setReminder(null)} />
           }
         >
-          Нагадування: {relativeDay(item.remindOn, today)}
+          Reminder: {relativeDay(item.remindOn, today)}
         </Badge>
       ) : (
         <Button
@@ -36,13 +32,13 @@ export function ItemReminder({ item }: { item: Item }) {
           leftSection={<IconBell size={14} />}
           onClick={() => setChoosingDate(true)}
         >
-          Нагадати
+          Remind me
         </Button>
       )}
       <DateDialog
         opened={choosingDate}
         onClose={() => setChoosingDate(false)}
-        title="Нагадати про елемент"
+        title="Remind me about this item"
         today={today}
         initial={item.remindOn}
         onSave={(day) => {

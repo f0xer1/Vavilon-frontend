@@ -51,7 +51,7 @@ const event = (blockId: string, extra: Partial<BlockEvent>): BlockEvent => ({
   ...extra,
 });
 
-const course: Course = { ...recordBase, id: 'c1', title: 'Польська', remindOn: null, createdAt: 1 };
+const course: Course = { ...recordBase, id: 'c1', title: 'Polish', remindOn: null, createdAt: 1 };
 const today = '2026-10-10';
 
 function sampleInfos() {

@@ -17,7 +17,7 @@ beforeEach(clearLocalData);
 
 async function blockWithCards() {
   const blockId = await createBlock({
-    title: 'Їжа',
+    title: 'Food',
     courseId: null,
     frontLang: 'pl-PL',
     backLang: 'uk-UA',
@@ -63,7 +63,7 @@ describe('block progress', () => {
     const blockId = await blockWithCards();
     await recordCompletion(blockId, 100, '2026-10-01', DEFAULT_SETTINGS);
     const [item] = await database.items.toArray();
-    await updateItem(item?.id as string, { kind: 'card', front: 'a', back: 'нове' });
+    await updateItem(item?.id as string, { kind: 'card', front: 'a', back: 'changed' });
     expect((await getBlockProgress(blockId)).stage).toBe(1);
   });
 

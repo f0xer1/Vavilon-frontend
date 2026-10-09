@@ -10,7 +10,7 @@ export function SpeakButton({ text, lang }: { text: string; lang: string }) {
       variant="light"
       size="lg"
       radius="xl"
-      aria-label="Озвучити"
+      aria-label="Read aloud"
       onClick={(event) => {
         event.stopPropagation();
         speak(text, lang);

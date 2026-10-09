@@ -3,6 +3,7 @@ import { IconMoodHappy } from '@tabler/icons-react';
 import { useNavigate } from 'react-router';
 import { type Day, relativeDay } from '../../lib/day';
 import { type BlockInfo, nextReview } from '../../lib/overview';
+import { pluralize } from '../../lib/plural';
 
 export function AllDoneState({ infos, today }: { infos: BlockInfo[]; today: Day }) {
   const navigate = useNavigate();
@@ -11,10 +12,10 @@ export function AllDoneState({ infos, today }: { infos: BlockInfo[]; today: Day 
     return (
       <EmptyState
         icon={<IconMoodHappy />}
-        title="Тут поки порожньо"
-        description="Створи курс або блок у бібліотеці й додай перші картки."
+        title="Nothing here yet"
+        description="Create a course or a block in the library and add your first cards."
       >
-        <Button onClick={() => navigate('/library')}>До бібліотеки</Button>
+        <Button onClick={() => navigate('/library')}>Go to library</Button>
       </EmptyState>
     );
   }
@@ -23,11 +24,11 @@ export function AllDoneState({ infos, today }: { infos: BlockInfo[]; today: Day 
   return (
     <EmptyState
       icon={<IconMoodHappy />}
-      title="На сьогодні все"
+      title="All done for today"
       description={
         next
-          ? `Наступне повторення — ${relativeDay(next.day, today)} (${next.blockCount} бл.)`
-          : 'Можна вчити нові блоки або практикуватись у бібліотеці.'
+          ? `Next review: ${relativeDay(next.day, today)} (${pluralize(next.blockCount, 'block')})`
+          : 'Learn new blocks or do some free practice in the library.'
       }
     />
   );

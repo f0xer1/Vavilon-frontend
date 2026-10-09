@@ -3,21 +3,22 @@ import { IconBell, IconCards, IconNotes } from '@tabler/icons-react';
 import { useNavigate } from 'react-router';
 import type { Item } from '../../db/types';
 import { plainPreview } from '../../lib/cloze';
+import { pluralize } from '../../lib/plural';
 
 export function BlockItemList({ blockId, items }: { blockId: string; items: Item[] }) {
   if (items.length === 0) {
     return (
       <EmptyState
         icon={<IconCards />}
-        title="Блок порожній"
-        description="Додай картки, нотатки або встав готовий список слів."
+        title="Block is empty"
+        description="Add cards, notes or paste a ready-made word list."
       />
     );
   }
   return (
     <Stack gap={6}>
       <Text size="sm" c="dimmed">
-        Елементів: {items.length}
+        {pluralize(items.length, 'item')}
       </Text>
       {items.map((item) => (
         <ItemRow key={item.id} blockId={blockId} item={item} />

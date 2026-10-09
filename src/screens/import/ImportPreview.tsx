@@ -1,5 +1,6 @@
 import { Alert, Paper, Table, Text } from '@mantine/core';
 import type { ImportedRow, SkippedLine } from '../../lib/listImport';
+import { pluralize } from '../../lib/plural';
 
 const PREVIEW_ROW_LIMIT = 20;
 const SKIPPED_LINE_LIMIT = 5;
@@ -8,7 +9,7 @@ export function ImportPreview({ rows, skipped }: { rows: ImportedRow[]; skipped:
   return (
     <>
       {skipped.length > 0 && (
-        <Alert color="orange" title={`Не розпізнано рядків: ${skipped.length}`}>
+        <Alert color="orange" title={`${pluralize(skipped.length, 'line')} skipped`}>
           {skipped.slice(0, SKIPPED_LINE_LIMIT).map((line) => (
             <Text key={line.line} size="sm" truncate>
               {line.text}
@@ -30,7 +31,7 @@ export function ImportPreview({ rows, skipped }: { rows: ImportedRow[]; skipped:
           </Table>
           {rows.length > PREVIEW_ROW_LIMIT && (
             <Text size="sm" c="dimmed" p="xs" ta="center">
-              …і ще {rows.length - PREVIEW_ROW_LIMIT}
+              …and {rows.length - PREVIEW_ROW_LIMIT} more
             </Text>
           )}
         </Paper>

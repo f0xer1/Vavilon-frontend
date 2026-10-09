@@ -1,7 +1,7 @@
 import { Button, SegmentedControl, Stack, Text } from '@mantine/core';
 import { notifications } from '@mantine/notifications';
 import { type KeyboardEvent, useRef, useState } from 'react';
-import { useNavigate } from 'react-router';
+import { useNavigate, useSearchParams } from 'react-router';
 import { confirmProgressReset } from '../../components/dialogs/confirm';
 import { useToday } from '../../db/hooks';
 import { addItems, type ItemFields, updateItem } from '../../db/items';
@@ -12,8 +12,8 @@ import { ItemReminder } from './ItemReminder';
 import { NoteFields } from './NoteFields';
 
 const KIND_OPTIONS: { value: ItemKind; label: string }[] = [
-  { value: 'card', label: 'Картка' },
-  { value: 'note', label: 'Нотатка' },
+  { value: 'card', label: 'Card' },
+  { value: 'note', label: 'Note' },
 ];
 
 interface ItemFormProps {
@@ -27,6 +27,7 @@ const isSubmitShortcut = (event: KeyboardEvent) =>
 
 export function ItemForm({ block, item, initialKind }: ItemFormProps) {
   const navigate = useNavigate();
+  const [, setSearchParams] = useSearchParams();
   const today = useToday();
   const [fields, setFields] = useState<ItemFields>({
     kind: item?.kind ?? initialKind,
@@ -39,13 +40,18 @@ export function ItemForm({ block, item, initialKind }: ItemFormProps) {
   const valid = fields.front.trim() !== '' && fields.back.trim() !== '';
   const update = (patch: Partial<ItemFields>) => setFields((current) => ({ ...current, ...patch }));
 
+  const changeKind = (kind: ItemKind) => {
+    update({ kind });
+    if (!item) setSearchParams({ kind }, { replace: true });
+  };
+
   const addAnother = async () => {
     const needsConfirmation = await isBlockScheduled(block.id);
     if (needsConfirmation && !(await confirmProgressReset(block.title))) return;
     await addItems(block.id, [fields], today);
     setAddedCount((count) => count + 1);
     setFields({ kind: fields.kind, front: '', back: '' });
-    notifications.show({ message: fields.kind === 'card' ? 'Картку додано' : 'Нотатку додано' });
+    notifications.show({ message: fields.kind === 'card' ? 'Card added' : 'Note added' });
     firstFieldRef.current?.focus();
   };
 
@@ -70,13 +76,9 @@ export function ItemForm({ block, item, initialKind }: ItemFormProps) {
     >
       <Stack>
         <Text size="sm" c="dimmed">
-          Блок «{block.title}»{addedCount > 0 ? ` · додано: ${addedCount}` : ''}
+          Block “{block.title}”{addedCount > 0 ? ` · ${addedCount} added` : ''}
         </Text>
-        <SegmentedControl
-          value={fields.kind}
-          onChange={(kind) => update({ kind })}
-          data={KIND_OPTIONS}
-        />
+        <SegmentedControl value={fields.kind} onChange={changeKind} data={KIND_OPTIONS} />
         {fields.kind === 'card' ? (
           <CardFields
             block={block}
@@ -95,11 +97,11 @@ export function ItemForm({ block, item, initialKind }: ItemFormProps) {
         )}
         {item && <ItemReminder item={item} />}
         <Button type="submit" size="lg" disabled={!valid}>
-          {item ? 'Зберегти' : 'Додати'}
+          {item ? 'Save' : 'Add'}
         </Button>
         {!item && addedCount > 0 && (
           <Button variant="subtle" onClick={() => navigate(backTo)}>
-            Готово
+            Done
           </Button>
         )}
       </Stack>

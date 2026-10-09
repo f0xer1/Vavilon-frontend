@@ -34,9 +34,9 @@ export function BlockActionsMenu({
 
   const reset = async () => {
     const confirmed = await confirm({
-      title: 'Скинути прогрес?',
-      message: 'Блок стане новим — його треба буде вивчити знову.',
-      confirmLabel: 'Скинути',
+      title: 'Reset progress?',
+      message: 'The block becomes new and has to be learned again.',
+      confirmLabel: 'Reset',
       danger: true,
     });
     if (confirmed) await resetBlock(block.id, today);
@@ -44,9 +44,9 @@ export function BlockActionsMenu({
 
   const remove = async () => {
     const confirmed = await confirm({
-      title: 'Видалити блок?',
-      message: `Блок «${block.title}» і всі його елементи буде видалено.`,
-      confirmLabel: 'Видалити',
+      title: 'Delete block?',
+      message: `“${block.title}” and all its items will be deleted.`,
+      confirmLabel: 'Delete',
       danger: true,
     });
     if (!confirmed) return;
@@ -57,26 +57,26 @@ export function BlockActionsMenu({
   return (
     <Menu position="bottom-end">
       <Menu.Target>
-        <ActionIcon variant="subtle" size="lg" aria-label="Дії">
+        <ActionIcon variant="subtle" size="lg" aria-label="Actions">
           <IconDots />
         </ActionIcon>
       </Menu.Target>
       <Menu.Dropdown>
         <Menu.Item leftSection={<IconPencil size={18} />} onClick={onEdit}>
-          Редагувати
+          Edit
         </Menu.Item>
         {scheduled && (
           <Menu.Item leftSection={<IconCalendarEvent size={18} />} onClick={onReschedule}>
-            Перенести повторення
+            Reschedule
           </Menu.Item>
         )}
         {scheduled && (
           <Menu.Item leftSection={<IconRefresh size={18} />} onClick={() => void reset()}>
-            Скинути прогрес
+            Reset progress
           </Menu.Item>
         )}
         <Menu.Item color="red" leftSection={<IconTrash size={18} />} onClick={() => void remove()}>
-          Видалити
+          Delete
         </Menu.Item>
       </Menu.Dropdown>
     </Menu>

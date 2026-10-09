@@ -30,7 +30,7 @@ export function CardFields({ block, fields, onChange, firstFieldRef, autoFocus }
       />
       <Textarea
         label={languageName(block.backLang)}
-        description="Кілька варіантів — через кому, «;» або «/»"
+        description="Several answers — separate with a comma, “;” or “/”"
         value={fields.back}
         onChange={(event) => onChange({ back: event.currentTarget.value })}
         autosize

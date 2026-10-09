@@ -11,8 +11,8 @@ const MAX_TITLE_LENGTH = 500;
 type View = 'text' | 'preview';
 
 const VIEW_OPTIONS: { value: View; label: string }[] = [
-  { value: 'text', label: 'Текст' },
-  { value: 'preview', label: 'Вигляд' },
+  { value: 'text', label: 'Text' },
+  { value: 'preview', label: 'Preview' },
 ];
 
 interface NoteFieldsProps {
@@ -47,8 +47,8 @@ export function NoteFields({ fields, onChange, firstFieldRef, autoFocus }: NoteF
     <>
       <TextInput
         ref={firstFieldRef}
-        label="Заголовок"
-        placeholder="Наприклад: Відмінювання «być»"
+        label="Title"
+        placeholder="For example: Conjugation of “być”"
         value={fields.front}
         onChange={(event) => onChange({ front: event.currentTarget.value })}
         maxLength={MAX_TITLE_LENGTH}
@@ -63,7 +63,7 @@ export function NoteFields({ fields, onChange, firstFieldRef, autoFocus }: NoteF
             onClick={() => wrapSelectedText('**', '**')}
             disabled={view === 'preview'}
           >
-            Жирний
+            Bold
           </Button>
           <Button
             size="xs"
@@ -72,7 +72,7 @@ export function NoteFields({ fields, onChange, firstFieldRef, autoFocus }: NoteF
             onClick={() => wrapSelectedText('{{', '}}')}
             disabled={view === 'preview'}
           >
-            Сховати
+            Hide
           </Button>
         </Group>
         <SegmentedControl
@@ -85,12 +85,12 @@ export function NoteFields({ fields, onChange, firstFieldRef, autoFocus }: NoteF
       </Group>
       {view === 'preview' ? (
         <Paper withBorder p="md" mih={160}>
-          <NoteContent text={fields.back || '_Порожньо_'} />
+          <NoteContent text={fields.back || '_Empty_'} />
         </Paper>
       ) : (
         <Textarea
           ref={bodyRef}
-          description="Виділи слово й натисни «Сховати» — під час повторення воно буде прихованим."
+          description="Select a word and tap “Hide” — it will be hidden during review."
           value={fields.back}
           onChange={(event) => onChange({ back: event.currentTarget.value })}
           autosize

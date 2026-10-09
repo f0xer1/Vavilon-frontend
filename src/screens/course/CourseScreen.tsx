@@ -56,11 +56,11 @@ export function CourseScreen() {
             leftSection={<IconPlayerPlay size={20} />}
             onClick={() => setRequest(courseRequest(course, infos))}
           >
-            Запустити курс
+            Start course
           </Button>
         )}
         {blocks.length === 0 && (
-          <EmptyState icon={<IconSquareOff />} title="У курсі ще немає блоків" />
+          <EmptyState icon={<IconSquareOff />} title="No blocks in this course yet" />
         )}
         {blocks.map((info) => (
           <BlockRow
@@ -76,7 +76,7 @@ export function CourseScreen() {
           leftSection={<IconPlus size={18} />}
           onClick={() => setCreatingBlock(true)}
         >
-          Блок
+          Block
         </Button>
       </Stack>
 
@@ -90,7 +90,7 @@ export function CourseScreen() {
       <DateDialog
         opened={settingReminder}
         onClose={() => setSettingReminder(false)}
-        title="Нагадати пройти курс"
+        title="Remind me about this course"
         today={today}
         initial={course.remindOn}
         onSave={saveReminder}

@@ -29,7 +29,7 @@ export type BackupFile = z.infer<typeof backupFileSchema>;
 
 export class InvalidBackupError extends Error {
   constructor() {
-    super('Це не файл резервної копії Vavilon');
+    super('This is not a Vavilon backup file');
   }
 }
 

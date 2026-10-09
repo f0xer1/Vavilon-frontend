@@ -26,7 +26,7 @@ export function TodayScreen() {
   const nothingToDo = toReview.length === 0 && toLearn.length === 0 && !hasReminders;
 
   return (
-    <Page title="Сьогодні" actions={<StreakBadge />}>
+    <Page title="Today" actions={<StreakBadge />}>
       <Stack gap="lg">
         <ContinueSessionButton today={today} />
         <ReviewSection blocks={toReview} today={today} onStart={setRequest} />

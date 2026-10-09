@@ -36,12 +36,12 @@ export function BlockFormModal({ opened, onClose, block, ...formProps }: BlockFo
   };
 
   return (
-    <Modal opened={opened} onClose={onClose} title={block ? 'Блок' : 'Новий блок'} centered>
+    <Modal opened={opened} onClose={onClose} title={block ? 'Block' : 'New block'} centered>
       {ready && (
         <BlockForm
           initialFields={initialFields}
           courses={courses}
-          submitLabel={block ? 'Зберегти' : 'Створити'}
+          submitLabel={block ? 'Save' : 'Create'}
           onSubmit={save}
         />
       )}
@@ -61,7 +61,7 @@ function BlockForm({ initialFields, courses, submitLabel, onSubmit }: BlockFormP
   const update = (patch: Partial<BlockFields>) =>
     setFields((current) => ({ ...current, ...patch }));
   const courseOptions = [
-    { value: WITHOUT_COURSE, label: 'Без курсу' },
+    { value: WITHOUT_COURSE, label: 'No course' },
     ...courses.map((course) => ({ value: course.id, label: course.title })),
   ];
   const valid = fields.title.trim() !== '';
@@ -75,27 +75,27 @@ function BlockForm({ initialFields, courses, submitLabel, onSubmit }: BlockFormP
     >
       <Stack>
         <TextInput
-          label="Назва"
-          placeholder="Їжа"
+          label="Title"
+          placeholder="Food"
           value={fields.title}
           onChange={(event) => update({ title: event.currentTarget.value })}
           data-autofocus
           maxLength={200}
         />
         <Select
-          label="Курс"
+          label="Course"
           data={courseOptions}
           value={fields.courseId ?? WITHOUT_COURSE}
           onChange={(value) => update({ courseId: value || null })}
           allowDeselect={false}
         />
         <LanguageSelect
-          label="Мова лицьової сторони"
+          label="Front language"
           value={fields.frontLang}
           onChange={(frontLang) => update({ frontLang })}
         />
         <LanguageSelect
-          label="Мова зворотної сторони"
+          label="Back language"
           value={fields.backLang}
           onChange={(backLang) => update({ backLang })}
         />

@@ -21,7 +21,7 @@ export function SessionResult({ active, today }: { active: ActiveSession; today:
     <div className={classes.screen}>
       <Stack gap="md" py="lg" style={{ flex: 1 }}>
         <Title order={2} ta="center">
-          Готово!
+          Done!
         </Title>
         {session.results.map((result) => (
           <ResultRow
@@ -35,7 +35,7 @@ export function SessionResult({ active, today }: { active: ActiveSession; today:
       </Stack>
       <div className={classes.footer}>
         <Button size="lg" fullWidth onClick={() => void done()}>
-          Готово
+          Done
         </Button>
       </div>
     </div>

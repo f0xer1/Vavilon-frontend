@@ -20,8 +20,8 @@ describe('cloze', () => {
 
 describe('plainPreview', () => {
   it('removes markdown and cloze markup', () => {
-    expect(plainPreview('**Теперішній час**\n- ja {{mam}}\n- ty _masz_\n\n# Тема')).toBe(
-      'Теперішній час ja mam ty masz Тема',
+    expect(plainPreview('**Present tense**\n- ja {{mam}}\n- ty _masz_\n\n# Topic')).toBe(
+      'Present tense ja mam ty masz Topic',
     );
   });
 

@@ -51,10 +51,10 @@ describe('isDay', () => {
 
 describe('relativeDay', () => {
   it('describes nearby days', () => {
-    expect(relativeDay('2026-10-09', '2026-10-09')).toBe('сьогодні');
-    expect(relativeDay('2026-10-10', '2026-10-09')).toBe('завтра');
-    expect(relativeDay('2026-10-08', '2026-10-09')).toBe('вчора');
-    expect(relativeDay('2026-10-14', '2026-10-09')).toBe('через 5 дн.');
-    expect(relativeDay('2026-10-06', '2026-10-09')).toBe('3 дн. тому');
+    expect(relativeDay('2026-10-09', '2026-10-09')).toBe('today');
+    expect(relativeDay('2026-10-10', '2026-10-09')).toBe('tomorrow');
+    expect(relativeDay('2026-10-08', '2026-10-09')).toBe('yesterday');
+    expect(relativeDay('2026-10-14', '2026-10-09')).toBe('in 5 days');
+    expect(relativeDay('2026-10-06', '2026-10-09')).toBe('3 days ago');
   });
 });
