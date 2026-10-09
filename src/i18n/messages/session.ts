@@ -10,6 +10,10 @@ const en = {
     didntKnow: 'Didn’t know',
     knewIt: 'Knew it',
   },
+  swipe: {
+    hint: 'Tap the card to flip it. Swipe right if you know it, left if you don’t.',
+    undo: 'Undo',
+  },
   write: {
     placeholder: 'Answer',
     dontKnow: 'Don’t know',
@@ -42,6 +46,10 @@ const uk: typeof en = {
     didntKnow: 'Не знаю',
     knewIt: 'Знаю',
   },
+  swipe: {
+    hint: 'Торкнись картки, щоб перевернути. Свайп вправо — знаю, вліво — не знаю.',
+    undo: 'Скасувати',
+  },
   write: {
     placeholder: 'Відповідь',
     dontKnow: 'Не знаю',
@@ -73,6 +81,10 @@ const pl: typeof en = {
     showAnswer: 'Pokaż odpowiedź',
     didntKnow: 'Nie wiem',
     knewIt: 'Wiem',
+  },
+  swipe: {
+    hint: 'Stuknij fiszkę, aby ją odwrócić. Przesuń w prawo, jeśli wiesz, w lewo — jeśli nie.',
+    undo: 'Cofnij',
   },
   write: {
     placeholder: 'Odpowiedź',

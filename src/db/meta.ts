@@ -27,6 +27,7 @@ export interface MetaValues {
   activeSession: Session;
   sessionPrefs: SessionPrefs;
   lastLanguagePair: LanguagePair;
+  swipeHintSeen: boolean;
 }
 
 export type MetaKey = keyof MetaValues;

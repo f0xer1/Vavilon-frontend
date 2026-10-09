@@ -6,6 +6,7 @@ import {
   isFinished,
   pickSide,
   roundProgress,
+  roundTally,
   type Segment,
   type SegmentResult,
   type Session,
@@ -128,6 +129,18 @@ describe('roundProgress', () => {
     session = answer(session, true, keepOrder).session;
     expect(firstSegment(session).round).toBe(2);
     expect(roundProgress(firstSegment(session))).toEqual({ shown: 0, total: 1 });
+  });
+});
+
+describe('roundTally', () => {
+  it('counts known and missed answers of the current round', () => {
+    let session = makeSession([{ blockId: 'b1', itemIds: ['a', 'b', 'c'] }]);
+    expect(roundTally(firstSegment(session))).toEqual({ known: 0, missed: 0 });
+    session = answer(session, false, keepOrder).session;
+    session = answer(session, true, keepOrder).session;
+    expect(roundTally(firstSegment(session))).toEqual({ known: 1, missed: 1 });
+    session = answer(session, true, keepOrder).session;
+    expect(roundTally(firstSegment(session))).toEqual({ known: 0, missed: 0 });
   });
 });
 
