@@ -2,6 +2,7 @@ const en = {
   tabs: {
     today: 'Today',
     library: 'Library',
+    progress: 'Progress',
     schedule: 'Schedule',
     profile: 'Profile',
   },
@@ -20,6 +21,7 @@ const uk: typeof en = {
   tabs: {
     today: 'Сьогодні',
     library: 'Бібліотека',
+    progress: 'Прогрес',
     schedule: 'Розклад',
     profile: 'Профіль',
   },
@@ -39,6 +41,7 @@ const pl: typeof en = {
   tabs: {
     today: 'Dziś',
     library: 'Biblioteka',
+    progress: 'Postępy',
     schedule: 'Plan',
     profile: 'Profil',
   },

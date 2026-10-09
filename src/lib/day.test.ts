@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { addDays, dayOf, daysBetween, isDay } from './day';
+import { addDays, dayOf, daysBetween, isDay, minDay, startOfWeek, weekdayIndex } from './day';
 
 describe('dayOf', () => {
   it('returns the local calendar day', () => {
@@ -46,5 +46,21 @@ describe('isDay', () => {
     expect(isDay('2026-10-09')).toBe(true);
     expect(isDay('2026-1-9')).toBe(false);
     expect(isDay(null)).toBe(false);
+  });
+});
+
+describe('weeks', () => {
+  it('indexes weekdays from Monday', () => {
+    expect(weekdayIndex('2026-10-05')).toBe(0);
+    expect(weekdayIndex('2026-10-11')).toBe(6);
+  });
+
+  it('finds the Monday of the week', () => {
+    expect(startOfWeek('2026-10-09')).toBe('2026-10-05');
+    expect(startOfWeek('2026-10-05')).toBe('2026-10-05');
+  });
+
+  it('picks the earlier day', () => {
+    expect(minDay('2026-10-09', '2026-10-05')).toBe('2026-10-05');
   });
 });

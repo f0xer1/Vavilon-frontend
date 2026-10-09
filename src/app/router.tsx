@@ -6,6 +6,7 @@ import { ItemEditorScreen } from '../screens/item-editor/ItemEditorScreen';
 import { LibraryScreen } from '../screens/library/LibraryScreen';
 import { LoginScreen } from '../screens/login/LoginScreen';
 import { ProfileScreen } from '../screens/profile/ProfileScreen';
+import { ProgressScreen } from '../screens/progress/ProgressScreen';
 import { ScheduleScreen } from '../screens/schedule/ScheduleScreen';
 import { SessionScreen } from '../screens/session/SessionScreen';
 import { TodayScreen } from '../screens/today/TodayScreen';
@@ -28,6 +29,7 @@ export const router = createBrowserRouter([
           { path: 'library/blocks/:blockId/items/new', element: <ItemEditorScreen /> },
           { path: 'library/blocks/:blockId/items/:itemId', element: <ItemEditorScreen /> },
           { path: 'library/blocks/:blockId/import', element: <ImportScreen /> },
+          { path: 'progress', element: <ProgressScreen /> },
           { path: 'schedule', element: <ScheduleScreen /> },
           { path: 'profile', element: <ProfileScreen /> },
         ],

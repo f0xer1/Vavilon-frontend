@@ -12,6 +12,7 @@ import { itemEditor } from './itemEditor';
 import { library } from './library';
 import { login } from './login';
 import { profile } from './profile';
+import { progress } from './progress';
 import { schedule } from './schedule';
 import { session } from './session';
 import { startSession } from './startSession';
@@ -36,6 +37,7 @@ function messagesFor(language: UiLanguage) {
     session: session[language],
     schedule: schedule[language],
     profile: profile[language],
+    progress: progress[language],
   };
 }
 

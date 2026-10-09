@@ -34,3 +34,15 @@ export function addDays(day: Day, days: number): Day {
 export function daysBetween(from: Day, to: Day): number {
   return Math.round((toUtcMs(to) - toUtcMs(from)) / DAY_MS);
 }
+
+export function weekdayIndex(day: Day): number {
+  return (new Date(toUtcMs(day)).getUTCDay() + 6) % 7;
+}
+
+export function startOfWeek(day: Day): Day {
+  return addDays(day, -weekdayIndex(day));
+}
+
+export function minDay(a: Day, b: Day): Day {
+  return a < b ? a : b;
+}
