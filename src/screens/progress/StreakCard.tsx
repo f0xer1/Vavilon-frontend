@@ -1,4 +1,4 @@
-import { Divider, Group, Paper, Stack, Text, ThemeIcon } from '@mantine/core';
+import { Card, Divider, Group, Stack, Text, ThemeIcon } from '@mantine/core';
 import { IconFlame } from '@tabler/icons-react';
 import { useMessages } from '../../i18n/context';
 import type { Day } from '../../lib/day';
@@ -17,7 +17,7 @@ export function StreakCard({ streaks, summary, atRisk, firstDay, today }: Streak
   const t = useMessages();
   const sameYear = firstDay.slice(0, 4) === today.slice(0, 4);
   return (
-    <Paper withBorder p="md">
+    <Card>
       <Stack gap="sm">
         <Group wrap="nowrap" gap="md">
           <ThemeIcon size={56} radius="xl" variant="light" color={atRisk ? 'gray' : 'orange'}>
@@ -50,6 +50,6 @@ export function StreakCard({ streaks, summary, atRisk, firstDay, today }: Streak
           </Text>
         </Group>
       </Stack>
-    </Paper>
+    </Card>
   );
 }

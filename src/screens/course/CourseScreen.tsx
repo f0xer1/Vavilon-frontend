@@ -6,6 +6,7 @@ import { BlockFormModal } from '../../components/blocks/BlockFormModal';
 import { BlockRow } from '../../components/blocks/BlockRow';
 import { CourseFormModal } from '../../components/courses/CourseFormModal';
 import { DateDialog } from '../../components/dialogs/DateDialog';
+import { ListGroup } from '../../components/list/ListGroup';
 import { Page } from '../../components/page/Page';
 import { StartSessionDrawer } from '../../components/session/StartSessionDrawer';
 import { courseRequest, type StartRequest } from '../../components/session/startRequests';
@@ -62,15 +63,19 @@ export function CourseScreen() {
           </Button>
         )}
         {blocks.length === 0 && <EmptyState icon={<IconSquareOff />} title={t.course.empty} />}
-        {blocks.map((info) => (
-          <BlockRow
-            key={info.block.id}
-            info={info}
-            today={today}
-            showCourse={false}
-            onClick={() => navigate(`/library/blocks/${info.block.id}`)}
-          />
-        ))}
+        {blocks.length > 0 && (
+          <ListGroup>
+            {blocks.map((info) => (
+              <BlockRow
+                key={info.block.id}
+                info={info}
+                today={today}
+                showCourse={false}
+                onClick={() => navigate(`/library/blocks/${info.block.id}`)}
+              />
+            ))}
+          </ListGroup>
+        )}
         <Button
           variant="light"
           leftSection={<IconPlus size={18} />}

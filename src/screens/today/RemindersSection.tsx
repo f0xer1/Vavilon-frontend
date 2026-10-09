@@ -1,5 +1,6 @@
-import { Button, Group, Paper, Stack, Text, Title } from '@mantine/core';
+import { Button, Group, Stack, Text, Title } from '@mantine/core';
 import { IconBell } from '@tabler/icons-react';
+import { ListGroup } from '../../components/list/ListGroup';
 import {
   courseRequest,
   remindersRequest,
@@ -32,13 +33,17 @@ export function RemindersSection({ reminders, infos, onStart }: RemindersSection
           {t.today.reminders.reviewItems(reminders.items.length)}
         </Button>
       )}
-      {reminders.courses.map((course) => (
-        <CourseReminder
-          key={course.id}
-          course={course}
-          onRun={() => onStart(courseRequest(t, course, infos))}
-        />
-      ))}
+      {reminders.courses.length > 0 && (
+        <ListGroup>
+          {reminders.courses.map((course) => (
+            <CourseReminder
+              key={course.id}
+              course={course}
+              onRun={() => onStart(courseRequest(t, course, infos))}
+            />
+          ))}
+        </ListGroup>
+      )}
     </Stack>
   );
 }
@@ -46,24 +51,18 @@ export function RemindersSection({ reminders, infos, onStart }: RemindersSection
 function CourseReminder({ course, onRun }: { course: Course; onRun: () => void }) {
   const t = useMessages();
   return (
-    <Paper withBorder p="sm">
-      <Group justify="space-between" wrap="nowrap">
-        <Text fw={600} truncate>
-          {course.title}
-        </Text>
-        <Group gap="xs" wrap="nowrap">
-          <Button
-            size="xs"
-            variant="subtle"
-            onClick={() => void setCourseReminder(course.id, null)}
-          >
-            {t.common.actions.done}
-          </Button>
-          <Button size="xs" onClick={onRun}>
-            {t.common.actions.start}
-          </Button>
-        </Group>
+    <Group justify="space-between" wrap="nowrap" py="sm" px="md">
+      <Text fw={600} truncate>
+        {course.title}
+      </Text>
+      <Group gap="xs" wrap="nowrap">
+        <Button size="xs" variant="subtle" onClick={() => void setCourseReminder(course.id, null)}>
+          {t.common.actions.done}
+        </Button>
+        <Button size="xs" onClick={onRun}>
+          {t.common.actions.start}
+        </Button>
       </Group>
-    </Paper>
+    </Group>
   );
 }

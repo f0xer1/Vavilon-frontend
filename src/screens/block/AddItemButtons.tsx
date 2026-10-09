@@ -1,4 +1,5 @@
 import { Button, SimpleGrid } from '@mantine/core';
+import { IconPlus } from '@tabler/icons-react';
 import { useNavigate } from 'react-router';
 import { useMessages } from '../../i18n/context';
 
@@ -14,7 +15,14 @@ export function AddItemButtons({ blockId }: { blockId: string }) {
   return (
     <SimpleGrid cols={3} spacing="xs">
       {buttons.map(({ label, path }) => (
-        <Button key={path} variant="default" size="sm" px="xxs" onClick={() => navigate(path)}>
+        <Button
+          key={path}
+          variant="default"
+          size="sm"
+          px="xxs"
+          leftSection={<IconPlus size={16} />}
+          onClick={() => navigate(path)}
+        >
           {label}
         </Button>
       ))}

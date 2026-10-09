@@ -1,4 +1,4 @@
-import { Button, NumberInput, Paper, Stack, TextInput, Title } from '@mantine/core';
+import { Button, Card, NumberInput, Stack, TextInput, Title } from '@mantine/core';
 import { notifications } from '@mantine/notifications';
 import { useState } from 'react';
 import { useSettings } from '../../db/hooks';
@@ -10,9 +10,9 @@ import type { SrsSettings } from '../../lib/srs';
 export function SettingsCard() {
   const settings = useSettings();
   return (
-    <Paper withBorder p="md">
+    <Card>
       <SettingsForm key={JSON.stringify(settings)} settings={settings} />
-    </Paper>
+    </Card>
   );
 }
 

@@ -1,5 +1,7 @@
-import { Button, Stack, Title } from '@mantine/core';
+import { Button, Stack, ThemeIcon, Title } from '@mantine/core';
+import { IconCheck } from '@tabler/icons-react';
 import { useNavigate } from 'react-router';
+import { ListGroup } from '../../../components/list/ListGroup';
 import { useBlockInfos } from '../../../db/hooks';
 import { finishSession } from '../../../db/sessions';
 import { useMessages } from '../../../i18n/context';
@@ -30,19 +32,26 @@ export function SessionResult({ active, today }: { active: ActiveSession; today:
 
   return (
     <div className={classes.screen}>
-      <Stack gap="md" py="lg" flex={1}>
-        <Title order={2} ta="center">
-          {t.session.result.title}
-        </Title>
-        {session.results.map((result) => (
-          <ResultRow
-            key={result.blockId ?? 'reminders'}
-            result={result}
-            block={result.blockId ? blocks.get(result.blockId) : undefined}
-            nextLevel={nextLevelFor(result.blockId)}
-            today={today}
-          />
-        ))}
+      <Stack gap="lg" py="lg" flex={1}>
+        <Stack gap="sm" align="center" pt="xl">
+          <ThemeIcon size={64} radius="xl" variant="light" color="green">
+            <IconCheck size={36} />
+          </ThemeIcon>
+          <Title order={2} ta="center">
+            {t.session.result.title}
+          </Title>
+        </Stack>
+        <ListGroup>
+          {session.results.map((result) => (
+            <ResultRow
+              key={result.blockId ?? 'reminders'}
+              result={result}
+              block={result.blockId ? blocks.get(result.blockId) : undefined}
+              nextLevel={nextLevelFor(result.blockId)}
+              today={today}
+            />
+          ))}
+        </ListGroup>
         <MissedItems itemIds={missedIds} items={items} today={today} />
       </Stack>
       <div className={classes.footer}>

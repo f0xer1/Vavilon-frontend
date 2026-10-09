@@ -1,0 +1,18 @@
+.row {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--mantine-spacing-sm);
+  padding: var(--mantine-spacing-sm) var(--mantine-spacing-md);
+}
+
+.row:active {
+  background-color: var(--mantine-color-default-hover);
+}
+
+@media (hover: hover) {
+  .row:hover {
+    background-color: var(--mantine-color-default-hover);
+  }
+}

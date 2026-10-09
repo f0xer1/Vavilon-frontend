@@ -1,4 +1,4 @@
-import { Group, Paper, Text } from '@mantine/core';
+import { Box, Group, RingProgress, Text } from '@mantine/core';
 import { IconArrowUpRight } from '@tabler/icons-react';
 import { levelLabel } from '../../../components/session/levelLabel';
 import type { Block } from '../../../db/types';
@@ -9,6 +9,8 @@ import type { Level } from '../../../lib/level';
 import type { SegmentResult } from '../../../lib/session';
 
 const GOOD_RESULT_PCT = 80;
+const RING_SIZE = 56;
+const RING_THICKNESS = 5;
 
 function scheduleDescription(t: Messages, result: SegmentResult, today: Day): string {
   const texts = t.session.result;
@@ -29,27 +31,36 @@ interface ResultRowProps {
 
 export function ResultRow({ result, block, nextLevel, today }: ResultRowProps) {
   const t = useMessages();
+  const color = result.firstTryPct >= GOOD_RESULT_PCT ? 'green' : 'orange';
   return (
-    <Paper withBorder p="sm">
-      <Group justify="space-between" wrap="nowrap">
+    <Group wrap="nowrap" gap="sm" py="sm" px="md">
+      <Box flex={1} miw={0}>
         <Text fw={600} truncate>
           {block?.title ?? t.session.reminders}
         </Text>
-        <Text fw={600} c={result.firstTryPct >= GOOD_RESULT_PCT ? 'green' : 'orange'}>
-          {result.firstTryPct}%
+        <Text size="sm" c="dimmed">
+          {scheduleDescription(t, result, today)}
         </Text>
-      </Group>
-      <Text size="sm" c="dimmed">
-        {scheduleDescription(t, result, today)}
-      </Text>
-      {nextLevel !== undefined && (
-        <Group gap={4} wrap="nowrap" mt={4}>
-          <IconArrowUpRight size={16} />
-          <Text size="sm" fw={600}>
-            {t.session.result.nextTime(levelLabel(t, block ?? null, nextLevel))}
+        {nextLevel !== undefined && (
+          <Group gap="xxs" wrap="nowrap" mt="xxs" c="var(--mantine-primary-color-filled)">
+            <IconArrowUpRight size={16} />
+            <Text size="sm" fw={600}>
+              {t.session.result.nextTime(levelLabel(t, block ?? null, nextLevel))}
+            </Text>
+          </Group>
+        )}
+      </Box>
+      <RingProgress
+        size={RING_SIZE}
+        thickness={RING_THICKNESS}
+        roundCaps
+        sections={[{ value: result.firstTryPct, color }]}
+        label={
+          <Text size="xs" fw={700} ta="center">
+            {result.firstTryPct}%
           </Text>
-        </Group>
-      )}
-    </Paper>
+        }
+      />
+    </Group>
   );
 }

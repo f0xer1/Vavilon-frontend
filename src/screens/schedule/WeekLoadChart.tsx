@@ -1,4 +1,4 @@
-import { Box, Group, Paper, Stack, Text } from '@mantine/core';
+import { Box, Card, Group, Stack, Text } from '@mantine/core';
 import { useMessages } from '../../i18n/context';
 import type { Day } from '../../lib/day';
 import { type BlockInfo, weekLoad } from '../../lib/overview';
@@ -10,7 +10,7 @@ export function WeekLoadChart({ infos, today }: { infos: BlockInfo[]; today: Day
   const days = weekLoad(infos, today);
   const busiest = Math.max(1, ...days.map((day) => day.count));
   return (
-    <Paper withBorder p="sm">
+    <Card>
       <Text size="sm" c="dimmed" mb="xs">
         {t.schedule.weekLoad}
       </Text>
@@ -40,6 +40,6 @@ export function WeekLoadChart({ infos, today }: { infos: BlockInfo[]; today: Day
           );
         })}
       </Group>
-    </Paper>
+    </Card>
   );
 }

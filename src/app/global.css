@@ -9,6 +9,11 @@ body {
 }
 
 body {
+  --canvas-color: light-dark(var(--mantine-color-gray-1), var(--mantine-color-dark-8));
+  --surface-color: light-dark(var(--mantine-color-white), var(--mantine-color-dark-6));
+  --bar-color: color-mix(in srgb, var(--canvas-color) 82%, transparent);
+
   padding-left: env(safe-area-inset-left);
   padding-right: env(safe-area-inset-right);
+  background-color: var(--canvas-color);
 }

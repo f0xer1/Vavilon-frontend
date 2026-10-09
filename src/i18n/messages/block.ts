@@ -2,9 +2,9 @@ import { countOf } from '../plural';
 
 const en = {
   addButtons: {
-    card: '+ Card',
-    note: '+ Note',
-    list: '+ List',
+    card: 'Card',
+    note: 'Note',
+    list: 'List',
   },
   startButton: {
     learn: 'Learn',
@@ -41,9 +41,9 @@ const en = {
 
 const uk: typeof en = {
   addButtons: {
-    card: '+ Картка',
-    note: '+ Нотатка',
-    list: '+ Список',
+    card: 'Картка',
+    note: 'Нотатка',
+    list: 'Список',
   },
   startButton: {
     learn: 'Вивчити',
@@ -85,9 +85,9 @@ const uk: typeof en = {
 
 const pl: typeof en = {
   addButtons: {
-    card: '+ Fiszka',
-    note: '+ Notatka',
-    list: '+ Lista',
+    card: 'Fiszka',
+    note: 'Notatka',
+    list: 'Lista',
   },
   startButton: {
     learn: 'Ucz się',

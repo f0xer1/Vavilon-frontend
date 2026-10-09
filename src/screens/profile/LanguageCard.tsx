@@ -1,4 +1,4 @@
-import { Paper, SegmentedControl, Stack, Title } from '@mantine/core';
+import { Card, SegmentedControl, Stack, Title } from '@mantine/core';
 import { saveUiLanguage } from '../../db/settings';
 import { useMessages, useUiLanguage } from '../../i18n/context';
 import { isUiLanguage, UI_LANGUAGE_NAMES, UI_LANGUAGES } from '../../i18n/languages';
@@ -13,7 +13,7 @@ export function LanguageCard() {
   const language = useUiLanguage();
 
   return (
-    <Paper withBorder p="md">
+    <Card>
       <Stack gap="sm">
         <Title order={5}>{t.profile.language}</Title>
         <SegmentedControl
@@ -25,6 +25,6 @@ export function LanguageCard() {
           }}
         />
       </Stack>
-    </Paper>
+    </Card>
   );
 }

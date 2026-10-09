@@ -7,7 +7,9 @@
   display: flex;
   height: calc(var(--tab-bar-height) + env(safe-area-inset-bottom));
   padding-bottom: env(safe-area-inset-bottom);
-  background: var(--mantine-color-body);
+  background: var(--bar-color);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
   border-top: 1px solid var(--mantine-color-default-border);
 }
 
@@ -25,4 +27,5 @@
 
 .tab[aria-current="page"] {
   color: var(--mantine-primary-color-filled);
+  font-weight: var(--mantine-font-weight-medium);
 }

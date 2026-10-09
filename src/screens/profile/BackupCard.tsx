@@ -1,4 +1,4 @@
-import { Button, FileButton, Group, Paper, Stack, Text, Title } from '@mantine/core';
+import { Button, Card, FileButton, Group, Stack, Text, Title } from '@mantine/core';
 import { notifications } from '@mantine/notifications';
 import { IconDownload, IconUpload } from '@tabler/icons-react';
 import { exportBackup, InvalidBackupError, importBackup } from '../../db/backup';
@@ -31,7 +31,7 @@ export function BackupCard() {
   };
 
   return (
-    <Paper withBorder p="md">
+    <Card>
       <Stack gap="xs">
         <Title order={5}>{t.profile.backup.title}</Title>
         <Text size="sm" c="dimmed">
@@ -54,6 +54,6 @@ export function BackupCard() {
           </FileButton>
         </Group>
       </Stack>
-    </Paper>
+    </Card>
   );
 }

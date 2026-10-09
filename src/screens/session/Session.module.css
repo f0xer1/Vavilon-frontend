@@ -31,5 +31,5 @@
   position: sticky;
   bottom: 0;
   padding-top: var(--mantine-spacing-sm);
-  background: var(--mantine-color-body);
+  background: var(--canvas-color);
 }

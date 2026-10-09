@@ -3,10 +3,12 @@ import { cardFontSize } from './cardFontSize';
 
 describe('cardFontSize', () => {
   it('steps down the Mantine heading scale as the text grows', () => {
-    expect(cardFontSize('pies')).toBe('h2');
-    expect(cardFontSize('x'.repeat(40))).toBe('h2');
-    expect(cardFontSize('x'.repeat(41))).toBe('h3');
-    expect(cardFontSize('x'.repeat(120))).toBe('h3');
-    expect(cardFontSize('x'.repeat(121))).toBe('h4');
+    expect(cardFontSize('pies')).toBe('h1');
+    expect(cardFontSize('x'.repeat(24))).toBe('h1');
+    expect(cardFontSize('x'.repeat(25))).toBe('h2');
+    expect(cardFontSize('x'.repeat(60))).toBe('h2');
+    expect(cardFontSize('x'.repeat(61))).toBe('h3');
+    expect(cardFontSize('x'.repeat(140))).toBe('h3');
+    expect(cardFontSize('x'.repeat(141))).toBe('h4');
   });
 });

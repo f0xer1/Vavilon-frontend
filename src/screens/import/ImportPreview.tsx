@@ -1,4 +1,4 @@
-import { Alert, Paper, Table, Text } from '@mantine/core';
+import { Alert, Card, Table, Text } from '@mantine/core';
 import { useMessages } from '../../i18n/context';
 import type { ImportedRow, SkippedLine } from '../../lib/listImport';
 
@@ -19,8 +19,8 @@ export function ImportPreview({ rows, skipped }: { rows: ImportedRow[]; skipped:
         </Alert>
       )}
       {rows.length > 0 && (
-        <Paper withBorder>
-          <Table striped>
+        <Card padding={0}>
+          <Table horizontalSpacing="md" verticalSpacing="xs">
             <Table.Tbody>
               {rows.slice(0, PREVIEW_ROW_LIMIT).map((row) => (
                 <Table.Tr key={row.line}>
@@ -35,7 +35,7 @@ export function ImportPreview({ rows, skipped }: { rows: ImportedRow[]; skipped:
               {t.importList.moreRows(rows.length - PREVIEW_ROW_LIMIT)}
             </Text>
           )}
-        </Paper>
+        </Card>
       )}
     </>
   );
