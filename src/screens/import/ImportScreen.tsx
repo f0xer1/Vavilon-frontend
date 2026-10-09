@@ -9,17 +9,18 @@ import { useBlock, useToday } from '../../db/hooks';
 import { addItems } from '../../db/items';
 import { isBlockScheduled } from '../../db/progress';
 import type { Block } from '../../db/types';
-import { languageName } from '../../lib/languages';
+import { useMessages } from '../../i18n/context';
+import type { Messages } from '../../i18n/messages';
 import { parseList } from '../../lib/listImport';
-import { pluralize } from '../../lib/plural';
 import { ImportPreview } from './ImportPreview';
 
 const ACCEPTED_FILES = '.csv,.txt,.tsv,text/plain,text/csv';
 
-function formatHint(block: Block): string {
-  const front = languageName(block.frontLang);
-  const back = languageName(block.backLang);
-  return `One line per card: “${front} — ${back}”. Separator: dash, tab, “;” or comma (CSV).`;
+function formatHint(t: Messages, block: Block): string {
+  return t.importList.hint(
+    t.format.languageName(block.frontLang),
+    t.format.languageName(block.backLang),
+  );
 }
 
 export function ImportScreen() {
@@ -31,6 +32,7 @@ export function ImportScreen() {
 }
 
 function ImportForm({ block }: { block: Block }) {
+  const t = useMessages();
   const navigate = useNavigate();
   const today = useToday();
   const [text, setText] = useState('');
@@ -44,22 +46,22 @@ function ImportForm({ block }: { block: Block }) {
 
   const importRows = async () => {
     const needsConfirmation = await isBlockScheduled(block.id);
-    if (needsConfirmation && !(await confirmProgressReset(block.title))) return;
+    if (needsConfirmation && !(await confirmProgressReset(t, block.title))) return;
     setImporting(true);
     const cards = parsed.rows.map(({ front, back }) => ({ kind: 'card' as const, front, back }));
     await addItems(block.id, cards, today);
-    notifications.show({ message: `Added ${pluralize(cards.length, 'card')}` });
+    notifications.show({ message: t.importList.addedCards(cards.length) });
     navigate(backTo);
   };
 
   return (
-    <Page title="Import list" backTo={backTo}>
+    <Page title={t.importList.title} backTo={backTo}>
       <Stack>
         <Text size="sm" c="dimmed">
-          {formatHint(block)}
+          {formatHint(t, block)}
         </Text>
         <Textarea
-          placeholder={'pies — dog\nkot — cat\nchleb — bread'}
+          placeholder={t.importList.placeholder}
           value={text}
           onChange={(event) => setText(event.currentTarget.value)}
           autosize
@@ -71,7 +73,7 @@ function ImportForm({ block }: { block: Block }) {
           <FileButton onChange={(file) => void loadFile(file)} accept={ACCEPTED_FILES}>
             {(props) => (
               <Button variant="default" leftSection={<IconFileUpload size={18} />} {...props}>
-                Choose file
+                {t.importList.chooseFile}
               </Button>
             )}
           </FileButton>
@@ -83,7 +85,9 @@ function ImportForm({ block }: { block: Block }) {
           loading={importing}
           onClick={() => void importRows()}
         >
-          {parsed.rows.length > 0 ? `Add ${pluralize(parsed.rows.length, 'card')}` : 'Add'}
+          {parsed.rows.length > 0
+            ? t.importList.addCards(parsed.rows.length)
+            : t.common.actions.add}
         </Button>
       </Stack>
     </Page>

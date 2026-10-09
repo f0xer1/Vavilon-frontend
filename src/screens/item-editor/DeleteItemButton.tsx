@@ -4,14 +4,17 @@ import { useNavigate } from 'react-router';
 import { confirm } from '../../components/dialogs/confirm';
 import { deleteItem } from '../../db/items';
 import type { Item } from '../../db/types';
+import { useMessages } from '../../i18n/context';
 
 export function DeleteItemButton({ item, backTo }: { item: Item; backTo: string }) {
+  const t = useMessages();
   const navigate = useNavigate();
   const remove = async () => {
     const confirmed = await confirm({
-      title: 'Delete item?',
-      message: 'The item will be removed from the block. Block progress won’t change.',
-      confirmLabel: 'Delete',
+      title: t.itemEditor.delete.title,
+      message: t.itemEditor.delete.message,
+      confirmLabel: t.common.actions.delete,
+      cancelLabel: t.common.actions.cancel,
       danger: true,
     });
     if (!confirmed) return;
@@ -23,7 +26,7 @@ export function DeleteItemButton({ item, backTo }: { item: Item; backTo: string 
       variant="subtle"
       color="red"
       size="lg"
-      aria-label="Delete"
+      aria-label={t.common.actions.delete}
       onClick={() => void remove()}
     >
       <IconTrash />

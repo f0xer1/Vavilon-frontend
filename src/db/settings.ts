@@ -1,3 +1,4 @@
+import { DEFAULT_UI_LANGUAGE, isUiLanguage, type UiLanguage } from '../i18n/languages';
 import { DEFAULT_SETTINGS, type SrsSettings } from '../lib/srs';
 import { database } from './database';
 import { SETTINGS_RECORD_ID, type SettingsRecord } from './types';
@@ -30,17 +31,38 @@ export function sanitizeSettings(raw: Partial<SrsSettings> | undefined): SrsSett
   };
 }
 
-export async function loadSettings(): Promise<SrsSettings> {
+async function loadSettingsRecord(): Promise<SettingsRecord | undefined> {
   const record = await database.settings.get(SETTINGS_RECORD_ID);
-  return sanitizeSettings(record?.deletedAt === null ? record : undefined);
+  return record?.deletedAt === null ? record : undefined;
+}
+
+export async function loadSettings(): Promise<SrsSettings> {
+  return sanitizeSettings(await loadSettingsRecord());
+}
+
+export async function loadUiLanguage(): Promise<UiLanguage> {
+  const language = (await loadSettingsRecord())?.uiLanguage;
+  return isUiLanguage(language) ? language : DEFAULT_UI_LANGUAGE;
+}
+
+async function updateSettingsRecord(patch: Partial<SrsSettings> & { uiLanguage?: UiLanguage }) {
+  await writeLocally(async () => {
+    const current = await loadSettingsRecord();
+    const record: SettingsRecord = {
+      id: SETTINGS_RECORD_ID,
+      deletedAt: null,
+      ...sanitizeSettings({ ...current, ...patch }),
+      uiLanguage: patch.uiLanguage ?? current?.uiLanguage,
+      ...markChanged(),
+    };
+    await database.settings.put(record);
+  });
 }
 
 export async function saveSettings(settings: SrsSettings): Promise<void> {
-  const record: SettingsRecord = {
-    id: SETTINGS_RECORD_ID,
-    deletedAt: null,
-    ...sanitizeSettings(settings),
-    ...markChanged(),
-  };
-  await writeLocally(() => database.settings.put(record));
+  await updateSettingsRecord(settings);
+}
+
+export async function saveUiLanguage(language: UiLanguage): Promise<void> {
+  await updateSettingsRecord({ uiLanguage: language });
 }

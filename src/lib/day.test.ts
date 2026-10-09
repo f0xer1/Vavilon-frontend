@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { addDays, dayOf, daysBetween, isDay, relativeDay } from './day';
+import { addDays, dayOf, daysBetween, isDay } from './day';
 
 describe('dayOf', () => {
   it('returns the local calendar day', () => {
@@ -46,15 +46,5 @@ describe('isDay', () => {
     expect(isDay('2026-10-09')).toBe(true);
     expect(isDay('2026-1-9')).toBe(false);
     expect(isDay(null)).toBe(false);
-  });
-});
-
-describe('relativeDay', () => {
-  it('describes nearby days', () => {
-    expect(relativeDay('2026-10-09', '2026-10-09')).toBe('today');
-    expect(relativeDay('2026-10-10', '2026-10-09')).toBe('tomorrow');
-    expect(relativeDay('2026-10-08', '2026-10-09')).toBe('yesterday');
-    expect(relativeDay('2026-10-14', '2026-10-09')).toBe('in 5 days');
-    expect(relativeDay('2026-10-06', '2026-10-09')).toBe('3 days ago');
   });
 });

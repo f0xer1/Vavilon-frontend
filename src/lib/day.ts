@@ -1,5 +1,3 @@
-import { UI_LOCALE } from './locale';
-
 export type Day = string;
 
 const DAY_MS = 86_400_000;
@@ -35,30 +33,4 @@ export function addDays(day: Day, days: number): Day {
 
 export function daysBetween(from: Day, to: Day): number {
   return Math.round((toUtcMs(to) - toUtcMs(from)) / DAY_MS);
-}
-
-const shortDateFormat = new Intl.DateTimeFormat(UI_LOCALE, {
-  day: 'numeric',
-  month: 'short',
-  timeZone: 'UTC',
-});
-
-const weekdayFormat = new Intl.DateTimeFormat(UI_LOCALE, { weekday: 'short', timeZone: 'UTC' });
-
-export function formatDay(day: Day): string {
-  return shortDateFormat.format(new Date(toUtcMs(day)));
-}
-
-export function formatWeekday(day: Day): string {
-  return weekdayFormat.format(new Date(toUtcMs(day)));
-}
-
-export function relativeDay(day: Day, today: Day): string {
-  const offset = daysBetween(today, day);
-  if (offset === 0) return 'today';
-  if (offset === 1) return 'tomorrow';
-  if (offset === -1) return 'yesterday';
-  if (offset > 1 && offset <= 14) return `in ${offset} days`;
-  if (offset < -1 && offset >= -14) return `${-offset} days ago`;
-  return formatDay(day);
 }

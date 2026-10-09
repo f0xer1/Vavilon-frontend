@@ -9,24 +9,24 @@ import {
   startBlocksSession,
   startRemindersSession,
 } from '../../db/sessions';
+import { useMessages } from '../../i18n/context';
+import type { Messages } from '../../i18n/messages';
 import type { Day } from '../../lib/day';
 import { isFinished, type SessionDirection, type SessionMode } from '../../lib/session';
 import { confirm } from '../dialogs/confirm';
 import { directionOptions } from './directionLabels';
 import type { StartRequest } from './startRequests';
 
-const MODE_OPTIONS: { value: SessionMode; label: string }[] = [
-  { value: 'flip', label: 'Cards' },
-  { value: 'write', label: 'Write' },
-];
+const MODES: SessionMode[] = ['flip', 'write'];
 
-async function confirmReplacingUnfinishedSession(today: Day): Promise<boolean> {
+async function confirmReplacingUnfinishedSession(t: Messages, today: Day): Promise<boolean> {
   const active = await readActiveSession(today);
   if (!active || isFinished(active)) return true;
   return confirm({
-    title: 'Start a new session?',
-    message: 'The unfinished session will be lost. Completed blocks stay counted.',
-    confirmLabel: 'Start new',
+    title: t.startSession.replaceSession.title,
+    message: t.startSession.replaceSession.message,
+    confirmLabel: t.startSession.replaceSession.confirm,
+    cancelLabel: t.common.actions.cancel,
   });
 }
 
@@ -80,6 +80,7 @@ interface StartSessionFormProps {
 }
 
 function StartSessionForm({ request, initialPrefs, onStarted }: StartSessionFormProps) {
+  const t = useMessages();
   const navigate = useNavigate();
   const today = useToday();
   const [mode, setMode] = useState<SessionMode>(initialPrefs.mode);
@@ -87,7 +88,7 @@ function StartSessionForm({ request, initialPrefs, onStarted }: StartSessionForm
   const [starting, setStarting] = useState(false);
 
   const start = async () => {
-    if (!(await confirmReplacingUnfinishedSession(today))) return;
+    if (!(await confirmReplacingUnfinishedSession(t, today))) return;
     setStarting(true);
     await startSession(request, today, { mode, direction });
     onStarted();
@@ -101,15 +102,19 @@ function StartSessionForm({ request, initialPrefs, onStarted }: StartSessionForm
           {request.hint}
         </Text>
       )}
-      <SegmentedControl value={mode} onChange={setMode} data={MODE_OPTIONS} />
+      <SegmentedControl
+        value={mode}
+        onChange={setMode}
+        data={MODES.map((value) => ({ value, label: t.startSession.modes[value] }))}
+      />
       <SegmentedControl
         orientation="vertical"
         value={direction}
         onChange={setDirection}
-        data={directionOptions(request.languagePair)}
+        data={directionOptions(t, request.languagePair)}
       />
       <Button size="lg" loading={starting} onClick={() => void start()}>
-        Start
+        {t.common.actions.start}
       </Button>
     </Stack>
   );

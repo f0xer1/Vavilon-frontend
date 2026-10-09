@@ -4,6 +4,7 @@ import { Page } from '../../components/page/Page';
 import { StartSessionDrawer } from '../../components/session/StartSessionDrawer';
 import type { StartRequest } from '../../components/session/startRequests';
 import { useBlockInfos, useDueReminders, useToday } from '../../db/hooks';
+import { useMessages } from '../../i18n/context';
 import { blocksToLearn, blocksToReview } from '../../lib/overview';
 import { AllDoneState } from './AllDoneState';
 import { ContinueSessionButton } from './ContinueSessionButton';
@@ -13,6 +14,7 @@ import { ReviewSection } from './ReviewSection';
 import { StreakBadge } from './StreakBadge';
 
 export function TodayScreen() {
+  const t = useMessages();
   const today = useToday();
   const infos = useBlockInfos();
   const reminders = useDueReminders();
@@ -26,7 +28,7 @@ export function TodayScreen() {
   const nothingToDo = toReview.length === 0 && toLearn.length === 0 && !hasReminders;
 
   return (
-    <Page title="Today" actions={<StreakBadge />}>
+    <Page title={t.today.title} actions={<StreakBadge />}>
       <Stack gap="lg">
         <ContinueSessionButton today={today} />
         <ReviewSection blocks={toReview} today={today} onStart={setRequest} />

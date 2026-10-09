@@ -7,14 +7,10 @@ import { useToday } from '../../db/hooks';
 import { addItems, type ItemFields, updateItem } from '../../db/items';
 import { isBlockScheduled } from '../../db/progress';
 import type { Block, Item, ItemKind } from '../../db/types';
+import { useMessages } from '../../i18n/context';
 import { CardFields } from './CardFields';
 import { ItemReminder } from './ItemReminder';
 import { NoteFields } from './NoteFields';
-
-const KIND_OPTIONS: { value: ItemKind; label: string }[] = [
-  { value: 'card', label: 'Card' },
-  { value: 'note', label: 'Note' },
-];
 
 interface ItemFormProps {
   block: Block;
@@ -26,6 +22,7 @@ const isSubmitShortcut = (event: KeyboardEvent) =>
   event.key === 'Enter' && (event.metaKey || event.ctrlKey);
 
 export function ItemForm({ block, item, initialKind }: ItemFormProps) {
+  const t = useMessages();
   const navigate = useNavigate();
   const [, setSearchParams] = useSearchParams();
   const today = useToday();
@@ -39,6 +36,10 @@ export function ItemForm({ block, item, initialKind }: ItemFormProps) {
   const backTo = `/library/blocks/${block.id}`;
   const valid = fields.front.trim() !== '' && fields.back.trim() !== '';
   const update = (patch: Partial<ItemFields>) => setFields((current) => ({ ...current, ...patch }));
+  const kindOptions: { value: ItemKind; label: string }[] = [
+    { value: 'card', label: t.common.kinds.card },
+    { value: 'note', label: t.common.kinds.note },
+  ];
 
   const changeKind = (kind: ItemKind) => {
     update({ kind });
@@ -47,11 +48,11 @@ export function ItemForm({ block, item, initialKind }: ItemFormProps) {
 
   const addAnother = async () => {
     const needsConfirmation = await isBlockScheduled(block.id);
-    if (needsConfirmation && !(await confirmProgressReset(block.title))) return;
+    if (needsConfirmation && !(await confirmProgressReset(t, block.title))) return;
     await addItems(block.id, [fields], today);
     setAddedCount((count) => count + 1);
     setFields({ kind: fields.kind, front: '', back: '' });
-    notifications.show({ message: fields.kind === 'card' ? 'Card added' : 'Note added' });
+    notifications.show({ message: t.itemEditor.form.added[fields.kind] });
     firstFieldRef.current?.focus();
   };
 
@@ -76,9 +77,9 @@ export function ItemForm({ block, item, initialKind }: ItemFormProps) {
     >
       <Stack>
         <Text size="sm" c="dimmed">
-          Block “{block.title}”{addedCount > 0 ? ` · ${addedCount} added` : ''}
+          {t.itemEditor.form.blockLine(block.title, addedCount)}
         </Text>
-        <SegmentedControl value={fields.kind} onChange={changeKind} data={KIND_OPTIONS} />
+        <SegmentedControl value={fields.kind} onChange={changeKind} data={kindOptions} />
         {fields.kind === 'card' ? (
           <CardFields
             block={block}
@@ -97,11 +98,11 @@ export function ItemForm({ block, item, initialKind }: ItemFormProps) {
         )}
         {item && <ItemReminder item={item} />}
         <Button type="submit" size="lg" disabled={!valid}>
-          {item ? 'Save' : 'Add'}
+          {item ? t.common.actions.save : t.common.actions.add}
         </Button>
         {!item && addedCount > 0 && (
           <Button variant="subtle" onClick={() => navigate(backTo)}>
-            Done
+            {t.common.actions.done}
           </Button>
         )}
       </Stack>

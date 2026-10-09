@@ -1,15 +1,19 @@
 import { Stack } from '@mantine/core';
 import { Page } from '../../components/page/Page';
+import { useMessages } from '../../i18n/context';
 import { BackupCard } from './BackupCard';
+import { LanguageCard } from './LanguageCard';
 import { SettingsCard } from './SettingsCard';
 import { SignOutButtons } from './SignOutButtons';
 import { SyncCard } from './SyncCard';
 
 export function ProfileScreen() {
+  const t = useMessages();
   return (
-    <Page title="Profile">
+    <Page title={t.profile.title}>
       <Stack gap="md">
         <SyncCard />
+        <LanguageCard />
         <SettingsCard />
         <BackupCard />
         <SignOutButtons />

@@ -6,6 +6,7 @@ import { BlockRow } from '../../components/blocks/BlockRow';
 import { CourseFormModal } from '../../components/courses/CourseFormModal';
 import { Page } from '../../components/page/Page';
 import { useBlockInfos, useCourses, useToday } from '../../db/hooks';
+import { useMessages } from '../../i18n/context';
 import { blocksWithoutCourse } from '../../lib/overview';
 import { CourseList } from './CourseList';
 import { CreateMenu } from './CreateMenu';
@@ -13,6 +14,7 @@ import { EmptyLibrary } from './EmptyLibrary';
 
 export function LibraryScreen() {
   const navigate = useNavigate();
+  const t = useMessages();
   const today = useToday();
   const courses = useCourses();
   const infos = useBlockInfos();
@@ -27,7 +29,7 @@ export function LibraryScreen() {
 
   return (
     <Page
-      title="Library"
+      title={t.library.title}
       actions={<CreateMenu onCreateCourse={createCourse} onCreateBlock={createBlock} />}
     >
       <Stack gap="lg">
@@ -37,7 +39,9 @@ export function LibraryScreen() {
         <CourseList courses={courses} infos={infos} />
         {looseBlocks.length > 0 && (
           <Stack gap="xs">
-            <Title order={4}>{courses.length > 0 ? 'Blocks without a course' : 'Blocks'}</Title>
+            <Title order={4}>
+              {courses.length > 0 ? t.library.blocksWithoutCourse : t.library.blocks}
+            </Title>
             {looseBlocks.map((info) => (
               <BlockRow
                 key={info.block.id}

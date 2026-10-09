@@ -2,6 +2,7 @@ import { ActionIcon, Container, Group, Title } from '@mantine/core';
 import { IconChevronLeft } from '@tabler/icons-react';
 import type { ReactNode } from 'react';
 import { useNavigate } from 'react-router';
+import { useMessages } from '../../i18n/context';
 import classes from './Page.module.css';
 
 interface PageProps {
@@ -12,12 +13,18 @@ interface PageProps {
 }
 
 export function Page({ title, backTo, actions, children }: PageProps) {
+  const t = useMessages();
   const navigate = useNavigate();
   return (
     <>
       <header className={classes.header}>
         {backTo && (
-          <ActionIcon variant="subtle" size="lg" aria-label="Back" onClick={() => navigate(backTo)}>
+          <ActionIcon
+            variant="subtle"
+            size="lg"
+            aria-label={t.common.actions.back}
+            onClick={() => navigate(backTo)}
+          >
             <IconChevronLeft />
           </ActionIcon>
         )}

@@ -8,6 +8,7 @@ import {
 import { setCourseReminder } from '../../db/courses';
 import type { DueReminders } from '../../db/hooks';
 import type { Course } from '../../db/types';
+import { useMessages } from '../../i18n/context';
 import type { BlockInfo } from '../../lib/overview';
 
 interface RemindersSectionProps {
@@ -17,24 +18,25 @@ interface RemindersSectionProps {
 }
 
 export function RemindersSection({ reminders, infos, onStart }: RemindersSectionProps) {
+  const t = useMessages();
   if (reminders.items.length === 0 && reminders.courses.length === 0) return null;
   return (
     <Stack gap="xs">
-      <Title order={4}>Reminders</Title>
+      <Title order={4}>{t.today.reminders.title}</Title>
       {reminders.items.length > 0 && (
         <Button
           variant="light"
           leftSection={<IconBell size={18} />}
-          onClick={() => onStart(remindersRequest())}
+          onClick={() => onStart(remindersRequest(t))}
         >
-          Review items ({reminders.items.length})
+          {t.today.reminders.reviewItems(reminders.items.length)}
         </Button>
       )}
       {reminders.courses.map((course) => (
         <CourseReminder
           key={course.id}
           course={course}
-          onRun={() => onStart(courseRequest(course, infos))}
+          onRun={() => onStart(courseRequest(t, course, infos))}
         />
       ))}
     </Stack>
@@ -42,6 +44,7 @@ export function RemindersSection({ reminders, infos, onStart }: RemindersSection
 }
 
 function CourseReminder({ course, onRun }: { course: Course; onRun: () => void }) {
+  const t = useMessages();
   return (
     <Paper withBorder p="sm">
       <Group justify="space-between" wrap="nowrap">
@@ -54,10 +57,10 @@ function CourseReminder({ course, onRun }: { course: Course; onRun: () => void }
             variant="subtle"
             onClick={() => void setCourseReminder(course.id, null)}
           >
-            Done
+            {t.common.actions.done}
           </Button>
           <Button size="xs" onClick={onRun}>
-            Start
+            {t.common.actions.start}
           </Button>
         </Group>
       </Group>

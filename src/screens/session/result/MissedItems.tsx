@@ -3,6 +3,7 @@ import { IconBell, IconCheck } from '@tabler/icons-react';
 import { useState } from 'react';
 import { remindMissedTomorrow } from '../../../db/sessions';
 import type { Item } from '../../../db/types';
+import { useMessages } from '../../../i18n/context';
 import { plainPreview } from '../../../lib/cloze';
 import type { Day } from '../../../lib/day';
 
@@ -15,6 +16,7 @@ interface MissedItemsProps {
 }
 
 export function MissedItems({ itemIds, items, today }: MissedItemsProps) {
+  const t = useMessages();
   const [reminded, setReminded] = useState(false);
   if (itemIds.length === 0) return null;
 
@@ -25,7 +27,7 @@ export function MissedItems({ itemIds, items, today }: MissedItemsProps) {
 
   return (
     <Stack gap="xs">
-      <Text fw={600}>Mistakes ({itemIds.length})</Text>
+      <Text fw={600}>{t.session.result.mistakes(itemIds.length)}</Text>
       {itemIds.map((id) => {
         const item = items.get(id);
         if (!item) return null;
@@ -41,7 +43,7 @@ export function MissedItems({ itemIds, items, today }: MissedItemsProps) {
         disabled={reminded}
         onClick={() => void remind()}
       >
-        {reminded ? 'Reminder set for tomorrow' : 'Remind me tomorrow'}
+        {reminded ? t.session.result.reminderSet : t.session.result.remindTomorrow}
       </Button>
     </Stack>
   );

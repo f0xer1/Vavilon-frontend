@@ -2,6 +2,7 @@ import { Alert, Button, Group, Stack, Text, TextInput } from '@mantine/core';
 import { IconCheck } from '@tabler/icons-react';
 import { useState } from 'react';
 import { SpeakButton } from '../../../components/speech/SpeakButton';
+import { useMessages } from '../../../i18n/context';
 import { isCorrectAnswer } from '../../../lib/answer';
 import classes from '../Session.module.css';
 import { CardLayout } from './CardLayout';
@@ -14,6 +15,7 @@ interface WriteCardProps {
 }
 
 export function WriteCard({ faces, onAnswer }: WriteCardProps) {
+  const t = useMessages();
   const [input, setInput] = useState('');
   const [verdict, setVerdict] = useState<boolean | null>(null);
   const checked = verdict !== null;
@@ -28,11 +30,11 @@ export function WriteCard({ faces, onAnswer }: WriteCardProps) {
   const controls = checked ? (
     <Stack gap="xs">
       <Button size="lg" autoFocus onClick={() => onAnswer(verdict)}>
-        Next
+        {t.common.actions.next}
       </Button>
       {!verdict && (
         <Button variant="subtle" onClick={() => onAnswer(true)}>
-          Count as correct
+          {t.session.write.countAsCorrect}
         </Button>
       )}
     </Stack>
@@ -47,7 +49,7 @@ export function WriteCard({ faces, onAnswer }: WriteCardProps) {
         <TextInput
           value={input}
           onChange={(event) => setInput(event.currentTarget.value)}
-          placeholder="Answer"
+          placeholder={t.session.write.placeholder}
           lang={faces.answerLang}
           autoFocus
           autoCapitalize="none"
@@ -57,9 +59,9 @@ export function WriteCard({ faces, onAnswer }: WriteCardProps) {
         />
         <Group grow>
           <Button variant="default" onClick={() => setVerdict(false)}>
-            Don’t know
+            {t.session.write.dontKnow}
           </Button>
-          <Button type="submit">Check</Button>
+          <Button type="submit">{t.session.write.check}</Button>
         </Group>
       </Stack>
     </form>
@@ -69,10 +71,11 @@ export function WriteCard({ faces, onAnswer }: WriteCardProps) {
 }
 
 function Verdict({ correct, input, faces }: { correct: boolean; input: string; faces: CardFaces }) {
+  const t = useMessages();
   return (
     <Alert
       color={correct ? 'green' : 'red'}
-      title={correct ? 'Correct' : 'Incorrect'}
+      title={correct ? t.session.write.correct : t.session.write.incorrect}
       icon={correct ? <IconCheck /> : undefined}
     >
       <Stack gap={4}>

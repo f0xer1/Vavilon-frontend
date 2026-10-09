@@ -2,6 +2,7 @@ import { Button, Modal, Stack, TextInput } from '@mantine/core';
 import { useState } from 'react';
 import { createCourse, renameCourse } from '../../db/courses';
 import type { Course } from '../../db/types';
+import { useMessages } from '../../i18n/context';
 
 interface CourseFormModalProps {
   opened: boolean;
@@ -11,6 +12,7 @@ interface CourseFormModalProps {
 }
 
 export function CourseFormModal({ opened, onClose, course, onCreated }: CourseFormModalProps) {
+  const t = useMessages();
   const save = async (title: string) => {
     if (course) await renameCourse(course.id, title);
     else onCreated?.(await createCourse(title));
@@ -18,10 +20,15 @@ export function CourseFormModal({ opened, onClose, course, onCreated }: CourseFo
   };
 
   return (
-    <Modal opened={opened} onClose={onClose} title={course ? 'Course' : 'New course'} centered>
+    <Modal
+      opened={opened}
+      onClose={onClose}
+      title={course ? t.common.kinds.course : t.courses.form.newTitle}
+      centered
+    >
       <CourseForm
         initialTitle={course?.title ?? ''}
-        submitLabel={course ? 'Save' : 'Create'}
+        submitLabel={course ? t.common.actions.save : t.common.actions.create}
         onSubmit={save}
       />
     </Modal>
@@ -35,6 +42,7 @@ interface CourseFormProps {
 }
 
 function CourseForm({ initialTitle, submitLabel, onSubmit }: CourseFormProps) {
+  const t = useMessages();
   const [title, setTitle] = useState(initialTitle);
   const valid = title.trim() !== '';
   return (
@@ -46,8 +54,8 @@ function CourseForm({ initialTitle, submitLabel, onSubmit }: CourseFormProps) {
     >
       <Stack>
         <TextInput
-          label="Title"
-          placeholder="Polish A1"
+          label={t.courses.form.title}
+          placeholder={t.courses.form.titlePlaceholder}
           value={title}
           onChange={(event) => setTitle(event.currentTarget.value)}
           data-autofocus

@@ -6,9 +6,9 @@ import {
   type StartRequest,
   singleBlockRequest,
 } from '../../components/session/startRequests';
+import { useMessages } from '../../i18n/context';
 import type { Day } from '../../lib/day';
 import type { BlockInfo } from '../../lib/overview';
-import { pluralize } from '../../lib/plural';
 
 interface ReviewSectionProps {
   blocks: BlockInfo[];
@@ -17,22 +17,23 @@ interface ReviewSectionProps {
 }
 
 export function ReviewSection({ blocks, today, onStart }: ReviewSectionProps) {
+  const t = useMessages();
   if (blocks.length === 0) return null;
   const itemCount = blocks.reduce((total, info) => total + info.itemCount, 0);
   return (
     <Stack gap="xs">
       <Group justify="space-between">
-        <Title order={4}>Review</Title>
+        <Title order={4}>{t.today.review.title}</Title>
         <Text c="dimmed" size="sm">
-          {pluralize(blocks.length, 'block')} · {pluralize(itemCount, 'item')}
+          {t.common.counts.blocks(blocks.length)} · {t.common.counts.items(itemCount)}
         </Text>
       </Group>
       <Button
         size="lg"
         leftSection={<IconPlayerPlay size={20} />}
-        onClick={() => onStart(reviewAllRequest(blocks))}
+        onClick={() => onStart(reviewAllRequest(t, blocks))}
       >
-        Start all
+        {t.today.review.startAll}
       </Button>
       {blocks.map((info) => (
         <BlockRow

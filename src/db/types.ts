@@ -1,3 +1,4 @@
+import type { UiLanguage } from '../i18n/languages';
 import type { Day } from '../lib/day';
 import type { SrsSettings } from '../lib/srs';
 
@@ -46,7 +47,9 @@ export interface BlockEvent extends SyncedRecord {
   firstTryPct: number | null;
 }
 
-export interface SettingsRecord extends SyncedRecord, SrsSettings {}
+export interface SettingsRecord extends SyncedRecord, SrsSettings {
+  uiLanguage?: UiLanguage;
+}
 
 export const SETTINGS_RECORD_ID = 'settings';
 

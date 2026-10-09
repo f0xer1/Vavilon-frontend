@@ -12,6 +12,8 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router';
 import { clearLocalData } from '../../db/localData';
 import { getMeta, setMeta } from '../../db/meta';
+import { useMessages } from '../../i18n/context';
+import type { Messages } from '../../i18n/messages';
 import { ApiError, api } from '../../sync/api';
 import { syncNow } from '../../sync/autoSync';
 
@@ -23,12 +25,13 @@ async function signIn(username: string, password: string): Promise<void> {
   await setMeta('syncState', { status: 'idle', lastSyncAt: null, error: null });
 }
 
-function loginErrorMessage(error: unknown): string {
-  if (error instanceof ApiError && error.isNetworkError) return 'Can’t reach the server';
-  return 'Wrong username or password. After many attempts, wait a few minutes.';
+function loginErrorMessage(t: Messages, error: unknown): string {
+  if (error instanceof ApiError && error.isNetworkError) return t.login.errors.network;
+  return t.login.errors.invalidCredentials;
 }
 
 export function LoginScreen() {
+  const t = useMessages();
   const navigate = useNavigate();
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
@@ -43,7 +46,7 @@ export function LoginScreen() {
       void syncNow();
       navigate('/', { replace: true });
     } catch (failure) {
-      setError(loginErrorMessage(failure));
+      setError(loginErrorMessage(t, failure));
     } finally {
       setSubmitting(false);
       setPassword('');
@@ -68,7 +71,7 @@ export function LoginScreen() {
           </Title>
           {error && <Alert color="red">{error}</Alert>}
           <TextInput
-            label="Username"
+            label={t.login.username}
             value={username}
             onChange={(event) => setUsername(event.currentTarget.value)}
             autoComplete="username"
@@ -78,14 +81,14 @@ export function LoginScreen() {
             required
           />
           <PasswordInput
-            label="Password"
+            label={t.login.password}
             value={password}
             onChange={(event) => setPassword(event.currentTarget.value)}
             autoComplete="current-password"
             required
           />
           <Button type="submit" loading={submitting} disabled={!username.trim() || !password}>
-            Sign in
+            {t.login.signIn}
           </Button>
         </Stack>
       </form>

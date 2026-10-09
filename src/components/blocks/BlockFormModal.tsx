@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { type BlockFields, createBlock, updateBlock } from '../../db/blocks';
 import { useCourses, useMeta } from '../../db/hooks';
 import type { Block, Course } from '../../db/types';
+import { useMessages } from '../../i18n/context';
 import { DEFAULT_LANGUAGE_PAIR } from '../../lib/languages';
 import { LanguageSelect } from './LanguageSelect';
 
@@ -17,6 +18,7 @@ interface BlockFormModalProps {
 }
 
 export function BlockFormModal({ opened, onClose, block, ...formProps }: BlockFormModalProps) {
+  const t = useMessages();
   const courses = useCourses();
   const lastLanguagePair = useMeta('lastLanguagePair');
   const ready = courses !== undefined && !lastLanguagePair.loading;
@@ -36,12 +38,17 @@ export function BlockFormModal({ opened, onClose, block, ...formProps }: BlockFo
   };
 
   return (
-    <Modal opened={opened} onClose={onClose} title={block ? 'Block' : 'New block'} centered>
+    <Modal
+      opened={opened}
+      onClose={onClose}
+      title={block ? t.common.kinds.block : t.blocks.form.newTitle}
+      centered
+    >
       {ready && (
         <BlockForm
           initialFields={initialFields}
           courses={courses}
-          submitLabel={block ? 'Save' : 'Create'}
+          submitLabel={block ? t.common.actions.save : t.common.actions.create}
           onSubmit={save}
         />
       )}
@@ -57,11 +64,12 @@ interface BlockFormProps {
 }
 
 function BlockForm({ initialFields, courses, submitLabel, onSubmit }: BlockFormProps) {
+  const t = useMessages();
   const [fields, setFields] = useState(initialFields);
   const update = (patch: Partial<BlockFields>) =>
     setFields((current) => ({ ...current, ...patch }));
   const courseOptions = [
-    { value: WITHOUT_COURSE, label: 'No course' },
+    { value: WITHOUT_COURSE, label: t.blocks.form.noCourse },
     ...courses.map((course) => ({ value: course.id, label: course.title })),
   ];
   const valid = fields.title.trim() !== '';
@@ -75,27 +83,27 @@ function BlockForm({ initialFields, courses, submitLabel, onSubmit }: BlockFormP
     >
       <Stack>
         <TextInput
-          label="Title"
-          placeholder="Food"
+          label={t.blocks.form.title}
+          placeholder={t.blocks.form.titlePlaceholder}
           value={fields.title}
           onChange={(event) => update({ title: event.currentTarget.value })}
           data-autofocus
           maxLength={200}
         />
         <Select
-          label="Course"
+          label={t.blocks.form.course}
           data={courseOptions}
           value={fields.courseId ?? WITHOUT_COURSE}
           onChange={(value) => update({ courseId: value || null })}
           allowDeselect={false}
         />
         <LanguageSelect
-          label="Front language"
+          label={t.blocks.form.frontLanguage}
           value={fields.frontLang}
           onChange={(frontLang) => update({ frontLang })}
         />
         <LanguageSelect
-          label="Back language"
+          label={t.blocks.form.backLanguage}
           value={fields.backLang}
           onChange={(backLang) => update({ backLang })}
         />

@@ -2,23 +2,24 @@ import { EmptyState, Group, Paper, Stack, Text, ThemeIcon, UnstyledButton } from
 import { IconBell, IconCards, IconNotes } from '@tabler/icons-react';
 import { useNavigate } from 'react-router';
 import type { Item } from '../../db/types';
+import { useMessages } from '../../i18n/context';
 import { plainPreview } from '../../lib/cloze';
-import { pluralize } from '../../lib/plural';
 
 export function BlockItemList({ blockId, items }: { blockId: string; items: Item[] }) {
+  const t = useMessages();
   if (items.length === 0) {
     return (
       <EmptyState
         icon={<IconCards />}
-        title="Block is empty"
-        description="Add cards, notes or paste a ready-made word list."
+        title={t.block.itemList.emptyTitle}
+        description={t.block.itemList.emptyDescription}
       />
     );
   }
   return (
     <Stack gap={6}>
       <Text size="sm" c="dimmed">
-        {pluralize(items.length, 'item')}
+        {t.common.counts.items(items.length)}
       </Text>
       {items.map((item) => (
         <ItemRow key={item.id} blockId={blockId} item={item} />
