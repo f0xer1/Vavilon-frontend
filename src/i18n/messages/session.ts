@@ -5,10 +5,16 @@ const en = {
     exit: 'Exit',
   },
   deletedItem: 'This item was deleted.',
+  saveFailed: 'Couldn’t save the answer — try again',
   flip: {
     showAnswer: 'Show answer',
     didntKnow: 'Didn’t know',
     knewIt: 'Knew it',
+  },
+  swipe: {
+    hint: 'Tap the card to flip it. Swipe right if you know it, left if you don’t.',
+    flip: 'Flip the card',
+    undo: 'Undo',
   },
   write: {
     placeholder: 'Answer',
@@ -37,10 +43,16 @@ const uk: typeof en = {
     exit: 'Вийти',
   },
   deletedItem: 'Цей елемент видалено.',
+  saveFailed: 'Не вдалося зберегти відповідь — спробуй ще раз',
   flip: {
     showAnswer: 'Показати відповідь',
     didntKnow: 'Не знаю',
     knewIt: 'Знаю',
+  },
+  swipe: {
+    hint: 'Торкнись картки, щоб перевернути. Свайп вправо — знаю, вліво — не знаю.',
+    flip: 'Перевернути картку',
+    undo: 'Скасувати',
   },
   write: {
     placeholder: 'Відповідь',
@@ -69,10 +81,16 @@ const pl: typeof en = {
     exit: 'Wyjdź',
   },
   deletedItem: 'Ten element został usunięty.',
+  saveFailed: 'Nie udało się zapisać odpowiedzi — spróbuj ponownie',
   flip: {
     showAnswer: 'Pokaż odpowiedź',
     didntKnow: 'Nie wiem',
     knewIt: 'Wiem',
+  },
+  swipe: {
+    hint: 'Stuknij fiszkę, aby ją odwrócić. Przesuń w prawo, jeśli wiesz, w lewo — jeśli nie.',
+    flip: 'Odwróć fiszkę',
+    undo: 'Cofnij',
   },
   write: {
     placeholder: 'Odpowiedź',

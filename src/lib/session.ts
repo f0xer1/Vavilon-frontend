@@ -179,6 +179,25 @@ export function roundProgress(segment: Segment): { shown: number; total: number 
   return { shown: segment.roundSize - segment.remaining.length, total: segment.roundSize };
 }
 
+export function isPreviousStep(previous: Session | null, current: Session): previous is Session {
+  return (
+    previous !== null &&
+    previous.id === current.id &&
+    previous.answeredCount === current.answeredCount - 1
+  );
+}
+
+export interface RoundTally {
+  known: number;
+  missed: number;
+}
+
+export function roundTally(segment: Segment): RoundTally {
+  const { shown } = roundProgress(segment);
+  const missed = segment.failedThisRound.length;
+  return { known: shown - missed, missed };
+}
+
 function stableHash(text: string, seed: number): number {
   let hash = seed;
   for (let i = 0; i < text.length; i++) hash = (hash * 31 + text.charCodeAt(i)) | 0;

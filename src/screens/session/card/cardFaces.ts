@@ -9,8 +9,7 @@ export interface CardFaces {
 }
 
 export function cardFaces(item: Item, block: Block, side: Side): CardFaces {
-  const forward = item.kind === 'note' || side === 'forward';
-  return forward
+  return side === 'forward'
     ? {
         prompt: item.front,
         answer: item.back,

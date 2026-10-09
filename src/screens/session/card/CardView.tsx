@@ -1,7 +1,8 @@
 import type { Block, Item } from '../../../db/types';
-import type { SessionMode, Side } from '../../../lib/session';
+import type { RoundTally, SessionMode, Side } from '../../../lib/session';
 import { cardFaces } from './cardFaces';
-import { FlipCard } from './FlipCard';
+import { NoteCard } from './NoteCard';
+import { SwipeCard } from './swipe/SwipeCard';
 import { WriteCard } from './WriteCard';
 
 interface CardViewProps {
@@ -9,15 +10,14 @@ interface CardViewProps {
   block: Block;
   mode: SessionMode;
   side: Side;
-  onAnswer: (correct: boolean) => void;
+  tally: RoundTally;
+  onAnswer: (correct: boolean) => Promise<boolean>;
+  onUndo?: () => void;
 }
 
-export function CardView({ item, block, mode, side, onAnswer }: CardViewProps) {
+export function CardView({ item, block, mode, side, tally, onAnswer, onUndo }: CardViewProps) {
+  if (item.kind === 'note') return <NoteCard note={item} onAnswer={onAnswer} />;
   const faces = cardFaces(item, block, side);
-  const writing = mode === 'write' && item.kind === 'card';
-  return writing ? (
-    <WriteCard faces={faces} onAnswer={onAnswer} />
-  ) : (
-    <FlipCard item={item} faces={faces} onAnswer={onAnswer} />
-  );
+  if (mode === 'write') return <WriteCard faces={faces} onAnswer={onAnswer} />;
+  return <SwipeCard faces={faces} tally={tally} onAnswer={onAnswer} onUndo={onUndo} />;
 }
