@@ -1,5 +1,13 @@
 import type { Block, BlockEvent, Course, Item } from '../db/types';
 import { addDays, type Day, daysBetween } from './day';
+import {
+  countedTimelines,
+  deletionDays,
+  existedOn,
+  firstEventDay,
+  isAliveCompletion,
+  progressOn,
+} from './history';
 import type { LanguagePair } from './languages';
 import {
   type BlockStatus,
@@ -175,17 +183,41 @@ export function weekLoad(infos: BlockInfo[], today: Day, days = 7): { day: Day; 
   return load;
 }
 
-export function streak(events: BlockEvent[], today: Day): number {
-  const activeDays = new Set(
-    events
-      .filter((event) => event.type === 'completed' && event.deletedAt === null)
-      .map((event) => event.date),
-  );
-  let day = activeDays.has(today) ? today : addDays(today, -1);
-  let count = 0;
-  while (activeDays.has(day)) {
-    count += 1;
-    day = addDays(day, -1);
+export interface StreakInput {
+  events: BlockEvent[];
+  blocks: Block[];
+  today: Day;
+  dayStartHour: number;
+}
+
+export interface Streaks {
+  current: number;
+  best: number;
+}
+
+const NO_STREAKS: Streaks = { current: 0, best: 0 };
+
+export function streaks({ events, blocks, today, dayStartHour }: StreakInput): Streaks {
+  const activeDays = new Set(events.filter(isAliveCompletion).map((event) => event.date));
+  const firstDay = firstEventDay(events);
+  if (firstDay === null) return NO_STREAKS;
+  const timelines = [...countedTimelines(events)];
+  const deletedOn = deletionDays(blocks, dayStartHour);
+  const missed = (day: Day) =>
+    !activeDays.has(day) &&
+    timelines.some(([blockId, timeline]) => {
+      if (!existedOn(deletedOn, blockId, day)) return false;
+      const dueOn = progressOn(timeline, day).dueOn;
+      return dueOn !== null && dueOn <= day;
+    });
+
+  let current = 0;
+  let best = 0;
+  for (let day = firstDay; day < today; day = addDays(day, 1)) {
+    if (activeDays.has(day)) current += 1;
+    else if (missed(day)) current = 0;
+    best = Math.max(best, current);
   }
-  return count;
+  if (activeDays.has(today)) current += 1;
+  return { current, best: Math.max(best, current) };
 }

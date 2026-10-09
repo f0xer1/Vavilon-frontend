@@ -1,4 +1,10 @@
-import { IconBooks, IconCalendarEvent, IconSun, IconUserCircle } from '@tabler/icons-react';
+import {
+  IconBooks,
+  IconCalendarEvent,
+  IconChartBar,
+  IconSun,
+  IconUserCircle,
+} from '@tabler/icons-react';
 import { NavLink } from 'react-router';
 import { useMessages } from '../../i18n/context';
 import classes from './TabBar.module.css';
@@ -6,6 +12,7 @@ import classes from './TabBar.module.css';
 const TABS = [
   { to: '/', key: 'today', icon: IconSun, end: true },
   { to: '/library', key: 'library', icon: IconBooks, end: false },
+  { to: '/progress', key: 'progress', icon: IconChartBar, end: false },
   { to: '/schedule', key: 'schedule', icon: IconCalendarEvent, end: false },
   { to: '/profile', key: 'profile', icon: IconUserCircle, end: false },
 ] as const;

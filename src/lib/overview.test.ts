@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { Block, BlockEvent, Course, Item } from '../db/types';
+import { addDays } from './day';
 import {
   blocksToLearn,
   blocksToReview,
@@ -7,7 +8,7 @@ import {
   commonLanguagePair,
   nextReview,
   scheduleGroups,
-  streak,
+  streaks,
   weekLoad,
 } from './overview';
 import { DEFAULT_SETTINGS } from './srs';
@@ -146,28 +147,65 @@ describe('weekLoad', () => {
 });
 
 describe('streak', () => {
-  const completedOn = (date: string) => event('b', { date, at: Number(date.slice(-2)) });
+  const completedOn = (date: string, extra: Partial<BlockEvent> = {}) =>
+    event('b', { date, at: Number(date.slice(-2)), dueOn: addDays(date, 1), ...extra });
+  const streakOf = (events: BlockEvent[], blocks: Block[] = [block('b')]) =>
+    streaks({ events, blocks, today, dayStartHour: 4 }).current;
 
   it('counts consecutive days including today', () => {
     expect(
-      streak(
-        [completedOn('2026-10-08'), completedOn('2026-10-09'), completedOn('2026-10-10')],
-        today,
-      ),
+      streakOf([completedOn('2026-10-08'), completedOn('2026-10-09'), completedOn('2026-10-10')]),
     ).toBe(3);
   });
 
   it('keeps the streak until today is over', () => {
-    expect(streak([completedOn('2026-10-08'), completedOn('2026-10-09')], today)).toBe(2);
+    expect(streakOf([completedOn('2026-10-08'), completedOn('2026-10-09')])).toBe(2);
   });
 
-  it('breaks on a missed day', () => {
+  it('breaks on a day with a due block and no review', () => {
     expect(
-      streak(
-        [completedOn('2026-10-07'), completedOn('2026-10-09'), completedOn('2026-10-10')],
-        today,
-      ),
+      streakOf([completedOn('2026-10-07'), completedOn('2026-10-09'), completedOn('2026-10-10')]),
     ).toBe(2);
-    expect(streak([completedOn('2026-10-07')], today)).toBe(0);
+    expect(streakOf([completedOn('2026-10-07')])).toBe(0);
+  });
+
+  it('does not count a day as missed when the due block was reset or rescheduled that day', () => {
+    const reset = completedOn('2026-10-06', { type: 'reset', stage: 0, dueOn: null });
+    expect(streakOf([completedOn('2026-10-05', { dueOn: '2026-10-06' }), reset])).toBe(1);
+    const moved = completedOn('2026-10-06', { type: 'rescheduled', stage: 1, dueOn: '2026-10-12' });
+    expect(streakOf([completedOn('2026-10-05', { dueOn: '2026-10-06' }), moved])).toBe(1);
+  });
+
+  it('skips days when nothing was due', () => {
+    const events = [
+      completedOn('2026-10-05', { dueOn: '2026-10-08' }),
+      completedOn('2026-10-08', { dueOn: '2026-10-15' }),
+      completedOn('2026-10-10', { counted: false }),
+    ];
+    expect(streakOf(events)).toBe(3);
+  });
+
+  it('ignores blocks deleted before the day', () => {
+    const events = [completedOn('2026-10-05', { dueOn: '2026-10-07' })];
+    const deletedAt = new Date(2026, 9, 6, 12).getTime();
+    expect(streakOf(events, [block('b', { deletedAt })])).toBe(1);
+    expect(streakOf(events)).toBe(0);
+  });
+
+  it('is zero without events', () => {
+    expect(streakOf([])).toBe(0);
+  });
+
+  it('remembers the best streak', () => {
+    const events = [
+      completedOn('2026-10-01'),
+      completedOn('2026-10-02'),
+      completedOn('2026-10-03'),
+      completedOn('2026-10-06'),
+    ];
+    expect(streaks({ events, blocks: [block('b')], today, dayStartHour: 4 })).toEqual({
+      current: 0,
+      best: 3,
+    });
   });
 });

@@ -1,12 +1,12 @@
 import { useLiveQuery } from 'dexie-react-hooks';
 import { useEffect, useMemo, useState } from 'react';
 import { type Day, dayOf } from '../lib/day';
-import { type BlockInfo, buildBlockInfos, streak } from '../lib/overview';
+import { type BlockInfo, buildBlockInfos, streaks } from '../lib/overview';
 import { DEFAULT_SETTINGS, type SrsSettings } from '../lib/srs';
 import { database } from './database';
 import { getMeta, type MetaKey, type MetaValues } from './meta';
 import { loadSettings } from './settings';
-import { type Block, type Course, type Item, isAlive } from './types';
+import { type Block, type BlockEvent, type Course, type Item, isAlive } from './types';
 
 export function useSettings(): SrsSettings {
   return useLiveQuery(loadSettings, [], DEFAULT_SETTINGS);
@@ -93,10 +93,26 @@ export function useBlockInfos(): BlockInfo[] | undefined {
   );
 }
 
+export interface ProgressRecords {
+  events: BlockEvent[];
+  blocks: Block[];
+}
+
+export function useProgressRecords(): ProgressRecords | undefined {
+  return useLiveQuery(async () => ({
+    events: await database.events.toArray(),
+    blocks: await database.blocks.toArray(),
+  }));
+}
+
 export function useStreak(): number {
   const today = useToday();
-  const events = useLiveQuery(() => database.events.toArray(), [], []);
-  return useMemo(() => streak(events, today), [events, today]);
+  const { dayStartHour } = useSettings();
+  const records = useProgressRecords();
+  return useMemo(
+    () => (records ? streaks({ ...records, today, dayStartHour }).current : 0),
+    [records, today, dayStartHour],
+  );
 }
 
 export interface DueReminders {
