@@ -25,7 +25,7 @@ export function SwipeControls({ tally, progress, onAnswer, onUndo }: SwipeContro
         color="red"
         variant="light"
         leftSection={<IconX size={22} />}
-        aria-label={t.session.flip.didntKnow}
+        aria-label={`${t.session.flip.didntKnow}: ${tally.missed}`}
         onClick={() => onAnswer(false)}
       >
         {tally.missed}
@@ -49,7 +49,7 @@ export function SwipeControls({ tally, progress, onAnswer, onUndo }: SwipeContro
         color="green"
         variant="light"
         rightSection={<IconCheck size={22} />}
-        aria-label={t.session.flip.knewIt}
+        aria-label={`${t.session.flip.knewIt}: ${tally.known}`}
         onClick={() => onAnswer(true)}
       >
         {tally.known}

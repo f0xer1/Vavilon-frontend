@@ -11,7 +11,7 @@ interface CardViewProps {
   mode: SessionMode;
   side: Side;
   tally: RoundTally;
-  onAnswer: (correct: boolean) => void;
+  onAnswer: (correct: boolean) => Promise<boolean>;
   onUndo?: () => void;
 }
 

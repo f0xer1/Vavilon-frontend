@@ -4,6 +4,7 @@ import {
   createSession,
   currentCard,
   isFinished,
+  isPreviousStep,
   pickSide,
   roundProgress,
   roundTally,
@@ -129,6 +130,18 @@ describe('roundProgress', () => {
     session = answer(session, true, keepOrder).session;
     expect(firstSegment(session).round).toBe(2);
     expect(roundProgress(firstSegment(session))).toEqual({ shown: 0, total: 1 });
+  });
+});
+
+describe('isPreviousStep', () => {
+  it('accepts only the state right before the last answer of the same session', () => {
+    const start = makeSession([{ blockId: 'b1', itemIds: ['a', 'b', 'c'] }]);
+    const afterOne = answer(start, true, keepOrder).session;
+    const afterTwo = answer(afterOne, true, keepOrder).session;
+    expect(isPreviousStep(afterOne, afterTwo)).toBe(true);
+    expect(isPreviousStep(start, afterTwo)).toBe(false);
+    expect(isPreviousStep(null, afterTwo)).toBe(false);
+    expect(isPreviousStep({ ...afterOne, id: 'other' }, afterTwo)).toBe(false);
   });
 });
 

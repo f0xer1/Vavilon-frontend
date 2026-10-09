@@ -40,7 +40,7 @@ export function SessionPlayer({ active, today }: { active: ActiveSession; today:
           <Text ta="center" c="dimmed">
             {t.session.deletedItem}
           </Text>
-          <Button onClick={() => onAnswer(true)}>{t.common.actions.next}</Button>
+          <Button onClick={() => void onAnswer(true)}>{t.common.actions.next}</Button>
         </div>
       )}
     </div>

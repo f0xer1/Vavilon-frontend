@@ -41,7 +41,7 @@ export function useSwipeGesture({ enabled, onTap, onSwipe }: SwipeGestureOptions
 
   const handlers = {
     onPointerDown(event: PointerEvent<HTMLElement>) {
-      if (!enabled || !event.isPrimary || isInteractive(event.target)) return;
+      if (!enabled || !event.isPrimary || event.button !== 0 || isInteractive(event.target)) return;
       drag.current = {
         pointerId: event.pointerId,
         startX: event.clientX,

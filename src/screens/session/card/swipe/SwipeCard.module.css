@@ -53,8 +53,7 @@
 .face {
   grid-area: 1 / 1;
   display: flex;
-  align-items: center;
-  justify-content: center;
+  flex-direction: column;
   padding: var(--mantine-spacing-lg);
   overflow-y: auto;
   border-radius: var(--mantine-radius-lg);
@@ -63,6 +62,14 @@
   box-shadow: var(--mantine-shadow-md);
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
+}
+
+.face > * {
+  margin-block: auto;
+}
+
+.face[data-scrollable="true"] {
+  touch-action: pan-y;
 }
 
 .back {

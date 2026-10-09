@@ -12,6 +12,12 @@ interface CardShortcuts {
 export function useCardShortcuts({ onFlip, onAnswer, onUndo }: CardShortcuts) {
   const handleKey = useEffectEvent((event: KeyboardEvent) => {
     if (isTyping(event.target)) return;
+    if (event.key === 'Backspace') {
+      event.preventDefault();
+      if (!event.repeat) onUndo?.();
+      return;
+    }
+    if (event.repeat) return;
     if (onFlip && (event.key === ' ' || event.key === 'Enter')) {
       event.preventDefault();
       onFlip();
@@ -19,8 +25,6 @@ export function useCardShortcuts({ onFlip, onAnswer, onUndo }: CardShortcuts) {
       onAnswer(false);
     } else if (onAnswer && (event.key === 'ArrowRight' || event.key === '2')) {
       onAnswer(true);
-    } else if (onUndo && event.key === 'Backspace') {
-      onUndo();
     }
   });
 

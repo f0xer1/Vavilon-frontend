@@ -1,7 +1,9 @@
+import { notifications } from '@mantine/notifications';
 import { useRef, useState } from 'react';
 import { recordSegmentSchedule, saveSession } from '../../db/sessions';
+import { useMessages } from '../../i18n/context';
 import type { Day } from '../../lib/day';
-import { answer, type Session } from '../../lib/session';
+import { answer, isPreviousStep, type Session } from '../../lib/session';
 import type { SrsSettings } from '../../lib/srs';
 
 async function submitAnswer(
@@ -19,23 +21,23 @@ async function submitAnswer(
   return { blockFinished: finished !== null };
 }
 
-const isStepBefore = (previous: Session | null, session: Session): previous is Session =>
-  previous !== null &&
-  previous.id === session.id &&
-  previous.answeredCount === session.answeredCount - 1;
-
 export function useAnswering(session: Session, today: Day, settings: SrsSettings) {
+  const t = useMessages();
   const answeredAt = useRef<number | null>(null);
   const [previous, setPrevious] = useState<Session | null>(null);
 
-  const onAnswer = (correct: boolean) => {
-    if (answeredAt.current === session.answeredCount) return;
+  const onAnswer = async (correct: boolean): Promise<boolean> => {
+    if (answeredAt.current === session.answeredCount) return true;
     answeredAt.current = session.answeredCount;
-    submitAnswer(session, correct, today, settings)
-      .then(({ blockFinished }) => setPrevious(blockFinished ? null : session))
-      .catch(() => {
-        answeredAt.current = null;
-      });
+    try {
+      const { blockFinished } = await submitAnswer(session, correct, today, settings);
+      setPrevious(blockFinished ? null : session);
+      return true;
+    } catch {
+      answeredAt.current = null;
+      notifications.show({ color: 'red', message: t.session.saveFailed });
+      return false;
+    }
   };
 
   const undo = (target: Session) => () => {
@@ -44,5 +46,5 @@ export function useAnswering(session: Session, today: Day, settings: SrsSettings
     void saveSession(target);
   };
 
-  return { onAnswer, onUndo: isStepBefore(previous, session) ? undo(previous) : undefined };
+  return { onAnswer, onUndo: isPreviousStep(previous, session) ? undo(previous) : undefined };
 }

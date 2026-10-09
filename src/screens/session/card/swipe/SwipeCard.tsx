@@ -1,4 +1,4 @@
-import { Text } from '@mantine/core';
+import { Text, VisuallyHidden } from '@mantine/core';
 import { useRef, useState } from 'react';
 import { useMessages } from '../../../../i18n/context';
 import type { RoundTally } from '../../../../lib/session';
@@ -18,7 +18,7 @@ const EXIT_MS = 240;
 interface SwipeCardProps {
   faces: CardFaces;
   tally: RoundTally;
-  onAnswer: (correct: boolean) => void;
+  onAnswer: (correct: boolean) => Promise<boolean>;
   onUndo?: () => void;
 }
 
@@ -39,21 +39,34 @@ export function SwipeCard({ faces, tally, onAnswer, onUndo }: SwipeCardProps) {
 
   const flip = () => setFlipped((current) => !current);
 
+  const comeBack = () => {
+    answered.current = false;
+    setExiting(null);
+  };
+
   const leave = (direction: SwipeDirection) => {
     if (answered.current) return;
     answered.current = true;
     setExiting(direction);
     if (hint.visible) hint.dismiss();
-    window.setTimeout(() => onAnswer(isKnown(direction)), EXIT_MS);
+    window.setTimeout(() => {
+      void onAnswer(isKnown(direction)).then((saved) => saved || comeBack());
+    }, EXIT_MS);
   };
   const answer = (known: boolean) => leave(directionOf(known));
+  const undo = exiting ? undefined : onUndo;
 
   const gesture = useSwipeGesture({ enabled: exiting === null, onTap: flip, onSwipe: leave });
-  useCardShortcuts({ onFlip: flip, onAnswer: answer, onUndo });
+  useCardShortcuts({ onFlip: flip, onAnswer: answer, onUndo: undo });
   const progress = exiting ? signOf(exiting) : gesture.progress;
 
   const body = (
     <>
+      <VisuallyHidden>
+        <button type="button" onClick={flip}>
+          {t.session.swipe.flip}
+        </button>
+      </VisuallyHidden>
       <div className={classes.deck}>
         <div
           className={classes.swipe}
@@ -77,9 +90,7 @@ export function SwipeCard({ faces, tally, onAnswer, onUndo }: SwipeCardProps) {
   return (
     <CardLayout
       body={body}
-      controls={
-        <SwipeControls tally={tally} progress={progress} onAnswer={answer} onUndo={onUndo} />
-      }
+      controls={<SwipeControls tally={tally} progress={progress} onAnswer={answer} onUndo={undo} />}
     />
   );
 }

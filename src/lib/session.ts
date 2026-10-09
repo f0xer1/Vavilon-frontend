@@ -179,6 +179,14 @@ export function roundProgress(segment: Segment): { shown: number; total: number 
   return { shown: segment.roundSize - segment.remaining.length, total: segment.roundSize };
 }
 
+export function isPreviousStep(previous: Session | null, current: Session): previous is Session {
+  return (
+    previous !== null &&
+    previous.id === current.id &&
+    previous.answeredCount === current.answeredCount - 1
+  );
+}
+
 export interface RoundTally {
   known: number;
   missed: number;
