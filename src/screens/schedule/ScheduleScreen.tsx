@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router';
 import { BlockRow } from '../../components/blocks/BlockRow';
 import { DateDialog } from '../../components/dialogs/DateDialog';
+import { ListGroup } from '../../components/list/ListGroup';
 import { Page } from '../../components/page/Page';
 import { useBlockInfos, useToday } from '../../db/hooks';
 import { rescheduleBlock } from '../../db/progress';
@@ -38,15 +39,18 @@ export function ScheduleScreen() {
               <Title order={5} c={group.key === 'overdue' ? 'red' : undefined}>
                 {t.schedule.groups[group.key]}
               </Title>
-              {group.blocks.map((info) => (
-                <BlockRow
-                  key={info.block.id}
-                  info={info}
-                  today={today}
-                  onClick={() => navigate(`/library/blocks/${info.block.id}`)}
-                  trailing={<RescheduleButton info={info} onClick={() => setMoving(info)} />}
-                />
-              ))}
+              <ListGroup>
+                {group.blocks.map((info) => (
+                  <BlockRow
+                    key={info.block.id}
+                    info={info}
+                    today={today}
+                    statusDetail="date"
+                    onClick={() => navigate(`/library/blocks/${info.block.id}`)}
+                    trailing={<RescheduleButton info={info} onClick={() => setMoving(info)} />}
+                  />
+                ))}
+              </ListGroup>
             </Stack>
           ))}
         </Stack>

@@ -1,4 +1,4 @@
-import { Button, SegmentedControl, Stack, Text } from '@mantine/core';
+import { Button, Card, SegmentedControl, Stack, Text } from '@mantine/core';
 import { notifications } from '@mantine/notifications';
 import { type KeyboardEvent, useRef, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router';
@@ -79,24 +79,28 @@ export function ItemForm({ block, item, initialKind }: ItemFormProps) {
         <Text size="sm" c="dimmed">
           {t.itemEditor.form.blockLine(block.title, addedCount)}
         </Text>
-        <SegmentedControl value={fields.kind} onChange={changeKind} data={kindOptions} />
-        {fields.kind === 'card' ? (
-          <CardFields
-            block={block}
-            fields={fields}
-            onChange={update}
-            firstFieldRef={firstFieldRef}
-            autoFocus={!item}
-          />
-        ) : (
-          <NoteFields
-            fields={fields}
-            onChange={update}
-            firstFieldRef={firstFieldRef}
-            autoFocus={!item}
-          />
-        )}
-        {item && <ItemReminder item={item} />}
+        <Card>
+          <Stack>
+            <SegmentedControl value={fields.kind} onChange={changeKind} data={kindOptions} />
+            {fields.kind === 'card' ? (
+              <CardFields
+                block={block}
+                fields={fields}
+                onChange={update}
+                firstFieldRef={firstFieldRef}
+                autoFocus={!item}
+              />
+            ) : (
+              <NoteFields
+                fields={fields}
+                onChange={update}
+                firstFieldRef={firstFieldRef}
+                autoFocus={!item}
+              />
+            )}
+            {item && <ItemReminder item={item} />}
+          </Stack>
+        </Card>
         <Button type="submit" size="lg" disabled={!valid}>
           {item ? t.common.actions.save : t.common.actions.add}
         </Button>

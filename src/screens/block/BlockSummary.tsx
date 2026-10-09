@@ -1,6 +1,6 @@
-import { Group, Paper, Stack, Text } from '@mantine/core';
+import { Card, Group, Stack, Text } from '@mantine/core';
+import { BlockStatus } from '../../components/blocks/BlockStatus';
 import { StageDots } from '../../components/blocks/StageDots';
-import { StatusBadge } from '../../components/blocks/StatusBadge';
 import { useSettings } from '../../db/hooks';
 import { useMessages } from '../../i18n/context';
 import type { Day } from '../../lib/day';
@@ -18,13 +18,13 @@ export function BlockSummary({ info, today }: { info: BlockInfo; today: Day }) {
       : t.block.summary.notLearned;
 
   return (
-    <Paper withBorder p="md">
+    <Card>
       <Stack gap="xs">
         <Group justify="space-between">
           <Text size="sm" c="dimmed">
             {course ? `${languages} · ${course.title}` : languages}
           </Text>
-          <StatusBadge info={info} today={today} />
+          <BlockStatus info={info} today={today} />
         </Group>
         <Group justify="space-between">
           <Group gap="xs">
@@ -48,6 +48,6 @@ export function BlockSummary({ info, today }: { info: BlockInfo; today: Day }) {
           </Text>
         )}
       </Stack>
-    </Paper>
+    </Card>
   );
 }

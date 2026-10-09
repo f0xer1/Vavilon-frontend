@@ -1,4 +1,4 @@
-import { Badge, Button, Group, Paper, Stack, Text } from '@mantine/core';
+import { Badge, Button, Card, Group, Stack, Text } from '@mantine/core';
 import { IconRefresh } from '@tabler/icons-react';
 import { useMeta } from '../../db/hooks';
 import type { SyncStatus } from '../../db/meta';
@@ -23,7 +23,7 @@ export function SyncCard() {
     : t.profile.sync.neverSynced;
 
   return (
-    <Paper withBorder p="md">
+    <Card>
       <Stack gap="xs">
         <Group justify="space-between">
           <Text fw={600}>{auth?.username}</Text>
@@ -43,6 +43,6 @@ export function SyncCard() {
           {t.profile.sync.syncNow}
         </Button>
       </Stack>
-    </Paper>
+    </Card>
   );
 }

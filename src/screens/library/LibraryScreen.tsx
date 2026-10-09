@@ -4,6 +4,7 @@ import { useNavigate } from 'react-router';
 import { BlockFormModal } from '../../components/blocks/BlockFormModal';
 import { BlockRow } from '../../components/blocks/BlockRow';
 import { CourseFormModal } from '../../components/courses/CourseFormModal';
+import { ListGroup } from '../../components/list/ListGroup';
 import { Page } from '../../components/page/Page';
 import { useBlockInfos, useCourses, useToday } from '../../db/hooks';
 import { useMessages } from '../../i18n/context';
@@ -42,14 +43,16 @@ export function LibraryScreen() {
             <Title order={4}>
               {courses.length > 0 ? t.library.blocksWithoutCourse : t.library.blocks}
             </Title>
-            {looseBlocks.map((info) => (
-              <BlockRow
-                key={info.block.id}
-                info={info}
-                today={today}
-                onClick={() => navigate(`/library/blocks/${info.block.id}`)}
-              />
-            ))}
+            <ListGroup>
+              {looseBlocks.map((info) => (
+                <BlockRow
+                  key={info.block.id}
+                  info={info}
+                  today={today}
+                  onClick={() => navigate(`/library/blocks/${info.block.id}`)}
+                />
+              ))}
+            </ListGroup>
           </Stack>
         )}
       </Stack>

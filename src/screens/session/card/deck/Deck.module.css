@@ -10,7 +10,7 @@
   inset: 0;
   border-radius: var(--mantine-radius-lg);
   border: 1px solid var(--mantine-color-default-border);
-  background: var(--mantine-color-default);
+  background: var(--surface-color);
   transform: translateY(14px) scale(0.94);
 }
 
@@ -28,7 +28,7 @@
 .surface {
   border-radius: var(--mantine-radius-lg);
   border: 1px solid var(--mantine-color-default-border);
-  background: var(--mantine-color-body);
+  background: var(--surface-color);
   box-shadow: var(--mantine-shadow-md);
 }
 

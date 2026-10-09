@@ -1,6 +1,7 @@
 import { Button, Group, Stack, Text, Title } from '@mantine/core';
 import { IconPlayerPlay } from '@tabler/icons-react';
 import { BlockRow } from '../../components/blocks/BlockRow';
+import { ListGroup } from '../../components/list/ListGroup';
 import {
   reviewAllRequest,
   type StartRequest,
@@ -22,7 +23,7 @@ export function ReviewSection({ blocks, today, onStart }: ReviewSectionProps) {
   const itemCount = blocks.reduce((total, info) => total + info.itemCount, 0);
   return (
     <Stack gap="xs">
-      <Group justify="space-between">
+      <Group justify="space-between" align="baseline">
         <Title order={4}>{t.today.review.title}</Title>
         <Text c="dimmed" size="sm">
           {t.common.counts.blocks(blocks.length)} · {t.common.counts.items(itemCount)}
@@ -35,14 +36,17 @@ export function ReviewSection({ blocks, today, onStart }: ReviewSectionProps) {
       >
         {t.today.review.startAll}
       </Button>
-      {blocks.map((info) => (
-        <BlockRow
-          key={info.block.id}
-          info={info}
-          today={today}
-          onClick={() => onStart(singleBlockRequest(info))}
-        />
-      ))}
+      <ListGroup>
+        {blocks.map((info) => (
+          <BlockRow
+            key={info.block.id}
+            info={info}
+            today={today}
+            statusDetail="warnings"
+            onClick={() => onStart(singleBlockRequest(info))}
+          />
+        ))}
+      </ListGroup>
     </Stack>
   );
 }

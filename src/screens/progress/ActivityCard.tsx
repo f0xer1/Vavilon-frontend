@@ -1,4 +1,4 @@
-import { Box, Group, Paper, SimpleGrid, Stack, Text, Title } from '@mantine/core';
+import { Box, Card, Group, Paper, SimpleGrid, Stack, Text, Title } from '@mantine/core';
 import { useState } from 'react';
 import { useMessages } from '../../i18n/context';
 import type { Day } from '../../lib/day';
@@ -37,7 +37,7 @@ export function ActivityCard({ activity, setBack, onTimePct, firstDay, today }: 
   const selectedActivity = selected ? activity.get(selected) : undefined;
 
   return (
-    <Paper withBorder p="md">
+    <Card>
       <Stack gap="sm">
         <Group justify="space-between" align="baseline">
           <Title order={5}>{t.progress.activity.title}</Title>
@@ -95,6 +95,6 @@ export function ActivityCard({ activity, setBack, onTimePct, firstDay, today }: 
           )}
         </SimpleGrid>
       </Stack>
-    </Paper>
+    </Card>
   );
 }

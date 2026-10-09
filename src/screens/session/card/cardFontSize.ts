@@ -1,8 +1,9 @@
-export type CardFontSize = 'h2' | 'h3' | 'h4';
+export type CardFontSize = 'h1' | 'h2' | 'h3' | 'h4';
 
 const SIZES: { maxLength: number; fontSize: CardFontSize }[] = [
-  { maxLength: 40, fontSize: 'h2' },
-  { maxLength: 120, fontSize: 'h3' },
+  { maxLength: 24, fontSize: 'h1' },
+  { maxLength: 60, fontSize: 'h2' },
+  { maxLength: 140, fontSize: 'h3' },
 ];
 
 const SMALLEST_FONT_SIZE: CardFontSize = 'h4';

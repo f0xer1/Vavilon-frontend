@@ -1,4 +1,4 @@
-import { Badge, Divider, Group, Paper, Stack, Text, ThemeIcon, Title } from '@mantine/core';
+import { Badge, Card, Divider, Group, Stack, Text, ThemeIcon, Title } from '@mantine/core';
 import { IconSeeding } from '@tabler/icons-react';
 import { useMessages } from '../../i18n/context';
 import { intervalForStage, type SrsSettings } from '../../lib/srs';
@@ -23,7 +23,7 @@ export function BlocksCard({ counts, history, settings }: BlocksCardProps) {
   const gained = latest - earlier;
 
   return (
-    <Paper withBorder p="md">
+    <Card>
       <Stack gap="sm">
         <Group justify="space-between" align="baseline">
           <Title order={5}>{t.progress.blocks.title}</Title>
@@ -74,6 +74,6 @@ export function BlocksCard({ counts, history, settings }: BlocksCardProps) {
           </Group>
         )}
       </Stack>
-    </Paper>
+    </Card>
   );
 }
