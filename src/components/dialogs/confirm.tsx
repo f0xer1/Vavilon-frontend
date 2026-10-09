@@ -1,11 +1,13 @@
 import { Text } from '@mantine/core';
 import { modals } from '@mantine/modals';
 import type { ReactNode } from 'react';
+import type { Messages } from '../../i18n/messages';
 
 interface ConfirmOptions {
   title: string;
   message: ReactNode;
   confirmLabel: string;
+  cancelLabel: string;
   danger?: boolean;
 }
 
@@ -13,6 +15,7 @@ export function confirm({
   title,
   message,
   confirmLabel,
+  cancelLabel,
   danger,
 }: ConfirmOptions): Promise<boolean> {
   return new Promise((resolve) => {
@@ -20,7 +23,7 @@ export function confirm({
       title,
       centered: true,
       children: <Text size="sm">{message}</Text>,
-      labels: { confirm: confirmLabel, cancel: 'Cancel' },
+      labels: { confirm: confirmLabel, cancel: cancelLabel },
       confirmProps: danger ? { color: 'red' } : undefined,
       onConfirm: () => resolve(true),
       onCancel: () => resolve(false),
@@ -29,10 +32,11 @@ export function confirm({
   });
 }
 
-export function confirmProgressReset(blockTitle: string): Promise<boolean> {
+export function confirmProgressReset(t: Messages, blockTitle: string): Promise<boolean> {
   return confirm({
-    title: 'Reset block progress?',
-    message: `“${blockTitle}” is already on the review schedule. A new item sends it back to the start, so you will have to learn it again. New material usually fits better in a new block.`,
-    confirmLabel: 'Add and reset',
+    title: t.dialogs.progressReset.title,
+    message: t.dialogs.progressReset.message(blockTitle),
+    confirmLabel: t.dialogs.progressReset.confirm,
+    cancelLabel: t.common.actions.cancel,
   });
 }

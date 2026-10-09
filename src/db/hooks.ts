@@ -1,7 +1,6 @@
 import { useLiveQuery } from 'dexie-react-hooks';
 import { useEffect, useMemo, useState } from 'react';
 import { type Day, dayOf } from '../lib/day';
-import { UI_LOCALE } from '../lib/locale';
 import { type BlockInfo, buildBlockInfos, streak } from '../lib/overview';
 import { DEFAULT_SETTINGS, type SrsSettings } from '../lib/srs';
 import { database } from './database';
@@ -44,8 +43,7 @@ export function useMeta<K extends MetaKey>(key: K): MetaState<K> {
   });
 }
 
-const byTitle = (a: { title: string }, b: { title: string }) =>
-  a.title.localeCompare(b.title, UI_LOCALE);
+const byTitle = (a: { title: string }, b: { title: string }) => a.title.localeCompare(b.title);
 
 export function useCourses(): Course[] | undefined {
   return useLiveQuery(async () => (await database.courses.toArray()).filter(isAlive).sort(byTitle));

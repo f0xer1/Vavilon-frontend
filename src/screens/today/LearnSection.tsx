@@ -1,6 +1,7 @@
 import { Stack, Title } from '@mantine/core';
 import { BlockRow } from '../../components/blocks/BlockRow';
 import { type StartRequest, singleBlockRequest } from '../../components/session/startRequests';
+import { useMessages } from '../../i18n/context';
 import type { Day } from '../../lib/day';
 import type { BlockInfo } from '../../lib/overview';
 
@@ -11,10 +12,11 @@ interface LearnSectionProps {
 }
 
 export function LearnSection({ blocks, today, onStart }: LearnSectionProps) {
+  const t = useMessages();
   if (blocks.length === 0) return null;
   return (
     <Stack gap="xs">
-      <Title order={4}>Learn</Title>
+      <Title order={4}>{t.today.learn.title}</Title>
       {blocks.map((info) => (
         <BlockRow
           key={info.block.id}

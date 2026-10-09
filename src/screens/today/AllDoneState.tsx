@@ -1,21 +1,22 @@
 import { Button, EmptyState } from '@mantine/core';
 import { IconMoodHappy } from '@tabler/icons-react';
 import { useNavigate } from 'react-router';
-import { type Day, relativeDay } from '../../lib/day';
+import { useMessages } from '../../i18n/context';
+import type { Day } from '../../lib/day';
 import { type BlockInfo, nextReview } from '../../lib/overview';
-import { pluralize } from '../../lib/plural';
 
 export function AllDoneState({ infos, today }: { infos: BlockInfo[]; today: Day }) {
   const navigate = useNavigate();
+  const t = useMessages();
 
   if (infos.length === 0) {
     return (
       <EmptyState
         icon={<IconMoodHappy />}
-        title="Nothing here yet"
-        description="Create a course or a block in the library and add your first cards."
+        title={t.today.allDone.emptyTitle}
+        description={t.today.allDone.emptyDescription}
       >
-        <Button onClick={() => navigate('/library')}>Go to library</Button>
+        <Button onClick={() => navigate('/library')}>{t.today.allDone.goToLibrary}</Button>
       </EmptyState>
     );
   }
@@ -24,11 +25,14 @@ export function AllDoneState({ infos, today }: { infos: BlockInfo[]; today: Day 
   return (
     <EmptyState
       icon={<IconMoodHappy />}
-      title="All done for today"
+      title={t.today.allDone.title}
       description={
         next
-          ? `Next review: ${relativeDay(next.day, today)} (${pluralize(next.blockCount, 'block')})`
-          : 'Learn new blocks or do some free practice in the library.'
+          ? t.today.allDone.nextReview(
+              t.format.relativeDay(next.day, today),
+              t.common.counts.blocks(next.blockCount),
+            )
+          : t.today.allDone.nothingScheduled
       }
     />
   );

@@ -9,6 +9,7 @@ import { StartSessionDrawer } from '../../components/session/StartSessionDrawer'
 import { type StartRequest, singleBlockRequest } from '../../components/session/startRequests';
 import { useBlockInfos, useBlockItems, useToday } from '../../db/hooks';
 import { rescheduleBlock } from '../../db/progress';
+import { useMessages } from '../../i18n/context';
 import { AddItemButtons } from './AddItemButtons';
 import { BlockActionsMenu } from './BlockActionsMenu';
 import { BlockItemList } from './BlockItemList';
@@ -17,6 +18,7 @@ import { sessionHint, startButtonLabel } from './startButton';
 
 export function BlockScreen() {
   const { blockId } = useParams();
+  const t = useMessages();
   const today = useToday();
   const infos = useBlockInfos();
   const items = useBlockItems(blockId);
@@ -52,9 +54,9 @@ export function BlockScreen() {
             size="lg"
             variant={status === 'scheduled' ? 'light' : 'filled'}
             leftSection={<IconPlayerPlay size={20} />}
-            onClick={() => setRequest(singleBlockRequest(info, sessionHint(info, today)))}
+            onClick={() => setRequest(singleBlockRequest(info, sessionHint(t, info, today)))}
           >
-            {startButtonLabel(status)}
+            {startButtonLabel(t, status)}
           </Button>
         )}
         <AddItemButtons blockId={block.id} />
@@ -65,7 +67,7 @@ export function BlockScreen() {
       <DateDialog
         opened={rescheduling}
         onClose={() => setRescheduling(false)}
-        title="Reschedule review"
+        title={t.block.rescheduleTitle}
         today={today}
         initial={progress.dueOn}
         onSave={(day) => {

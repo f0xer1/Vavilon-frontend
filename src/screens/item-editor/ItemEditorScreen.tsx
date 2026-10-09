@@ -2,15 +2,12 @@ import { Navigate, useParams, useSearchParams } from 'react-router';
 import { Page } from '../../components/page/Page';
 import { useBlock, useItem } from '../../db/hooks';
 import type { ItemKind } from '../../db/types';
+import { useMessages } from '../../i18n/context';
 import { DeleteItemButton } from './DeleteItemButton';
 import { ItemForm } from './ItemForm';
 
-const titles = {
-  new: { card: 'New card', note: 'New note' },
-  existing: { card: 'Card', note: 'Note' },
-};
-
 export function ItemEditorScreen() {
+  const t = useMessages();
   const { blockId, itemId } = useParams();
   const [searchParams] = useSearchParams();
   const block = useBlock(blockId);
@@ -28,7 +25,7 @@ export function ItemEditorScreen() {
 
   return (
     <Page
-      title={item ? titles.existing[kind] : titles.new[kind]}
+      title={item ? t.common.kinds[kind] : t.itemEditor.newTitle[kind]}
       backTo={backTo}
       actions={item && <DeleteItemButton item={item} backTo={backTo} />}
     >

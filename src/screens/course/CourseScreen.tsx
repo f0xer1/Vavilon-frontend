@@ -11,6 +11,7 @@ import { StartSessionDrawer } from '../../components/session/StartSessionDrawer'
 import { courseRequest, type StartRequest } from '../../components/session/startRequests';
 import { setCourseReminder } from '../../db/courses';
 import { useBlockInfos, useCourse, useToday } from '../../db/hooks';
+import { useMessages } from '../../i18n/context';
 import { blocksOfCourse } from '../../lib/overview';
 import { CourseActionsMenu } from './CourseActionsMenu';
 import { CourseReminderBadge } from './CourseReminderBadge';
@@ -18,6 +19,7 @@ import { CourseReminderBadge } from './CourseReminderBadge';
 export function CourseScreen() {
   const { courseId } = useParams();
   const navigate = useNavigate();
+  const t = useMessages();
   const today = useToday();
   const course = useCourse(courseId);
   const infos = useBlockInfos();
@@ -54,14 +56,12 @@ export function CourseScreen() {
           <Button
             size="lg"
             leftSection={<IconPlayerPlay size={20} />}
-            onClick={() => setRequest(courseRequest(course, infos))}
+            onClick={() => setRequest(courseRequest(t, course, infos))}
           >
-            Start course
+            {t.course.start}
           </Button>
         )}
-        {blocks.length === 0 && (
-          <EmptyState icon={<IconSquareOff />} title="No blocks in this course yet" />
-        )}
+        {blocks.length === 0 && <EmptyState icon={<IconSquareOff />} title={t.course.empty} />}
         {blocks.map((info) => (
           <BlockRow
             key={info.block.id}
@@ -76,7 +76,7 @@ export function CourseScreen() {
           leftSection={<IconPlus size={18} />}
           onClick={() => setCreatingBlock(true)}
         >
-          Block
+          {t.common.kinds.block}
         </Button>
       </Stack>
 
@@ -90,7 +90,7 @@ export function CourseScreen() {
       <DateDialog
         opened={settingReminder}
         onClose={() => setSettingReminder(false)}
-        title="Remind me about this course"
+        title={t.course.reminderTitle}
         today={today}
         initial={course.remindOn}
         onSave={saveReminder}

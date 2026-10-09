@@ -3,17 +3,13 @@ import { IconBold, IconEyeOff } from '@tabler/icons-react';
 import { type Ref, useRef, useState } from 'react';
 import { NoteContent } from '../../components/notes/NoteContent';
 import type { ItemFields } from '../../db/items';
+import { useMessages } from '../../i18n/context';
 import { wrapSelection } from '../../lib/textEditing';
 import { MAX_ITEM_TEXT_LENGTH } from './CardFields';
 
 const MAX_TITLE_LENGTH = 500;
 
 type View = 'text' | 'preview';
-
-const VIEW_OPTIONS: { value: View; label: string }[] = [
-  { value: 'text', label: 'Text' },
-  { value: 'preview', label: 'Preview' },
-];
 
 interface NoteFieldsProps {
   fields: ItemFields;
@@ -23,7 +19,12 @@ interface NoteFieldsProps {
 }
 
 export function NoteFields({ fields, onChange, firstFieldRef, autoFocus }: NoteFieldsProps) {
+  const t = useMessages();
   const [view, setView] = useState<View>('text');
+  const viewOptions: { value: View; label: string }[] = [
+    { value: 'text', label: t.itemEditor.note.text },
+    { value: 'preview', label: t.itemEditor.note.preview },
+  ];
   const bodyRef = useRef<HTMLTextAreaElement>(null);
 
   const wrapSelectedText = (before: string, after: string) => {
@@ -47,8 +48,8 @@ export function NoteFields({ fields, onChange, firstFieldRef, autoFocus }: NoteF
     <>
       <TextInput
         ref={firstFieldRef}
-        label="Title"
-        placeholder="For example: Conjugation of “być”"
+        label={t.itemEditor.note.title}
+        placeholder={t.itemEditor.note.titlePlaceholder}
         value={fields.front}
         onChange={(event) => onChange({ front: event.currentTarget.value })}
         maxLength={MAX_TITLE_LENGTH}
@@ -63,7 +64,7 @@ export function NoteFields({ fields, onChange, firstFieldRef, autoFocus }: NoteF
             onClick={() => wrapSelectedText('**', '**')}
             disabled={view === 'preview'}
           >
-            Bold
+            {t.itemEditor.note.bold}
           </Button>
           <Button
             size="xs"
@@ -72,7 +73,7 @@ export function NoteFields({ fields, onChange, firstFieldRef, autoFocus }: NoteF
             onClick={() => wrapSelectedText('{{', '}}')}
             disabled={view === 'preview'}
           >
-            Hide
+            {t.itemEditor.note.hide}
           </Button>
         </Group>
         <SegmentedControl
@@ -80,17 +81,17 @@ export function NoteFields({ fields, onChange, firstFieldRef, autoFocus }: NoteF
           fullWidth={false}
           value={view}
           onChange={setView}
-          data={VIEW_OPTIONS}
+          data={viewOptions}
         />
       </Group>
       {view === 'preview' ? (
         <Paper withBorder p="md" mih={160}>
-          <NoteContent text={fields.back || '_Empty_'} />
+          <NoteContent text={fields.back || t.itemEditor.note.emptyPreview} />
         </Paper>
       ) : (
         <Textarea
           ref={bodyRef}
-          description="Select a word and tap “Hide” — it will be hidden during review."
+          description={t.itemEditor.note.bodyHint}
           value={fields.back}
           onChange={(event) => onChange({ back: event.currentTarget.value })}
           autosize

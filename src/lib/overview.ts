@@ -125,22 +125,21 @@ export function nextReview(infos: BlockInfo[]): { day: Day; blockCount: number }
   return { day, blockCount: scheduled.filter((info) => info.progress.dueOn === day).length };
 }
 
-export type ScheduleGroupKey = 'overdue' | 'today' | 'tomorrow' | 'week' | 'later' | 'new';
+export const SCHEDULE_GROUP_KEYS = [
+  'overdue',
+  'today',
+  'tomorrow',
+  'week',
+  'later',
+  'new',
+] as const;
+
+export type ScheduleGroupKey = (typeof SCHEDULE_GROUP_KEYS)[number];
 
 export interface ScheduleGroup {
   key: ScheduleGroupKey;
-  title: string;
   blocks: BlockInfo[];
 }
-
-const SCHEDULE_GROUP_TITLES: Record<ScheduleGroupKey, string> = {
-  overdue: 'Overdue',
-  today: 'Due today',
-  tomorrow: 'Tomorrow',
-  week: 'Next 7 days',
-  later: 'Later',
-  new: 'New',
-};
 
 function scheduleGroupKey(info: BlockInfo, today: Day): ScheduleGroupKey {
   const dueOn = info.progress.dueOn;
@@ -154,12 +153,7 @@ function scheduleGroupKey(info: BlockInfo, today: Day): ScheduleGroupKey {
 }
 
 export function scheduleGroups(infos: BlockInfo[], today: Day): ScheduleGroup[] {
-  const keys = Object.keys(SCHEDULE_GROUP_TITLES) as ScheduleGroupKey[];
-  const groups = keys.map((key) => ({
-    key,
-    title: SCHEDULE_GROUP_TITLES[key],
-    blocks: [] as BlockInfo[],
-  }));
+  const groups: ScheduleGroup[] = SCHEDULE_GROUP_KEYS.map((key) => ({ key, blocks: [] }));
   for (const info of [...infos].sort(byDueDate)) {
     const key = scheduleGroupKey(info, today);
     groups.find((group) => group.key === key)?.blocks.push(info);

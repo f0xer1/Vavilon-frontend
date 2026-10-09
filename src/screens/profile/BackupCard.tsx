@@ -3,22 +3,26 @@ import { notifications } from '@mantine/notifications';
 import { IconDownload, IconUpload } from '@tabler/icons-react';
 import { exportBackup, InvalidBackupError, importBackup } from '../../db/backup';
 import { useToday } from '../../db/hooks';
-import { pluralize } from '../../lib/plural';
+import { useMessages } from '../../i18n/context';
+import type { Messages } from '../../i18n/messages';
 import { shareOrDownload } from './shareFile';
 
-async function importFile(file: File | null) {
+async function importFile(t: Messages, file: File | null) {
   if (!file) return;
   try {
     const { imported, skipped } = await importBackup(JSON.parse(await file.text()));
-    const skippedNote = skipped > 0 ? `, ${skipped} skipped (newer ones already exist)` : '';
-    notifications.show({ message: `Imported ${pluralize(imported, 'record')}${skippedNote}` });
+    notifications.show({ message: t.profile.backup.imported(imported, skipped) });
   } catch (error) {
-    const message = error instanceof InvalidBackupError ? error.message : 'Couldn’t read the file';
+    const message =
+      error instanceof InvalidBackupError
+        ? t.profile.backup.invalidFile
+        : t.profile.backup.unreadableFile;
     notifications.show({ color: 'red', message });
   }
 }
 
 export function BackupCard() {
+  const t = useMessages();
   const today = useToday();
 
   const exportFile = async () => {
@@ -29,9 +33,9 @@ export function BackupCard() {
   return (
     <Paper withBorder p="md">
       <Stack gap="xs">
-        <Title order={5}>Backup</Title>
+        <Title order={5}>{t.profile.backup.title}</Title>
         <Text size="sm" c="dimmed">
-          All data in a JSON file. Import never deletes anything: newer records are kept.
+          {t.profile.backup.description}
         </Text>
         <Group grow>
           <Button
@@ -39,12 +43,12 @@ export function BackupCard() {
             leftSection={<IconDownload size={18} />}
             onClick={() => void exportFile()}
           >
-            Export
+            {t.profile.backup.export}
           </Button>
-          <FileButton onChange={(file) => void importFile(file)} accept="application/json,.json">
+          <FileButton onChange={(file) => void importFile(t, file)} accept="application/json,.json">
             {(props) => (
               <Button variant="default" leftSection={<IconUpload size={18} />} {...props}>
-                Import
+                {t.profile.backup.import}
               </Button>
             )}
           </FileButton>

@@ -1,0 +1,97 @@
+const en = {
+  reminders: 'Reminders',
+  header: {
+    round: (round: number) => `round ${round}`,
+    exit: 'Exit',
+  },
+  deletedItem: 'This item was deleted.',
+  flip: {
+    showAnswer: 'Show answer',
+    didntKnow: 'Didn’t know',
+    knewIt: 'Knew it',
+  },
+  write: {
+    placeholder: 'Answer',
+    dontKnow: 'Don’t know',
+    check: 'Check',
+    countAsCorrect: 'Count as correct',
+    correct: 'Correct',
+    incorrect: 'Incorrect',
+  },
+  result: {
+    title: 'Done!',
+    remindersDone: 'Reminders done',
+    freePractice: 'Free practice — schedule unchanged',
+    counted: 'Counted',
+    nextReview: (when: string) => `next review: ${when}`,
+    mistakes: (count: number) => `Mistakes (${count})`,
+    remindTomorrow: 'Remind me tomorrow',
+    reminderSet: 'Reminder set for tomorrow',
+  },
+};
+
+const uk: typeof en = {
+  reminders: 'Нагадування',
+  header: {
+    round: (round: number) => `коло ${round}`,
+    exit: 'Вийти',
+  },
+  deletedItem: 'Цей елемент видалено.',
+  flip: {
+    showAnswer: 'Показати відповідь',
+    didntKnow: 'Не знаю',
+    knewIt: 'Знаю',
+  },
+  write: {
+    placeholder: 'Відповідь',
+    dontKnow: 'Не знаю',
+    check: 'Перевірити',
+    countAsCorrect: 'Зарахувати як правильно',
+    correct: 'Правильно',
+    incorrect: 'Неправильно',
+  },
+  result: {
+    title: 'Готово!',
+    remindersDone: 'Нагадування виконано',
+    freePractice: 'Вільна практика — розклад не змінився',
+    counted: 'Зараховано',
+    nextReview: (when: string) => `наступне повторення ${when}`,
+    mistakes: (count: number) => `Помилки (${count})`,
+    remindTomorrow: 'Нагадати завтра',
+    reminderSet: 'Нагадаю завтра',
+  },
+};
+
+const pl: typeof en = {
+  reminders: 'Przypomnienia',
+  header: {
+    round: (round: number) => `runda ${round}`,
+    exit: 'Wyjdź',
+  },
+  deletedItem: 'Ten element został usunięty.',
+  flip: {
+    showAnswer: 'Pokaż odpowiedź',
+    didntKnow: 'Nie wiem',
+    knewIt: 'Wiem',
+  },
+  write: {
+    placeholder: 'Odpowiedź',
+    dontKnow: 'Nie wiem',
+    check: 'Sprawdź',
+    countAsCorrect: 'Zalicz jako poprawne',
+    correct: 'Dobrze',
+    incorrect: 'Źle',
+  },
+  result: {
+    title: 'Gotowe!',
+    remindersDone: 'Przypomnienia zrobione',
+    freePractice: 'Wolna praktyka — plan bez zmian',
+    counted: 'Zaliczone',
+    nextReview: (when: string) => `następna powtórka ${when}`,
+    mistakes: (count: number) => `Błędy (${count})`,
+    remindTomorrow: 'Przypomnij jutro',
+    reminderSet: 'Przypomnę jutro',
+  },
+};
+
+export const session = { en, uk, pl };

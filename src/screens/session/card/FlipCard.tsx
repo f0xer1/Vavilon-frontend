@@ -1,6 +1,7 @@
 import { Button, Divider, Group } from '@mantine/core';
 import { useCallback, useState } from 'react';
 import type { Item } from '../../../db/types';
+import { useMessages } from '../../../i18n/context';
 import { CardLayout } from './CardLayout';
 import { CardSide } from './CardSide';
 import type { CardFaces } from './cardFaces';
@@ -14,6 +15,7 @@ interface FlipCardProps {
 }
 
 export function FlipCard({ item, faces, onAnswer }: FlipCardProps) {
+  const t = useMessages();
   const [revealed, setRevealed] = useState(false);
   const reveal = useCallback(() => setRevealed(true), []);
   useFlipShortcuts({ revealed, reveal, onAnswer });
@@ -36,15 +38,15 @@ export function FlipCard({ item, faces, onAnswer }: FlipCardProps) {
   const controls = revealed ? (
     <Group grow>
       <Button size="lg" color="red" variant="light" onClick={() => onAnswer(false)}>
-        Didn’t know
+        {t.session.flip.didntKnow}
       </Button>
       <Button size="lg" color="green" onClick={() => onAnswer(true)}>
-        Knew it
+        {t.session.flip.knewIt}
       </Button>
     </Group>
   ) : (
     <Button size="lg" fullWidth onClick={reveal}>
-      Show answer
+      {t.session.flip.showAnswer}
     </Button>
   );
 

@@ -1,13 +1,15 @@
 import { Button, SimpleGrid } from '@mantine/core';
 import { useNavigate } from 'react-router';
+import { useMessages } from '../../i18n/context';
 
 export function AddItemButtons({ blockId }: { blockId: string }) {
   const navigate = useNavigate();
+  const t = useMessages();
   const blockPath = `/library/blocks/${blockId}`;
   const buttons = [
-    { label: '+ Card', path: `${blockPath}/items/new?kind=card` },
-    { label: '+ Note', path: `${blockPath}/items/new?kind=note` },
-    { label: '+ List', path: `${blockPath}/import` },
+    { label: t.block.addButtons.card, path: `${blockPath}/items/new?kind=card` },
+    { label: t.block.addButtons.note, path: `${blockPath}/items/new?kind=note` },
+    { label: t.block.addButtons.list, path: `${blockPath}/import` },
   ];
   return (
     <SimpleGrid cols={3} spacing="xs">

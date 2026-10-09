@@ -7,11 +7,13 @@ import { DateDialog } from '../../components/dialogs/DateDialog';
 import { Page } from '../../components/page/Page';
 import { useBlockInfos, useToday } from '../../db/hooks';
 import { rescheduleBlock } from '../../db/progress';
+import { useMessages } from '../../i18n/context';
 import { type BlockInfo, scheduleGroups } from '../../lib/overview';
 import { RescheduleButton } from './RescheduleButton';
 import { WeekLoadChart } from './WeekLoadChart';
 
 export function ScheduleScreen() {
+  const t = useMessages();
   const navigate = useNavigate();
   const today = useToday();
   const infos = useBlockInfos();
@@ -21,12 +23,12 @@ export function ScheduleScreen() {
   const blocksWithItems = infos.filter((info) => info.itemCount > 0);
 
   return (
-    <Page title="Schedule">
+    <Page title={t.schedule.title}>
       {blocksWithItems.length === 0 ? (
         <EmptyState
           icon={<IconCalendarOff />}
-          title="Schedule is empty"
-          description="Blocks show up here once you add items to them."
+          title={t.schedule.empty.title}
+          description={t.schedule.empty.description}
         />
       ) : (
         <Stack gap="lg">
@@ -34,7 +36,7 @@ export function ScheduleScreen() {
           {scheduleGroups(blocksWithItems, today).map((group) => (
             <Stack key={group.key} gap="xs">
               <Title order={5} c={group.key === 'overdue' ? 'red' : undefined}>
-                {group.title}
+                {t.schedule.groups[group.key]}
               </Title>
               {group.blocks.map((info) => (
                 <BlockRow
@@ -53,7 +55,7 @@ export function ScheduleScreen() {
       <DateDialog
         opened={moving !== null}
         onClose={() => setMoving(null)}
-        title={moving ? `Reschedule “${moving.block.title}”` : ''}
+        title={moving ? t.schedule.rescheduleTitle(moving.block.title) : ''}
         today={today}
         initial={moving?.progress.dueOn ?? null}
         onSave={(day) => {

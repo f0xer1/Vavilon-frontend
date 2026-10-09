@@ -3,6 +3,7 @@ import { useRef } from 'react';
 import { Navigate } from 'react-router';
 import { useSettings, useToday } from '../../db/hooks';
 import { recordSegmentSchedule, saveSession } from '../../db/sessions';
+import { useMessages } from '../../i18n/context';
 import type { Day } from '../../lib/day';
 import { answer, currentCard, isFinished, pickSide, type Session } from '../../lib/session';
 import type { SrsSettings } from '../../lib/srs';
@@ -22,6 +23,7 @@ async function submitAnswer(session: Session, correct: boolean, today: Day, sett
 }
 
 export function SessionScreen() {
+  const t = useMessages();
   const today = useToday();
   const settings = useSettings();
   const active = useActiveSession(today);
@@ -62,9 +64,9 @@ export function SessionScreen() {
       ) : (
         <div className={classes.body}>
           <Text ta="center" c="dimmed">
-            This item was deleted.
+            {t.session.deletedItem}
           </Text>
-          <Button onClick={() => onAnswer(true)}>Next</Button>
+          <Button onClick={() => onAnswer(true)}>{t.common.actions.next}</Button>
         </div>
       )}
     </div>

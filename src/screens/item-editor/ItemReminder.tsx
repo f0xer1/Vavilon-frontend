@@ -5,9 +5,11 @@ import { DateDialog } from '../../components/dialogs/DateDialog';
 import { useToday } from '../../db/hooks';
 import { setItemsReminder } from '../../db/items';
 import type { Item } from '../../db/types';
-import { type Day, relativeDay } from '../../lib/day';
+import { useMessages } from '../../i18n/context';
+import type { Day } from '../../lib/day';
 
 export function ItemReminder({ item }: { item: Item }) {
+  const t = useMessages();
   const today = useToday();
   const [choosingDate, setChoosingDate] = useState(false);
   const setReminder = (remindOn: Day | null) => void setItemsReminder([item.id], remindOn);
@@ -20,10 +22,14 @@ export function ItemReminder({ item }: { item: Item }) {
           variant="light"
           leftSection={<IconBell size={14} />}
           rightSection={
-            <CloseButton size="xs" aria-label="Remove reminder" onClick={() => setReminder(null)} />
+            <CloseButton
+              size="xs"
+              aria-label={t.common.actions.removeReminder}
+              onClick={() => setReminder(null)}
+            />
           }
         >
-          Reminder: {relativeDay(item.remindOn, today)}
+          {t.itemEditor.reminder.badge(t.format.relativeDay(item.remindOn, today))}
         </Badge>
       ) : (
         <Button
@@ -32,13 +38,13 @@ export function ItemReminder({ item }: { item: Item }) {
           leftSection={<IconBell size={14} />}
           onClick={() => setChoosingDate(true)}
         >
-          Remind me
+          {t.common.actions.remindMe}
         </Button>
       )}
       <DateDialog
         opened={choosingDate}
         onClose={() => setChoosingDate(false)}
-        title="Remind me about this item"
+        title={t.itemEditor.reminder.dialogTitle}
         today={today}
         initial={item.remindOn}
         onSave={(day) => {

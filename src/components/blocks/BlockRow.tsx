@@ -1,8 +1,9 @@
 import { Group, Paper, Stack, Text, UnstyledButton } from '@mantine/core';
 import type { ReactNode } from 'react';
+import { useMessages } from '../../i18n/context';
+import type { Messages } from '../../i18n/messages';
 import type { Day } from '../../lib/day';
 import type { BlockInfo } from '../../lib/overview';
-import { pluralize } from '../../lib/plural';
 import { StageDots } from './StageDots';
 import { StatusBadge } from './StatusBadge';
 
@@ -14,10 +15,10 @@ interface BlockRowProps {
   trailing?: ReactNode;
 }
 
-function blockDetails(info: BlockInfo, showCourse: boolean): string {
+function blockDetails(t: Messages, info: BlockInfo, showCourse: boolean): string {
   return [
     showCourse ? info.course?.title : undefined,
-    pluralize(info.itemCount, 'item'),
+    t.common.counts.items(info.itemCount),
     info.lastFirstTryPct === null ? undefined : `${info.lastFirstTryPct}%`,
   ]
     .filter(Boolean)
@@ -25,6 +26,7 @@ function blockDetails(info: BlockInfo, showCourse: boolean): string {
 }
 
 export function BlockRow({ info, today, onClick, showCourse = true, trailing }: BlockRowProps) {
+  const t = useMessages();
   return (
     <Paper withBorder radius="md">
       <Group wrap="nowrap" gap="xs" pr={trailing ? 'xs' : 0}>
@@ -38,7 +40,7 @@ export function BlockRow({ info, today, onClick, showCourse = true, trailing }: 
             </Group>
             <Group justify="space-between" wrap="nowrap" gap="xs">
               <Text size="sm" c="dimmed" truncate>
-                {blockDetails(info, showCourse)}
+                {blockDetails(t, info, showCourse)}
               </Text>
               <StageDots stage={info.progress.stage} />
             </Group>

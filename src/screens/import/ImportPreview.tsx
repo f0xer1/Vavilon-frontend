@@ -1,15 +1,16 @@
 import { Alert, Paper, Table, Text } from '@mantine/core';
+import { useMessages } from '../../i18n/context';
 import type { ImportedRow, SkippedLine } from '../../lib/listImport';
-import { pluralize } from '../../lib/plural';
 
 const PREVIEW_ROW_LIMIT = 20;
 const SKIPPED_LINE_LIMIT = 5;
 
 export function ImportPreview({ rows, skipped }: { rows: ImportedRow[]; skipped: SkippedLine[] }) {
+  const t = useMessages();
   return (
     <>
       {skipped.length > 0 && (
-        <Alert color="orange" title={`${pluralize(skipped.length, 'line')} skipped`}>
+        <Alert color="orange" title={t.importList.skippedLines(skipped.length)}>
           {skipped.slice(0, SKIPPED_LINE_LIMIT).map((line) => (
             <Text key={line.line} size="sm" truncate>
               {line.text}
@@ -31,7 +32,7 @@ export function ImportPreview({ rows, skipped }: { rows: ImportedRow[]; skipped:
           </Table>
           {rows.length > PREVIEW_ROW_LIMIT && (
             <Text size="sm" c="dimmed" p="xs" ta="center">
-              …and {rows.length - PREVIEW_ROW_LIMIT} more
+              {t.importList.moreRows(rows.length - PREVIEW_ROW_LIMIT)}
             </Text>
           )}
         </Paper>

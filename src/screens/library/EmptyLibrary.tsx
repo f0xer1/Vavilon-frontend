@@ -1,5 +1,6 @@
 import { Button, EmptyState, Group } from '@mantine/core';
 import { IconBooks } from '@tabler/icons-react';
+import { useMessages } from '../../i18n/context';
 
 interface EmptyLibraryProps {
   onCreateCourse: () => void;
@@ -7,17 +8,18 @@ interface EmptyLibraryProps {
 }
 
 export function EmptyLibrary({ onCreateCourse, onCreateBlock }: EmptyLibraryProps) {
+  const t = useMessages();
   return (
     <EmptyState
       icon={<IconBooks />}
-      title="Library is empty"
-      description="A course is a folder of blocks. A block is a set of cards and notes that goes into the review schedule."
+      title={t.library.empty.title}
+      description={t.library.empty.description}
     >
       <Group justify="center">
         <Button variant="light" onClick={onCreateCourse}>
-          New course
+          {t.library.empty.newCourse}
         </Button>
-        <Button onClick={onCreateBlock}>New block</Button>
+        <Button onClick={onCreateBlock}>{t.library.empty.newBlock}</Button>
       </Group>
     </EmptyState>
   );
