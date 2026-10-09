@@ -12,7 +12,7 @@ export function NoteSheet({ note, cloze }: { note: Item; cloze: ClozeRevealState
   const veiled = !cloze.hasBlanks && !cloze.allShown;
 
   return (
-    <div className={`${deckClasses.surface} ${classes.sheet}`}>
+    <div className={`${deckClasses.surface} ${classes.sheet}`} data-swipeable={cloze.allShown}>
       <Group gap={6} className={classes.label}>
         <IconNotes size={16} />
         <Text size="xs" fw={700} tt="uppercase">

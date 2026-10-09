@@ -14,6 +14,7 @@ const en = {
     label: 'Note',
     revealAll: 'Show all',
     showText: 'Tap to show the text',
+    swipeHint: 'Swipe right if you know it, left if you don’t.',
     revealWord: 'Show the hidden word',
   },
   swipe: {
@@ -57,6 +58,7 @@ const uk: typeof en = {
     label: 'Нотатка',
     revealAll: 'Показати все',
     showText: 'Торкнись, щоб побачити текст',
+    swipeHint: 'Свайп вправо — знаю, вліво — не знаю.',
     revealWord: 'Показати сховане слово',
   },
   swipe: {
@@ -100,6 +102,7 @@ const pl: typeof en = {
     label: 'Notatka',
     revealAll: 'Pokaż wszystko',
     showText: 'Stuknij, aby zobaczyć tekst',
+    swipeHint: 'Przesuń w prawo, jeśli wiesz, w lewo — jeśli nie.',
     revealWord: 'Pokaż ukryte słowo',
   },
   swipe: {
