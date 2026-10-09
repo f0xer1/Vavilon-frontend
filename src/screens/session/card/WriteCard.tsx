@@ -1,13 +1,15 @@
 import { Alert, Button, Group, Stack, Text, TextInput } from '@mantine/core';
-import { IconCheck } from '@tabler/icons-react';
+import { IconBulb, IconCheck } from '@tabler/icons-react';
 import { useState } from 'react';
 import { SpeakButton } from '../../../components/speech/SpeakButton';
 import { useMessages } from '../../../i18n/context';
-import { isCorrectAnswer } from '../../../lib/answer';
+import { answerHint, isCorrectAnswer, maxHintLetters } from '../../../lib/answer';
 import classes from '../Session.module.css';
 import { CardLayout } from './CardLayout';
 import { CardSide } from './CardSide';
 import type { CardFaces } from './cardFaces';
+
+type Verdict = 'correct' | 'hinted' | 'incorrect';
 
 interface WriteCardProps {
   faces: CardFaces;
@@ -17,22 +19,28 @@ interface WriteCardProps {
 export function WriteCard({ faces, onAnswer }: WriteCardProps) {
   const t = useMessages();
   const [input, setInput] = useState('');
-  const [verdict, setVerdict] = useState<boolean | null>(null);
-  const checked = verdict !== null;
+  const [hintLetters, setHintLetters] = useState(0);
+  const [verdict, setVerdict] = useState<Verdict | null>(null);
+  const hintLimit = maxHintLetters(faces.answer);
+
+  const check = () => {
+    if (!isCorrectAnswer(input, faces.answer)) setVerdict('incorrect');
+    else setVerdict(hintLetters > 0 ? 'hinted' : 'correct');
+  };
 
   const body = (
     <>
       <CardSide text={faces.prompt} lang={faces.promptLang} />
-      {checked && <Verdict correct={verdict} input={input} faces={faces} />}
+      {verdict && <VerdictAlert verdict={verdict} input={input} faces={faces} />}
     </>
   );
 
-  const controls = checked ? (
+  const controls = verdict ? (
     <Stack gap="xs">
-      <Button size="lg" autoFocus onClick={() => onAnswer(verdict)}>
+      <Button size="lg" autoFocus onClick={() => onAnswer(verdict === 'correct')}>
         {t.common.actions.next}
       </Button>
-      {!verdict && (
+      {verdict !== 'correct' && (
         <Button variant="subtle" onClick={() => onAnswer(true)}>
           {t.session.write.countAsCorrect}
         </Button>
@@ -42,7 +50,7 @@ export function WriteCard({ faces, onAnswer }: WriteCardProps) {
     <form
       onSubmit={(event) => {
         event.preventDefault();
-        setVerdict(isCorrectAnswer(input, faces.answer));
+        check();
       }}
     >
       <Stack gap="xs">
@@ -57,8 +65,22 @@ export function WriteCard({ faces, onAnswer }: WriteCardProps) {
           autoComplete="off"
           spellCheck={false}
         />
+        <Group justify="space-between" wrap="nowrap" gap="xs">
+          <Text fw={600} lang={faces.answerLang} className={classes.cardText}>
+            {hintLetters > 0 ? `${answerHint(faces.answer, hintLetters)}…` : ''}
+          </Text>
+          <Button
+            variant="subtle"
+            size="compact-sm"
+            leftSection={<IconBulb size={16} />}
+            disabled={hintLetters >= hintLimit}
+            onClick={() => setHintLetters(hintLetters + 1)}
+          >
+            {t.session.write.hint}
+          </Button>
+        </Group>
         <Group grow>
-          <Button variant="default" onClick={() => setVerdict(false)}>
+          <Button variant="default" onClick={() => setVerdict('incorrect')}>
             {t.session.write.dontKnow}
           </Button>
           <Button type="submit">{t.session.write.check}</Button>
@@ -70,16 +92,35 @@ export function WriteCard({ faces, onAnswer }: WriteCardProps) {
   return <CardLayout body={body} controls={controls} />;
 }
 
-function Verdict({ correct, input, faces }: { correct: boolean; input: string; faces: CardFaces }) {
+const VERDICT_COLORS: Record<Verdict, string> = {
+  correct: 'green',
+  hinted: 'yellow',
+  incorrect: 'red',
+};
+
+function VerdictAlert({
+  verdict,
+  input,
+  faces,
+}: {
+  verdict: Verdict;
+  input: string;
+  faces: CardFaces;
+}) {
   const t = useMessages();
+  const titles: Record<Verdict, string> = {
+    correct: t.session.write.correct,
+    hinted: t.session.write.hinted,
+    incorrect: t.session.write.incorrect,
+  };
   return (
     <Alert
-      color={correct ? 'green' : 'red'}
-      title={correct ? t.session.write.correct : t.session.write.incorrect}
-      icon={correct ? <IconCheck /> : undefined}
+      color={VERDICT_COLORS[verdict]}
+      title={titles[verdict]}
+      icon={verdict === 'incorrect' ? undefined : <IconCheck />}
     >
-      <Stack gap={4}>
-        {!correct && input.trim() && (
+      <Stack gap="xxs">
+        {verdict === 'incorrect' && input.trim() && (
           <Text size="sm" td="line-through">
             {input}
           </Text>
@@ -90,6 +131,11 @@ function Verdict({ correct, input, faces }: { correct: boolean; input: string; f
           </Text>
           <SpeakButton text={faces.answer} lang={faces.answerLang} />
         </Group>
+        {verdict === 'hinted' && (
+          <Text size="sm" c="dimmed">
+            {t.session.write.hintedNote}
+          </Text>
+        )}
       </Stack>
     </Alert>
   );

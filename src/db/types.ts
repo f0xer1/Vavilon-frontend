@@ -1,5 +1,6 @@
 import type { UiLanguage } from '../i18n/languages';
 import type { Day } from '../lib/day';
+import type { SessionDirection, SessionMode } from '../lib/session';
 import type { SrsSettings } from '../lib/srs';
 
 export interface SyncedRecord {
@@ -45,6 +46,8 @@ export interface BlockEvent extends SyncedRecord {
   stage: number;
   dueOn: Day | null;
   firstTryPct: number | null;
+  mode?: SessionMode;
+  direction?: SessionDirection;
 }
 
 export interface SettingsRecord extends SyncedRecord, SrsSettings {

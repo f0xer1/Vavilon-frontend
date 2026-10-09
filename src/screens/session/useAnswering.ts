@@ -13,7 +13,9 @@ async function submitAnswer(
   settings: SrsSettings,
 ): Promise<{ blockFinished: boolean }> {
   const { session: next, finished } = answer(session, correct);
-  const schedule = finished ? await recordSegmentSchedule(finished, today, settings) : null;
+  const schedule = finished
+    ? await recordSegmentSchedule(finished, session, today, settings)
+    : null;
   const results = schedule
     ? next.results.map((result) => (result === finished ? { ...result, schedule } : result))
     : next.results;

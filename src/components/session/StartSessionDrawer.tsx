@@ -1,18 +1,18 @@
 import { Button, Drawer, SegmentedControl, Stack, Text } from '@mantine/core';
 import { useState } from 'react';
 import { useNavigate } from 'react-router';
-import { useMeta, useToday } from '../../db/hooks';
-import type { SessionPrefs } from '../../db/meta';
-import {
-  DEFAULT_SESSION_PREFS,
-  readActiveSession,
-  startBlocksSession,
-  startRemindersSession,
-} from '../../db/sessions';
+import { useToday } from '../../db/hooks';
+import { readActiveSession, startBlocksSession, startRemindersSession } from '../../db/sessions';
 import { useMessages } from '../../i18n/context';
 import type { Messages } from '../../i18n/messages';
 import type { Day } from '../../lib/day';
-import { isFinished, type SessionDirection, type SessionMode } from '../../lib/session';
+import { LEVEL_PREFS } from '../../lib/level';
+import {
+  isFinished,
+  type SessionDirection,
+  type SessionMode,
+  type SessionPrefs,
+} from '../../lib/session';
 import { confirm } from '../dialogs/confirm';
 import { directionOptions } from './directionLabels';
 import type { StartRequest } from './startRequests';
@@ -50,7 +50,6 @@ interface StartSessionDrawerProps {
 }
 
 export function StartSessionDrawer({ request, onClose }: StartSessionDrawerProps) {
-  const savedPrefs = useMeta('sessionPrefs');
   return (
     <Drawer
       opened={request !== null}
@@ -62,10 +61,10 @@ export function StartSessionDrawer({ request, onClose }: StartSessionDrawerProps
         body: { paddingBottom: 'calc(var(--mantine-spacing-md) + env(safe-area-inset-bottom))' },
       }}
     >
-      {request && !savedPrefs.loading && (
+      {request && (
         <StartSessionForm
           request={request}
-          initialPrefs={savedPrefs.value ?? DEFAULT_SESSION_PREFS}
+          initialPrefs={LEVEL_PREFS[request.level]}
           onStarted={onClose}
         />
       )}

@@ -7,8 +7,10 @@ import {
   firstEventDay,
   isAliveCompletion,
   progressOn,
+  type Timeline,
 } from './history';
 import type { LanguagePair } from './languages';
+import { type Level, suggestedLevel } from './level';
 import {
   type BlockStatus,
   blockStatus,
@@ -27,6 +29,17 @@ export interface BlockInfo {
   daysLate: number;
   lastFirstTryPct: number | null;
   lastCompletedOn: Day | null;
+  suggestedLevel: Level;
+}
+
+const RECENT_COMPLETIONS = 2;
+
+function recentCompletions(timeline: Timeline): BlockEvent[] {
+  const lastReset = timeline.findLastIndex((event) => event.type === 'reset');
+  return timeline
+    .slice(lastReset + 1)
+    .filter((event) => event.type === 'completed')
+    .slice(-RECENT_COMPLETIONS);
 }
 
 function countItemsByBlock(items: Item[]): Map<string, number> {
@@ -71,6 +84,7 @@ export function buildBlockInfos(input: {
   );
   const itemCounts = countItemsByBlock(input.items);
   const eventsByBlock = groupEventsByBlock(input.events);
+  const timelines = countedTimelines(input.events);
 
   return input.blocks
     .filter((block) => block.deletedAt === null)
@@ -87,6 +101,10 @@ export function buildBlockInfos(input: {
         daysLate: daysLate(progress, input.today),
         lastFirstTryPct: lastCompletion?.firstTryPct ?? null,
         lastCompletedOn: lastCompletion?.date ?? null,
+        suggestedLevel: suggestedLevel(
+          progress.stage,
+          recentCompletions(timelines.get(block.id) ?? []),
+        ),
       };
     });
 }

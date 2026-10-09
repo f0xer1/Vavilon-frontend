@@ -7,6 +7,7 @@ import { addItems } from '../db/items';
 import { clearLocalData } from '../db/localData';
 import { getMeta } from '../db/meta';
 import { getBlockProgress, recordCompletion } from '../db/progress';
+import { LEVEL_PREFS } from '../lib/level';
 import { DEFAULT_SETTINGS } from '../lib/srs';
 import type { SyncRecord, SyncRequest, SyncResponse } from './api';
 import { exchangeAllChanges, type Transport } from './exchange';
@@ -62,7 +63,11 @@ describe('exchangeAllChanges', () => {
     const server = inMemoryServer();
     const blockId = await createBlock({ title: 'Food', courseId: null, ...languages });
     await addItems(blockId, [{ kind: 'card', front: 'chleb', back: 'bread' }], '2026-10-01');
-    await recordCompletion(blockId, 100, '2026-10-01', DEFAULT_SETTINGS);
+    await recordCompletion(
+      { blockId, firstTryPct: 100, prefs: LEVEL_PREFS[1] },
+      '2026-10-01',
+      DEFAULT_SETTINGS,
+    );
     await exchangeAllChanges('token', server.transport);
 
     await clearLocalData();
@@ -127,10 +132,18 @@ describe('exchangeAllChanges', () => {
     const server = inMemoryServer();
     const blockId = await createBlock({ title: 'Food', courseId: null, ...languages });
     await addItems(blockId, [{ kind: 'card', front: 'a', back: 'b' }], '2026-10-01');
-    await recordCompletion(blockId, 100, '2026-10-01', DEFAULT_SETTINGS);
+    await recordCompletion(
+      { blockId, firstTryPct: 100, prefs: LEVEL_PREFS[1] },
+      '2026-10-01',
+      DEFAULT_SETTINGS,
+    );
     await exchangeAllChanges('token', server.transport);
 
-    await recordCompletion(blockId, 100, '2026-10-02', DEFAULT_SETTINGS);
+    await recordCompletion(
+      { blockId, firstTryPct: 100, prefs: LEVEL_PREFS[1] },
+      '2026-10-02',
+      DEFAULT_SETTINGS,
+    );
     await exchangeAllChanges('token', server.transport);
     const firstDevice = await getBlockProgress(blockId);
 

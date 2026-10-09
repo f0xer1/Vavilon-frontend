@@ -5,16 +5,15 @@ import {
   type SegmentResult,
   type Session,
   type SessionKind,
+  type SessionPrefs,
 } from '../lib/session';
 import type { SrsSettings } from '../lib/srs';
 import { setCourseReminder } from './courses';
 import { database } from './database';
 import { setItemsReminder } from './items';
-import { deleteMeta, getMeta, type SessionPrefs, setMeta } from './meta';
+import { deleteMeta, getMeta, setMeta } from './meta';
 import { recordCompletion } from './progress';
 import { isAlive } from './types';
-
-export const DEFAULT_SESSION_PREFS: SessionPrefs = { mode: 'flip', direction: 'forward' };
 
 async function itemIdsOfBlock(blockId: string): Promise<string[]> {
   const items = await database.items.where('blockId').equals(blockId).toArray();
@@ -38,7 +37,6 @@ async function startSession(
   segments: { blockId: string | null; itemIds: string[] }[],
   options: { day: Day; prefs: SessionPrefs; courseId?: string | null },
 ): Promise<void> {
-  await setMeta('sessionPrefs', options.prefs);
   await saveSession(
     createSession({
       id: crypto.randomUUID(),
@@ -77,13 +75,17 @@ export async function readActiveSession(today: Day): Promise<Session | null> {
 
 export async function recordSegmentSchedule(
   result: SegmentResult,
+  session: Session,
   today: Day,
   settings: SrsSettings,
 ): Promise<ScheduleOutcome | null> {
   if (!result.blockId) return null;
   const { counted, next } = await recordCompletion(
-    result.blockId,
-    result.firstTryPct,
+    {
+      blockId: result.blockId,
+      firstTryPct: result.firstTryPct,
+      prefs: { mode: session.mode, direction: session.direction },
+    },
     today,
     settings,
   );

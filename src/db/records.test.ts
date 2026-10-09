@@ -1,5 +1,6 @@
 import 'fake-indexeddb/auto';
 import { beforeEach, describe, expect, it } from 'vitest';
+import { LEVEL_PREFS } from '../lib/level';
 import { DEFAULT_SETTINGS } from '../lib/srs';
 import { createBlock, deleteBlockWithContent } from './blocks';
 import { onLocalChange } from './changes';
@@ -56,7 +57,11 @@ describe('blocks', () => {
 
   it('soft-deletes a block with its items and events', async () => {
     const blockId = await blockWithCards(2);
-    await recordCompletion(blockId, 100, '2026-10-01', DEFAULT_SETTINGS);
+    await recordCompletion(
+      { blockId, firstTryPct: 100, prefs: LEVEL_PREFS[1] },
+      '2026-10-01',
+      DEFAULT_SETTINGS,
+    );
     await deleteBlockWithContent(blockId);
     const items = await database.items.where('blockId').equals(blockId).toArray();
     const events = await database.events.where('blockId').equals(blockId).toArray();

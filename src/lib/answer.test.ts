@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { isCorrectAnswer, normalizeAnswer } from './answer';
+import { answerHint, isCorrectAnswer, maxHintLetters, normalizeAnswer } from './answer';
 
 describe('normalizeAnswer', () => {
   it('ignores case, extra spaces and trailing punctuation', () => {
@@ -41,5 +41,20 @@ describe('isCorrectAnswer', () => {
   it('accepts answers with or without parenthesized parts', () => {
     expect(isCorrectAnswer('bać', '(się) bać')).toBe(true);
     expect(isCorrectAnswer('(się) bać', '(się) bać')).toBe(true);
+  });
+});
+
+describe('hints', () => {
+  it('reveals the first letters of the first variant', () => {
+    expect(answerHint('zdecydowanie', 1)).toBe('z');
+    expect(answerHint('zdecydowanie', 3)).toBe('zde');
+    expect(answerHint('hound, dog', 2)).toBe('ho');
+    expect(answerHint('źródło', 2)).toBe('źr');
+  });
+
+  it('never gives away more than half of the word', () => {
+    expect(maxHintLetters('zdecydowanie')).toBe(6);
+    expect(maxHintLetters('a')).toBe(1);
+    expect(maxHintLetters('ok, fine')).toBe(1);
   });
 });
