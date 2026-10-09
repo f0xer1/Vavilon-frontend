@@ -15,7 +15,7 @@ interface Drag {
 
 interface SwipeGestureOptions {
   enabled: boolean;
-  onTap: () => void;
+  onTap?: () => void;
   onSwipe: (direction: AnswerDirection) => void;
 }
 
@@ -86,7 +86,7 @@ export function useSwipeGesture({ enabled, onTap, onSwipe }: SwipeGestureOptions
         return;
       }
       release();
-      if (current.axis === null) onTap();
+      if (current.axis === null) onTap?.();
     },
 
     onPointerCancel: release,
