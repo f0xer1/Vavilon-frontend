@@ -5,6 +5,7 @@ import { BackupCard } from './BackupCard';
 import { LanguageCard } from './LanguageCard';
 import { SettingsCard } from './SettingsCard';
 import { SignOutButtons } from './SignOutButtons';
+import { SpeechCard } from './SpeechCard';
 import { SyncCard } from './SyncCard';
 
 export function ProfileScreen() {
@@ -14,6 +15,7 @@ export function ProfileScreen() {
       <Stack gap="md">
         <SyncCard />
         <LanguageCard />
+        <SpeechCard />
         <SettingsCard />
         <BackupCard />
         <SignOutButtons />

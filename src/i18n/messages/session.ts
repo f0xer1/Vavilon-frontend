@@ -20,6 +20,7 @@ const en = {
   swipe: {
     hint: 'Tap the card to flip it. Swipe right if you know it, left if you don’t.',
     flip: 'Flip the card',
+    sayAloud: 'Say it aloud, then flip',
     undo: 'Undo',
   },
   write: {
@@ -68,6 +69,7 @@ const uk: typeof en = {
   swipe: {
     hint: 'Торкнись картки, щоб перевернути. Свайп вправо — знаю, вліво — не знаю.',
     flip: 'Перевернути картку',
+    sayAloud: 'Скажи вголос, тоді переверни',
     undo: 'Скасувати',
   },
   write: {
@@ -116,6 +118,7 @@ const pl: typeof en = {
   swipe: {
     hint: 'Stuknij fiszkę, aby ją odwrócić. Przesuń w prawo, jeśli wiesz, w lewo — jeśli nie.',
     flip: 'Odwróć fiszkę',
+    sayAloud: 'Powiedz na głos, potem odwróć',
     undo: 'Cofnij',
   },
   write: {

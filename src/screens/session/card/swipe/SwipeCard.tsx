@@ -7,6 +7,7 @@ import { CardLayout } from '../CardLayout';
 import type { CardFaces } from '../cardFaces';
 import { Deck } from '../deck/Deck';
 import { useCardShortcuts } from '../useCardShortcuts';
+import { useSpeakAnswer } from '../useSpeakAnswer';
 import { FlippingCard } from './FlippingCard';
 import classes from './SwipeCard.module.css';
 import { SwipeStamps } from './SwipeStamps';
@@ -23,8 +24,12 @@ interface SwipeCardProps {
 export function SwipeCard({ faces, tally, onAnswer, onUndo }: SwipeCardProps) {
   const t = useMessages();
   const hint = useSwipeHint();
+  const speakAnswer = useSpeakAnswer(faces);
   const [flipped, setFlipped] = useState(false);
-  const flip = () => setFlipped((current) => !current);
+  const flip = () => {
+    if (!flipped) speakAnswer();
+    setFlipped(!flipped);
+  };
   const swipe = useSwipeAnswer({
     onAnswer,
     onTap: flip,

@@ -5,11 +5,15 @@ import { type BlockInfo, buildBlockInfos, streaks } from '../lib/overview';
 import { DEFAULT_SETTINGS, type SrsSettings } from '../lib/srs';
 import { database } from './database';
 import { getMeta, type MetaKey, type MetaValues } from './meta';
-import { loadSettings } from './settings';
+import { loadSettings, loadSpeakAnswers } from './settings';
 import { type Block, type BlockEvent, type Course, type Item, isAlive } from './types';
 
 export function useSettings(): SrsSettings {
   return useLiveQuery(loadSettings, [], DEFAULT_SETTINGS);
+}
+
+export function useSpeakAnswers(): boolean {
+  return useLiveQuery(loadSpeakAnswers, [], true);
 }
 
 function useNow(): Date {

@@ -52,6 +52,7 @@ export interface BlockEvent extends SyncedRecord {
 
 export interface SettingsRecord extends SyncedRecord, SrsSettings {
   uiLanguage?: UiLanguage;
+  speakAnswers?: boolean;
 }
 
 export const SETTINGS_RECORD_ID = 'settings';

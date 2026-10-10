@@ -6,6 +6,7 @@ export interface CardFaces {
   answer: string;
   promptLang: string;
   answerLang: string;
+  production: boolean;
 }
 
 export function cardFaces(item: Item, block: Block, side: Side): CardFaces {
@@ -15,11 +16,13 @@ export function cardFaces(item: Item, block: Block, side: Side): CardFaces {
         answer: item.back,
         promptLang: block.frontLang,
         answerLang: block.backLang,
+        production: false,
       }
     : {
         prompt: item.back,
         answer: item.front,
         promptLang: block.backLang,
         answerLang: block.frontLang,
+        production: true,
       };
 }

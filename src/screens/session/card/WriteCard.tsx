@@ -8,6 +8,7 @@ import classes from '../Session.module.css';
 import { CardLayout } from './CardLayout';
 import { CardSide } from './CardSide';
 import type { CardFaces } from './cardFaces';
+import { useSpeakAnswer } from './useSpeakAnswer';
 
 type Verdict = 'correct' | 'hinted' | 'incorrect';
 
@@ -22,10 +23,16 @@ export function WriteCard({ faces, onAnswer }: WriteCardProps) {
   const [hintLetters, setHintLetters] = useState(0);
   const [verdict, setVerdict] = useState<Verdict | null>(null);
   const hintLimit = maxHintLetters(faces.answer);
+  const speakAnswer = useSpeakAnswer(faces);
+
+  const reveal = (result: Verdict) => {
+    setVerdict(result);
+    speakAnswer();
+  };
 
   const check = () => {
-    if (!isCorrectAnswer(input, faces.answer)) setVerdict('incorrect');
-    else setVerdict(hintLetters > 0 ? 'hinted' : 'correct');
+    if (!isCorrectAnswer(input, faces.answer)) reveal('incorrect');
+    else reveal(hintLetters > 0 ? 'hinted' : 'correct');
   };
 
   const body = (
@@ -80,7 +87,7 @@ export function WriteCard({ faces, onAnswer }: WriteCardProps) {
           </Button>
         </Group>
         <Group grow>
-          <Button variant="default" onClick={() => setVerdict('incorrect')}>
+          <Button variant="default" onClick={() => reveal('incorrect')}>
             {t.session.write.dontKnow}
           </Button>
           <Button type="submit">{t.session.write.check}</Button>
