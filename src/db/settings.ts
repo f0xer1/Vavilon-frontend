@@ -45,7 +45,13 @@ export async function loadUiLanguage(): Promise<UiLanguage> {
   return isUiLanguage(language) ? language : DEFAULT_UI_LANGUAGE;
 }
 
-async function updateSettingsRecord(patch: Partial<SrsSettings> & { uiLanguage?: UiLanguage }) {
+export async function loadSpeakAnswers(): Promise<boolean> {
+  return (await loadSettingsRecord())?.speakAnswers !== false;
+}
+
+type SettingsPatch = Partial<SrsSettings> & Pick<SettingsRecord, 'uiLanguage' | 'speakAnswers'>;
+
+async function updateSettingsRecord(patch: SettingsPatch) {
   await writeLocally(async () => {
     const current = await loadSettingsRecord();
     const record: SettingsRecord = {
@@ -53,6 +59,7 @@ async function updateSettingsRecord(patch: Partial<SrsSettings> & { uiLanguage?:
       deletedAt: null,
       ...sanitizeSettings({ ...current, ...patch }),
       uiLanguage: patch.uiLanguage ?? current?.uiLanguage,
+      speakAnswers: patch.speakAnswers ?? current?.speakAnswers,
       ...markChanged(),
     };
     await database.settings.put(record);
@@ -65,4 +72,8 @@ export async function saveSettings(settings: SrsSettings): Promise<void> {
 
 export async function saveUiLanguage(language: UiLanguage): Promise<void> {
   await updateSettingsRecord({ uiLanguage: language });
+}
+
+export async function saveSpeakAnswers(speakAnswers: boolean): Promise<void> {
+  await updateSettingsRecord({ speakAnswers });
 }

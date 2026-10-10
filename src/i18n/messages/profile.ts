@@ -4,6 +4,12 @@ import { countOf } from '../plural';
 const en = {
   title: 'Profile',
   language: 'Language',
+  speech: {
+    title: 'Pronunciation',
+    speakAnswers: 'Read answers aloud',
+    speakAnswersDescription:
+      'In the language you’re learning — when you flip a card or check a written answer',
+  },
   sync: {
     statuses: {
       idle: 'Synced',
@@ -53,6 +59,11 @@ const en = {
 const uk: typeof en = {
   title: 'Профіль',
   language: 'Мова',
+  speech: {
+    title: 'Вимова',
+    speakAnswers: 'Озвучувати відповідь',
+    speakAnswersDescription: 'Мовою, яку вчиш, — коли перевертаєш картку або перевіряєш написане',
+  },
   sync: {
     statuses: {
       idle: 'Синхронізовано',
@@ -100,6 +111,12 @@ const uk: typeof en = {
 const pl: typeof en = {
   title: 'Profil',
   language: 'Język',
+  speech: {
+    title: 'Wymowa',
+    speakAnswers: 'Czytaj odpowiedź na głos',
+    speakAnswersDescription:
+      'W języku, którego się uczysz — po odwróceniu fiszki lub sprawdzeniu wpisanej odpowiedzi',
+  },
   sync: {
     statuses: {
       idle: 'Zsynchronizowano',

@@ -41,6 +41,11 @@
   margin-block: auto;
 }
 
+.face > .label {
+  margin-block: 0;
+  color: var(--mantine-color-dimmed);
+}
+
 .face[data-scrollable="true"] {
   touch-action: pan-y;
 }
