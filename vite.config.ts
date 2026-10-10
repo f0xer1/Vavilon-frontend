@@ -86,8 +86,8 @@ export default defineConfig(({ mode }) => {
           scope: '/',
           display: 'standalone',
           orientation: 'portrait',
-          theme_color: '#4263eb',
-          background_color: '#ffffff',
+          theme_color: '#0d0d0d',
+          background_color: '#0d0d0d',
         },
         workbox: {
           globPatterns: ['**/*.{js,css,html,svg,png,ico,webmanifest}'],
