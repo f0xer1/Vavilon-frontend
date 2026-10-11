@@ -9,8 +9,8 @@ export interface BlockFields extends LanguagePair {
   courseId: string | null;
 }
 
-export async function createBlock(fields: BlockFields): Promise<string> {
-  const block: Block = {
+export function newBlock(fields: BlockFields): Block {
+  return {
     id: newId(),
     title: cleanText(fields.title),
     courseId: fields.courseId,
@@ -20,6 +20,10 @@ export async function createBlock(fields: BlockFields): Promise<string> {
     deletedAt: null,
     ...markChanged(),
   };
+}
+
+export async function createBlock(fields: BlockFields): Promise<string> {
+  const block = newBlock(fields);
   await writeLocally(async () => {
     await database.blocks.add(block);
     await setMeta('lastLanguagePair', { frontLang: fields.frontLang, backLang: fields.backLang });

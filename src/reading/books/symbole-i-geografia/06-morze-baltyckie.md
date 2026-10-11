@@ -1,0 +1,25 @@
+# Morze Bałtyckie
+
+Kiedy Polacy planują wakacje, często mówią: „Jedziemy nad morze”. Nie muszą dodawać, nad które. Chodzi oczywiście o Morze Bałtyckie, krótko nazywane Bałtykiem. Leży ono na północy kraju, a latem na jego plażach odpoczywają tłumy turystów z całej Polski.
+
+Bałtyk to dość niezwykłe morze. Z oceanem łączy się tylko przez wąskie cieśniny duńskie i Morze Północne. Jest płytki, a jego woda jest znacznie mniej słona niż w większości mórz. Dlaczego? Wpada do niego wiele rzek, które przynoszą słodką wodę, na przykład Wisła i Odra. Woda w Bałtyku jest też dość zimna, dlatego nawet w lipcu nie każdy odważy się do niej wejść. Nad Bałtykiem leży dziewięć państw: Polska, Niemcy, Dania, Szwecja, Finlandia, Rosja, Estonia, Łotwa i Litwa.
+
+Polskie wybrzeże ma kilkaset kilometrów długości. Tworzą je głównie szerokie, piaszczyste plaże i wydmy, czyli wzgórza z piasku usypane przez wiatr. W niektórych miejscach brzeg jest wysoki i stromy. Takie brzegi to klify, które można zobaczyć na przykład w gdyńskim Orłowie albo w Jastrzębiej Górze. Najciekawsze wydmy są w Słowińskim Parku Narodowym, niedaleko Łeby. To wydmy ruchome: wiatr co roku przesuwa je o kilka metrów, a piasek powoli zasypuje fragmenty lasu. Wiele osób mówi, że czuje się tu jak na pustyni.
+
+Na mapie łatwo znaleźć Półwysep Helski. Wygląda jak długi, wąski palec, który wchodzi w morze. Ma około 35 kilometrów długości, a w niektórych miejscach jest bardzo wąski. Z jednej strony szumi otwarte morze, z drugiej leży spokojna Zatoka Pucka. Ta zatoka to raj dla miłośników windsurfingu i kitesurfingu. Na samym końcu półwyspu, w mieście Hel, działa fokarium. Naukowcy opiekują się tam fokami szarymi i pomagają im wracać do Bałtyku. W morzu żyje też morświn – niewielki ssak podobny do delfina, który jest dziś bardzo rzadki.
+
+Nad Zatoką Gdańską leżą trzy miasta, które razem nazywa się Trójmiastem: Gdańsk, Sopot i Gdynia. Sopot to elegancki kurort. Jego molo ma ponad pół kilometra długości i jest najdłuższym drewnianym molo w Europie. W lesie nad miastem stoi Opera Leśna, ogromna scena pod gołym niebem, na której latem występują znani artyści. Gdynia jest najmłodsza z całej trójki. W latach dwudziestych XX wieku na miejscu małej wsi rybackiej zaczęto budować tu wielki port. Dziś przy nabrzeżu stoi żaglowiec „Dar Pomorza”, który jest statkiem-muzeum. Niedaleko można zwiedzić także okręt „Błyskawica”, który walczył w czasie II wojny światowej.
+
+Dlaczego Polsce tak bardzo zależało na nowym porcie? Po I wojnie światowej Polska odzyskała dostęp do morza, ale tylko na krótkim odcinku wybrzeża. Gdańsk nie należał wtedy do Polski, bo stał się Wolnym Miastem. Dziesiątego lutego 1920 roku w Pucku odbyły się zaślubiny Polski z morzem. Generał Józef Haller wrzucił do Zatoki Puckiej pierścień na znak, że Polska wróciła nad Bałtyk.
+
+Na zachodnim krańcu wybrzeża leżą Szczecin i Świnoujście. Szczecin nie leży bezpośrednio nad morzem, ale ma duży port, do którego statki płyną przez Zalew Szczeciński. Świnoujście położone jest na wyspach, między innymi na Uznamie i Wolinie. Na wyspie Wolin znajduje się park narodowy, w którym można zobaczyć żubry. Wzdłuż całego wybrzeża leży też wiele miejscowości wypoczynkowych, takich jak Międzyzdroje, Kołobrzeg, Ustka czy Łeba.
+
+Na wschodnim krańcu wybrzeża leży Mierzeja Wiślana – wąski pas lądu między morzem a Zalewem Wiślanym. Rosną na niej sosnowe lasy, a między nimi wznoszą się wysokie wydmy. Mierzeja ciągnie się aż do Rosji, a dokładnie do obwodu kaliningradzkiego.
+
+Na polskim wybrzeżu stoi kilkanaście latarni morskich. Dawniej wskazywały drogę statkom, a dziś na wiele z nich mogą wejść turyści. Z góry rozciąga się piękny widok na morze i plaże. W Rozewiu, niedaleko Jastrzębiej Góry, w latarni działa muzeum, w którym można dowiedzieć się, jak pracowali dawni latarnicy. Bałtyk to także ważna droga dla statków handlowych. Z portów w Gdańsku, Gdyni, Szczecinie i Świnoujściu płyną towary do wielu krajów świata.
+
+Bałtyk ma swój własny skarb – bursztyn. To skamieniała żywica drzew, które rosły kilkadziesiąt milionów lat temu. Bursztyn bywa żółty, pomarańczowy, brązowy, a nawet prawie biały. Czasem w środku można zobaczyć owada sprzed milionów lat. Najwięcej bursztynu morze wyrzuca na brzeg po jesiennych i zimowych sztormach. Już w starożytności kupcy wozili go stąd aż do Rzymu. Dziś robi się z niego biżuterię, a w Gdańsku przy ulicy Mariackiej działa mnóstwo pracowni i sklepów z bursztynem.
+
+Jak wygląda typowy dzień nad Bałtykiem? Rano trzeba szybko zająć miejsce na plaży. Wiele rodzin rozstawia wtedy parawan, czyli kolorowy materiał na kijkach, który chroni przed wiatrem. Parawany są tak popularne, że stały się tematem wielu żartów. Na obiad idzie się do smażalni na rybę z frytkami, a po południu na gofry z bitą śmietaną albo na lody. Wieczorem warto pójść na spacer brzegiem morza i obejrzeć zachód słońca.
+
+Bałtyk nie jest tak ciepły jak Morze Śródziemne, ale ma swój urok. Szum fal, krzyk mew i zapach smażonej ryby to dla wielu Polaków prawdziwe wakacje. A ty wolisz odpoczywać nad morzem czy w górach? O górach przeczytasz w następnym rozdziale.

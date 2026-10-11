@@ -10,7 +10,7 @@ export interface ItemFields {
   back: string;
 }
 
-function newItem(blockId: string, fields: ItemFields, createdAt: number): Item {
+export function newItem(blockId: string, fields: ItemFields, createdAt: number): Item {
   return {
     id: newId(),
     blockId,

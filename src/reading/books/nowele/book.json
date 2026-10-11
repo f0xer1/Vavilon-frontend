@@ -1,0 +1,42 @@
+{
+  "title": "Nowele polskie",
+  "lang": "pl-PL",
+  "level": "B2",
+  "order": 9,
+  "kind": "original",
+  "description": "Sześć krótkich opowiadań ze szkolnego kanonu. Wzruszające historie o biedzie, tęsknocie i dobroci, opowiedziane XIX-wiecznym językiem.",
+  "author": "Henryk Sienkiewicz, Bolesław Prus, Maria Konopnicka",
+  "year": "1879–1890",
+  "works": [
+    {
+      "title": "Janko Muzykant",
+      "author": "Henryk Sienkiewicz",
+      "url": "https://wolnelektury.pl/katalog/lektura/janko-muzykant/"
+    },
+    {
+      "title": "Latarnik",
+      "author": "Henryk Sienkiewicz",
+      "url": "https://wolnelektury.pl/katalog/lektura/latarnik/"
+    },
+    {
+      "title": "Katarynka",
+      "author": "Bolesław Prus",
+      "url": "https://wolnelektury.pl/katalog/lektura/katarynka/"
+    },
+    {
+      "title": "Kamizelka",
+      "author": "Bolesław Prus",
+      "url": "https://wolnelektury.pl/katalog/lektura/kamizelka/"
+    },
+    {
+      "title": "Antek",
+      "author": "Bolesław Prus",
+      "url": "https://wolnelektury.pl/katalog/lektura/antek/"
+    },
+    {
+      "title": "Nasza szkapa",
+      "author": "Maria Konopnicka",
+      "url": "https://wolnelektury.pl/katalog/lektura/nasza-szkapa/"
+    }
+  ]
+}

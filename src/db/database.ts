@@ -5,6 +5,7 @@ import type {
   Collection,
   Course,
   Item,
+  ReadChapter,
   SettingsRecord,
   SyncedRecord,
 } from './types';
@@ -14,13 +15,21 @@ export interface MetaRow {
   value: unknown;
 }
 
+export interface LookupRow {
+  key: string;
+  result: unknown;
+  savedAt: number;
+}
+
 class VavilonDatabase extends Dexie {
   courses!: Table<Course, string>;
   blocks!: Table<Block, string>;
   items!: Table<Item, string>;
   events!: Table<BlockEvent, string>;
   settings!: Table<SettingsRecord, string>;
+  reading!: Table<ReadChapter, string>;
   meta!: Table<MetaRow, string>;
+  lookups!: Table<LookupRow, string>;
 
   constructor() {
     super('vavilon');
@@ -32,6 +41,10 @@ class VavilonDatabase extends Dexie {
       settings: 'id, dirty',
       meta: 'key',
     });
+    this.version(2).stores({
+      reading: 'id, bookId, dirty',
+      lookups: 'key',
+    });
   }
 
   syncedTable(collection: Collection): Table<SyncedRecord, string> {
@@ -39,7 +52,7 @@ class VavilonDatabase extends Dexie {
   }
 
   get syncedTables(): Table<SyncedRecord, string>[] {
-    return [this.courses, this.blocks, this.items, this.events, this.settings];
+    return [this.courses, this.blocks, this.items, this.events, this.settings, this.reading];
   }
 }
 

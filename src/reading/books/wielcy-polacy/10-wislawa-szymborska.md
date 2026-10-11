@@ -1,0 +1,31 @@
+# Wisława Szymborska
+
+Trzeciego października 1996 roku Wisława Szymborska odpoczywała w Zakopanem, w domu pracy twórczej dla pisarzy i artystów. Właśnie tam dotarła do niej wiadomość, że otrzymała Literacką Nagrodę Nobla. Dla skromnej i nieśmiałej poetki była to ogromna niespodzianka. Szymborska nie lubiła wywiadów, kamer ani tłumów. Nagle wszyscy chcieli z nią rozmawiać, robić jej zdjęcia i zapraszać ją na spotkania. Ten trudny dla niej czas nazywano potem żartobliwie „tragedią sztokholmską”.
+
+Wisława Szymborska urodziła się 2 lipca 1923 roku w Prowencie, który dziś jest częścią Kórnika pod Poznaniem. Jej ojciec był zarządcą majątku hrabiego Władysława Zamoyskiego. W 1931 roku rodzina przeprowadziła się do Krakowa. Szymborska mieszkała w tym mieście prawie przez całe życie. Po wojnie przez wiele lat mieszkała w kamienicy przy ulicy Krupniczej, w tak zwanym Domu Literatów, gdzie mieszkało wtedy wielu krakowskich pisarzy.
+
+Kiedy wybuchła wojna, miała szesnaście lat. Uczyła się na tajnych kompletach, a od 1943 roku pracowała jako urzędniczka na kolei, żeby uniknąć wywiezienia na roboty do Niemiec. W tym czasie pisała pierwsze opowiadania i wiersze. Po wojnie studiowała polonistykę, a potem socjologię na Uniwersytecie Jagiellońskim, ale studiów nie skończyła. W marcu 1945 roku w dodatku do krakowskiego „Dziennika Polskiego” ukazał się jej pierwszy wiersz, zatytułowany „Szukam słowa”.
+
+Pierwsze tomiki poetki powstały na początku lat pięćdziesiątych, kiedy władza oczekiwała od pisarzy utworów zgodnych z oficjalną ideologią. Później Szymborska sama oceniała je bardzo krytycznie. Krytycy uważają, że jej własny, dojrzały głos słychać od tomu „Wołanie do Yeti” z 1957 roku.
+
+W tym tomie znalazł się wiersz „Nic dwa razy”, który do dziś zna prawie każdy Polak. Zaczyna się tak: „Nic dwa razy się nie zdarza / i nie zdarzy. Z tej przyczyny / zrodziliśmy się bez wprawy / i pomrzemy bez rutyny”. Wiersz stał się piosenką, którą śpiewała Łucja Prus, a wiele lat później także Kora. W innym wierszu, o nauczycielce, która zginęła, ratując dzieci z pożaru, pada zdanie, które Polacy często cytują: „Tyle wiemy o sobie, / ile nas sprawdzono”.
+
+Przez prawie trzydzieści lat, od 1953 do 1981 roku, Szymborska pracowała w krakowskim tygodniku „Życie Literackie”. Prowadziła tam dział poezji. Razem z kolegą z redakcji odpowiadała też na listy początkujących autorów w rubryce „Poczta literacka”. Jej odpowiedzi były krótkie, dowcipne, czasem bezlitosne, ale zawsze życzliwe. Pisała również felietony o książkach, zatytułowane „Lektury nadobowiązkowe”. Wybierała do nich nie wielkie powieści, ale poradniki, atlasy, słowniki i książki o zwierzętach czy kuchni.
+
+Szymborska pisała mało i powoli. W ciągu całego życia wydała zaledwie kilkaset wierszy. Kiedy pytano ją, dlaczego tak mało, odpowiadała podobno, że ma w domu kosz na śmieci. Wiele wierszy wyrzucała, zanim ktokolwiek je zobaczył. Do druku trafiały tylko te, z których była naprawdę zadowolona.
+
+Jej wiersze są krótkie i napisane prostym językiem, ale kryją głębokie myśli. Pisała o zwykłych rzeczach: o kamieniu, o cebuli, o ziarnku piasku, o liczbie pi. Często zadawała pytania, na które nie ma prostych odpowiedzi. W jej poezji jest dużo humoru i ironii, ale też powagi i wzruszenia. Wiele wierszy zaczyna się od codziennej sytuacji, a kończy zaskakującą myślą o świecie i o człowieku.
+
+Przez wiele lat bliskim człowiekiem poetki był pisarz Kornel Filipowicz. Po jego śmierci w 1990 roku powstał wiersz „Kot w pustym mieszkaniu”. Szymborska opowiada w nim o stracie z perspektywy kota, który nie rozumie, dlaczego jego pan nie wraca. Wiersz zaczyna się od słów: „Umrzeć – tego nie robi się kotu”. Choć mówi o smutku, nie ma w nim ani jednego wielkiego słowa.
+
+W życiu prywatnym Szymborska uwielbiała żarty i zabawy. Wymyślała zabawne krótkie wierszyki, na przykład limeryki. Z wycinków z gazet robiła kolorowe wyklejanki i wysyłała je przyjaciołom zamiast pocztówek. Dla gości organizowała loterie, w których można było wygrać najdziwniejsze, kiczowate przedmioty. Kto wylosował brzydką pamiątkę, ten miał największy powód do śmiechu.
+
+Akademia Szwedzka nagrodziła ją za poezję pełną ironii i precyzji. Szymborska była pierwszą Polką z Literacką Nagrodą Nobla i czwartym polskim noblistą w dziedzinie literatury, po Henryku Sienkiewiczu, Władysławie Reymoncie i Czesławie Miłoszu. W grudniu 1996 roku pojechała do Sztokholmu, gdzie odebrała nagrodę z rąk króla Szwecji. Wcześniej wygłosiła tam przemówienie o poecie i świecie. Mówiła w nim o dwóch małych słowach, które ceni najbardziej: „nie wiem”. Tłumaczyła, że prawdziwy poeta, tak jak prawdziwy uczony, musi ciągle powtarzać sobie „nie wiem”. Właśnie z tego rodzi się ciekawość świata i chęć szukania odpowiedzi.
+
+Po Noblu poetka zatrudniła sekretarza, młodego Michała Rusinka. Miał jej pomagać tylko przez kilka tygodni, a pracował z nią aż do końca jej życia. Później napisał o niej książki pełne ciepłych i zabawnych wspomnień. Szymborska wydała jeszcze kilka tomów wierszy, między innymi „Chwilę” i „Dwukropek”. Ostatni tom, „Wystarczy”, ukazał się już po jej śmierci.
+
+Wisława Szymborska zmarła 1 lutego 2012 roku w Krakowie, we śnie, w wieku osiemdziesięciu ośmiu lat. Została pochowana w grobie rodzinnym na Cmentarzu Rakowickim.
+
+Dziś wiersze Szymborskiej czyta się w szkołach, a uczniowie omawiają je przed maturą i recytują na konkursach. Przetłumaczono je na kilkadziesiąt języków. Za granicą poznano ją dzięki znakomitym tłumaczom, takim jak Karl Dedecius w Niemczech czy Anders Bodegård w Szwecji. To dzięki nim jej krótkie, pozornie proste wiersze zachwyciły czytelników, którzy nie znają polskiego. Fundacja Wisławy Szymborskiej, założona zgodnie z jej wolą, co roku przyznaje nagrodę jej imienia za najlepszą książkę poetycką. Kraków, w którym mieszkało dwoje polskich noblistów, Szymborska i Miłosz, otrzymał w 2013 roku tytuł Miasta Literatury UNESCO. W 2023 roku, w setną rocznicę urodzin poetki, w całej Polsce odbywały się wystawy, czytania i spotkania poświęcone jej twórczości.
+
+A może najlepiej zakończyć słowami samej poetki z wiersza „Miłość od pierwszego wejrzenia”: „Każdy przecież początek / to tylko ciąg dalszy, / a księga zdarzeń / zawsze otwarta w połowie”.

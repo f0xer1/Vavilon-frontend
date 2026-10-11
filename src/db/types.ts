@@ -14,6 +14,7 @@ export interface Course extends SyncedRecord {
   title: string;
   remindOn: Day | null;
   createdAt: number;
+  bookId?: string;
 }
 
 export interface Block extends SyncedRecord {
@@ -53,11 +54,18 @@ export interface BlockEvent extends SyncedRecord {
 export interface SettingsRecord extends SyncedRecord, SrsSettings {
   uiLanguage?: UiLanguage;
   speakAnswers?: boolean;
+  translateTo?: UiLanguage;
+}
+
+export interface ReadChapter extends SyncedRecord {
+  bookId: string;
+  chapterId: string;
+  readAt: number;
 }
 
 export const SETTINGS_RECORD_ID = 'settings';
 
-export const COLLECTIONS = ['courses', 'blocks', 'items', 'events', 'settings'] as const;
+export const COLLECTIONS = ['courses', 'blocks', 'items', 'events', 'settings', 'reading'] as const;
 
 export type Collection = (typeof COLLECTIONS)[number];
 

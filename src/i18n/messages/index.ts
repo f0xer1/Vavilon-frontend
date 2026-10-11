@@ -13,6 +13,7 @@ import { library } from './library';
 import { login } from './login';
 import { profile } from './profile';
 import { progress } from './progress';
+import { reading } from './reading';
 import { schedule } from './schedule';
 import { session } from './session';
 import { startSession } from './startSession';
@@ -38,6 +39,7 @@ function messagesFor(language: UiLanguage) {
     schedule: schedule[language],
     profile: profile[language],
     progress: progress[language],
+    reading: reading[language],
   };
 }
 

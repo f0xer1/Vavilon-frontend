@@ -1,0 +1,18 @@
+{
+  "title": "Pan Tadeusz",
+  "lang": "pl-PL",
+  "level": "C2",
+  "order": 15,
+  "kind": "original",
+  "description": "Polska epopeja narodowa wierszem: życie szlachty na Litwie w latach 1811–1812. Każdy Polak zna jej początek: „Litwo! Ojczyzno moja!”.",
+  "author": "Adam Mickiewicz",
+  "year": "1834",
+  "verse": true,
+  "works": [
+    {
+      "title": "Pan Tadeusz, czyli ostatni zajazd na Litwie",
+      "author": "Adam Mickiewicz",
+      "url": "https://wolnelektury.pl/katalog/lektura/pan-tadeusz/"
+    }
+  ]
+}

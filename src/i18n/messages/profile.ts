@@ -4,6 +4,12 @@ import { countOf } from '../plural';
 const en = {
   title: 'Profile',
   language: 'Language',
+  books: {
+    title: 'Books',
+    translateTo: 'Translate words into',
+    description:
+      'For every book. With the language of the book, words are explained in simple words of that language.',
+  },
   speech: {
     title: 'Pronunciation',
     speakAnswers: 'Read answers aloud',
@@ -59,6 +65,12 @@ const en = {
 const uk: typeof en = {
   title: 'Профіль',
   language: 'Мова',
+  books: {
+    title: 'Книжки',
+    translateTo: 'Перекладати слова на',
+    description:
+      'Для всіх книжок. Якщо вибрати мову книжки, слова пояснюються простими словами цієї мови.',
+  },
   speech: {
     title: 'Вимова',
     speakAnswers: 'Озвучувати відповідь',
@@ -111,6 +123,12 @@ const uk: typeof en = {
 const pl: typeof en = {
   title: 'Profil',
   language: 'Język',
+  books: {
+    title: 'Książki',
+    translateTo: 'Tłumacz słowa na',
+    description:
+      'Dla wszystkich książek. Jeśli wybierzesz język książki, słowa są objaśniane prostymi słowami tego języka.',
+  },
   speech: {
     title: 'Wymowa',
     speakAnswers: 'Czytaj odpowiedź na głos',

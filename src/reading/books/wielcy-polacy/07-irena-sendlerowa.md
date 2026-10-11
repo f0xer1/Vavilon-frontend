@@ -1,0 +1,29 @@
+# Irena Sendlerowa
+
+Warszawa, rok 1942. Przy bramie getta niemiecki żołnierz sprawdza dokumenty niewysokiej młodej kobiety. Kobieta ma przepustkę miejskich służb sanitarnych. Dzięki niej może wchodzić do getta, żeby walczyć z tyfusem i innymi chorobami zakaźnymi. Żołnierz pozwala jej przejść. Kobieta nazywa się Irena Sendlerowa. Oficjalnie przynosi leki i sprawdza, czy nie ma nowych zachorowań. Naprawdę przychodzi po dzieci.
+
+Irena urodziła się 15 lutego 1910 roku w Warszawie, a dzieciństwo spędziła w Otwocku. Jej ojciec, Stanisław Krzyżanowski, był lekarzem. Leczył najuboższych, często za darmo, a wielu jego pacjentów było Żydami. W czasie epidemii tyfusu zaraził się od chorych i w 1917 roku zmarł. Irena miała wtedy siedem lat. Na całe życie zapamiętała, czego uczył ją ojciec: kiedy ktoś tonie, trzeba mu podać rękę, nawet jeśli samemu nie umie się dobrze pływać.
+
+Irena studiowała na Uniwersytecie Warszawskim, a potem pracowała w miejskim wydziale opieki społecznej. Pomagała ubogim rodzinom, samotnym matkom i bezrobotnym. Tę pracę wykonywała również wtedy, gdy wybuchła wojna i Warszawę zajęli Niemcy.
+
+Jesienią 1940 roku Niemcy zamknęli warszawskich Żydów w getcie. Za murami stłoczono ponad czterysta tysięcy ludzi. Brakowało jedzenia, leków i miejsca. Codziennie na ulicach umierali ludzie, także dzieci. Sendlerowa razem z koleżankami z pracy przemycała do getta jedzenie, lekarstwa i pieniądze. Za pomoc Żydom w okupowanej Polsce groziła kara śmierci – nie tylko temu, kto pomagał, ale często także jego rodzinie.
+
+Latem 1942 roku Niemcy zaczęli wywozić mieszkańców getta do obozu zagłady w Treblince. Codziennie wywożono tysiące ludzi. Stało się jasne, że trzeba ratować przynajmniej dzieci. Pod koniec 1942 roku powstała Rada Pomocy Żydom, znana pod kryptonimem „Żegota”. Była to tajna organizacja, która działała w ramach Polskiego Państwa Podziemnego. Sendlerowa, o pseudonimie Jolanta, kierowała w niej referatem do spraw dzieci.
+
+Dzieci trzeba było najpierw wyprowadzić z getta, a potem bezpiecznie ukryć. Małe dzieci wynoszono w workach, w skrzynkach i w koszach. Wywożono je ambulansami i tramwajami. Starsze dzieci przechodziły piwnicami albo kanałami. Część z nich wyprowadzano przez budynek sądów przy ulicy Leszno, który miał wejścia od strony getta i od strony miasta. Niemowlętom podawano środki nasenne, żeby nie płakały w czasie ucieczki.
+
+Najtrudniejsze były rozmowy z rodzicami. Sendlerowa nie mogła obiecać, że dziecko przeżyje. Mogła tylko powiedzieć, że w getcie czeka je prawie pewna śmierć. Matki i ojcowie musieli zdecydować, czy oddać swoje dziecko obcej osobie. Po latach Irena wspominała, że płacz tych rodziców słyszała przez całe życie.
+
+Po drugiej stronie muru dzieci dostawały nowe imiona, nazwiska i fałszywe dokumenty. Uczyły się polskich modlitw i piosenek, żeby nikt nie odkrył, że są żydowskie. Trafiały do polskich rodzin, do sierocińców i do domów prowadzonych przez siostry zakonne. Sendlerowa chciała, żeby po wojnie mogły odzyskać prawdziwe imiona i odnaleźć bliskich. Dlatego zapisywała ich prawdziwe i nowe dane na cienkich karteczkach. Karteczki schowano w słoikach i zakopano pod jabłonią w ogrodzie jej współpracowniczki.
+
+Dwudziestego października 1943 roku do mieszkania Sendlerowej przyszło gestapo. Na stole leżały wtedy karteczki z danymi dzieci. Przyjaciółka, która była u niej tej nocy, schowała je pod ubraniem, a Niemcy ich nie znaleźli. Irenę zabrano na Pawiak, niemieckie więzienie w Warszawie. Podczas przesłuchań była torturowana, ale nie zdradziła nikogo. Skazano ją na śmierć. W drodze na egzekucję została jednak uwolniona – działacze „Żegoty” przekupili niemieckiego strażnika. Do końca wojny ukrywała się pod fałszywym nazwiskiem, a mimo to nadal pomagała ukrywanym dzieciom. W czasie powstania warszawskiego pracowała jako pielęgniarka.
+
+Według często podawanych szacunków Sendlerowa i jej współpracownicy uratowali około dwóch i pół tysiąca żydowskich dzieci. Ona zawsze podkreślała, że nie działała w pojedynkę. Pomagały jej dziesiątki ludzi, najczęściej kobiet, których nazwisk dziś prawie nikt nie pamięta. Po wojnie Sendlerowa odkopała słoiki i przekazała listy przedstawicielom społeczności żydowskiej. Niestety, rodzice większości uratowanych dzieci zginęli w czasie Holokaustu.
+
+Przez wiele lat o Sendlerowej mało kto słyszał. W 1965 roku izraelski instytut Jad Waszem przyznał jej tytuł Sprawiedliwej wśród Narodów Świata. Tym tytułem honoruje się ludzi, którzy z narażeniem życia ratowali Żydów w czasie Holokaustu. Mimo to w Polsce jej historię znało niewielu.
+
+Prawdziwa sława przyszła dopiero w 1999 roku, i to niespodziewanie. Kilka uczennic ze szkoły w małym miasteczku w amerykańskim stanie Kansas szukało tematu na szkolny projekt. Znalazły krótką wzmiankę o Polce, która uratowała tysiące dzieci. Myślały, że to pomyłka w druku, i zaczęły szukać dalej. Na podstawie jej historii przygotowały przedstawienie „Życie w słoiku”. Potem dowiedziały się, że Irena żyje, i przyjechały do Warszawy, żeby ją poznać. Ich przedstawienie obejrzały później tysiące widzów w wielu krajach.
+
+W 2003 roku Sendlerowa otrzymała Order Orła Białego, najwyższe polskie odznaczenie. W 2007 roku dostała też Order Uśmiechu, który przyznają dzieci. Zmarła 12 maja 2008 roku w Warszawie, w wieku dziewięćdziesięciu ośmiu lat, i została pochowana na Powązkach. Mówiła, że każde uratowane dziecko jest usprawiedliwieniem jej istnienia na tej ziemi, a nie powodem do chwały.
+
+Dziś imię Ireny Sendlerowej nosi wiele polskich szkół. W Warszawie, w miejscu dawnego więzienia, działa Muzeum Więzienia Pawiak. W Muzeum Historii Żydów Polskich POLIN, na terenie dawnego getta, można poznać losy jego mieszkańców i ludzi, którzy im pomagali. Historia Ireny Sendlerowej pokazuje, że nawet w najciemniejszych czasach zwykli ludzie mogą zrobić bardzo wiele.

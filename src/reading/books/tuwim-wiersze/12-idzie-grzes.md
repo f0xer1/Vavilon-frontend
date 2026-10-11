@@ -1,0 +1,30 @@
+# Idzie Grześ
+
+Idzie Grześ
+Przez wieś,
+Worek piasku niesie,
+A przez dziurkę
+Piasek ciurkiem
+Sypie się za Grzesiem.
+
+«Piasku mniej —
+Nosić lżej!»
+Cieszy się głuptasek.
+Do dom wrócił,
+Worek zrzucił,
+Ale gdzie ten piasek?
+
+Wraca Grześ
+Przez wieś,
+Zbiera piasku ziarnka.
+Pomaluśku,
+Powoluśku
+Zebrała się miarka.
+
+Idzie Grześ
+Przez wieś,
+Worek piasku niesie,
+A przez dziurkę
+Piasek ciurkiem
+Sypie się za Grzesiem…
+itd.

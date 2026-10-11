@@ -45,11 +45,18 @@ export async function loadUiLanguage(): Promise<UiLanguage> {
   return isUiLanguage(language) ? language : DEFAULT_UI_LANGUAGE;
 }
 
+export async function loadTranslateTo(): Promise<UiLanguage> {
+  const record = await loadSettingsRecord();
+  if (isUiLanguage(record?.translateTo)) return record.translateTo;
+  return isUiLanguage(record?.uiLanguage) ? record.uiLanguage : DEFAULT_UI_LANGUAGE;
+}
+
 export async function loadSpeakAnswers(): Promise<boolean> {
   return (await loadSettingsRecord())?.speakAnswers !== false;
 }
 
-type SettingsPatch = Partial<SrsSettings> & Pick<SettingsRecord, 'uiLanguage' | 'speakAnswers'>;
+type SettingsPatch = Partial<SrsSettings> &
+  Pick<SettingsRecord, 'uiLanguage' | 'speakAnswers' | 'translateTo'>;
 
 async function updateSettingsRecord(patch: SettingsPatch) {
   await writeLocally(async () => {
@@ -60,6 +67,7 @@ async function updateSettingsRecord(patch: SettingsPatch) {
       ...sanitizeSettings({ ...current, ...patch }),
       uiLanguage: patch.uiLanguage ?? current?.uiLanguage,
       speakAnswers: patch.speakAnswers ?? current?.speakAnswers,
+      translateTo: patch.translateTo ?? current?.translateTo,
       ...markChanged(),
     };
     await database.settings.put(record);
@@ -76,4 +84,8 @@ export async function saveUiLanguage(language: UiLanguage): Promise<void> {
 
 export async function saveSpeakAnswers(speakAnswers: boolean): Promise<void> {
   await updateSettingsRecord({ speakAnswers });
+}
+
+export async function saveTranslateTo(language: UiLanguage): Promise<void> {
+  await updateSettingsRecord({ translateTo: language });
 }

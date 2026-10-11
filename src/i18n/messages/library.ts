@@ -1,5 +1,6 @@
 const en = {
   title: 'Library',
+  tabs: { courses: 'Courses', books: 'Books' },
   courses: 'Courses',
   blocks: 'Blocks',
   blocksWithoutCourse: 'Blocks without a course',
@@ -14,6 +15,7 @@ const en = {
 
 const uk: typeof en = {
   title: 'Бібліотека',
+  tabs: { courses: 'Курси', books: 'Книжки' },
   courses: 'Курси',
   blocks: 'Блоки',
   blocksWithoutCourse: 'Блоки без курсу',
@@ -28,6 +30,7 @@ const uk: typeof en = {
 
 const pl: typeof en = {
   title: 'Biblioteka',
+  tabs: { courses: 'Kursy', books: 'Książki' },
   courses: 'Kursy',
   blocks: 'Bloki',
   blocksWithoutCourse: 'Bloki bez kursu',

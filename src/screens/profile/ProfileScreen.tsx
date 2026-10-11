@@ -2,6 +2,7 @@ import { Stack } from '@mantine/core';
 import { Page } from '../../components/page/Page';
 import { useMessages } from '../../i18n/context';
 import { BackupCard } from './BackupCard';
+import { BooksCard } from './BooksCard';
 import { LanguageCard } from './LanguageCard';
 import { SettingsCard } from './SettingsCard';
 import { SignOutButtons } from './SignOutButtons';
@@ -16,6 +17,7 @@ export function ProfileScreen() {
         <SyncCard />
         <LanguageCard />
         <SpeechCard />
+        <BooksCard />
         <SettingsCard />
         <BackupCard />
         <SignOutButtons />
