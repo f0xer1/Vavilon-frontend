@@ -1,14 +1,15 @@
-import { Button, Card, Stack, Text } from '@mantine/core';
-import { IconCheck, IconChevronRight } from '@tabler/icons-react';
+import { Button, Card, Progress, Stack, Text } from '@mantine/core';
+import { IconBookmark, IconCheck, IconChevronRight } from '@tabler/icons-react';
+import { useEffect } from 'react';
 import { Navigate, useNavigate, useParams } from 'react-router';
 import { ListGroup } from '../../components/list/ListGroup';
 import { ListRow } from '../../components/list/ListRow';
 import { Page } from '../../components/page/Page';
-import { useReadChapters } from '../../db/hooks';
+import { useReadChapters, useReadingPositions } from '../../db/hooks';
 import { useMessages } from '../../i18n/context';
-import { readingMinutes } from '../../reading/chapter';
+import { chapterLabel, readingMinutes } from '../../reading/chapter';
 import { findBook } from '../../reading/library';
-import { chapterPath, nextUnreadChapter, readChapterIds } from '../../reading/progress';
+import { bookPercent, chapterPath, readChapterIds, resumeChapter } from '../../reading/progress';
 import { BookSource } from './BookSource';
 import { bookDetails } from './bookDetails';
 
@@ -17,15 +18,23 @@ export function BookScreen() {
   const navigate = useNavigate();
   const book = findBook(useParams().bookId);
   const read = readChapterIds(useReadChapters(), book?.id ?? '');
+  const position = useReadingPositions()?.find((candidate) => candidate.bookId === book?.id);
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
+
   if (!book) return <Navigate to="/library/books" replace />;
 
-  const next = nextUnreadChapter(book, read);
-  const start = next ?? book.chapters[0];
-  const startLabel = !next
+  const resume = resumeChapter(book, read, position);
+  const start = resume ?? book.chapters[0];
+  const percent = bookPercent(book, read, position);
+  const startLabel = !resume
     ? t.reading.readAgain
-    : read.size === 0
+    : read.size === 0 && !position
       ? t.reading.start
-      : t.reading.continueWith(next.title);
+      : t.reading.continueReading;
+  const bookmarked = resume?.id === position?.chapterId ? position?.chapterId : undefined;
 
   return (
     <Page title={book.title} backTo="/library/books">
@@ -37,6 +46,14 @@ export function BookScreen() {
               {bookDetails(t, book, read.size)}
             </Text>
             <BookSource book={book} />
+            {percent > 0 && (
+              <Stack gap="xxs">
+                <Text size="sm" fw={600}>
+                  {t.reading.percentRead(percent)}
+                </Text>
+                <Progress value={percent} size="sm" />
+              </Stack>
+            )}
             {start && (
               <Button onClick={() => navigate(chapterPath(book.id, start.id))}>{startLabel}</Button>
             )}
@@ -46,7 +63,7 @@ export function BookScreen() {
           {book.chapters.map((chapter, index) => (
             <ListRow
               key={chapter.id}
-              title={`${index + 1}. ${chapter.title}`}
+              title={chapterLabel(chapter.title, index)}
               details={t.reading.minutes(readingMinutes(chapter.words))}
               aside={
                 read.has(chapter.id) ? (
@@ -54,6 +71,12 @@ export function BookScreen() {
                     size={18}
                     color="var(--mantine-color-green-filled)"
                     aria-label={t.reading.read}
+                  />
+                ) : chapter.id === bookmarked ? (
+                  <IconBookmark
+                    size={18}
+                    color="var(--mantine-primary-color-filled)"
+                    aria-label={t.reading.bookmark}
                   />
                 ) : (
                   <IconChevronRight size={18} color="var(--mantine-color-dimmed)" />

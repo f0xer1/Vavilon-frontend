@@ -13,7 +13,9 @@ import {
   type Course,
   type Item,
   isAlive,
+  isReadingPosition,
   type ReadChapter,
+  type ReadingPosition,
 } from './types';
 
 export function useSettings(): SrsSettings {
@@ -29,7 +31,17 @@ export function useTranslateTo(): UiLanguage | undefined {
 }
 
 export function useReadChapters(): ReadChapter[] | undefined {
-  return useLiveQuery(async () => (await database.reading.toArray()).filter(isAlive));
+  return useLiveQuery(async () =>
+    (await database.reading.toArray())
+      .filter(isAlive)
+      .filter((record): record is ReadChapter => !isReadingPosition(record)),
+  );
+}
+
+export function useReadingPositions(): ReadingPosition[] | undefined {
+  return useLiveQuery(async () =>
+    (await database.reading.toArray()).filter(isAlive).filter(isReadingPosition),
+  );
 }
 
 function useNow(): Date {

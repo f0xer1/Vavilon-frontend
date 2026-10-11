@@ -1,5 +1,5 @@
 import { Title } from '@mantine/core';
-import { type MouseEvent, useCallback, useMemo, useState } from 'react';
+import { type MouseEvent, type RefObject, useCallback, useMemo, useState } from 'react';
 import type { Chapter } from '../../reading/chapter';
 import { type Sentence, sentencesOf } from '../../reading/segment';
 import { Paragraph, type RenderActiveWord, type WordPosition } from './Paragraph';
@@ -38,7 +38,12 @@ function translatedIn(keys: ReadonlySet<string>, paragraph: number): readonly nu
 const isSameWord = (a: ActiveWord | null, b: ActiveWord) =>
   a?.paragraph === b.paragraph && a.sentence === b.sentence && a.start === b.start;
 
-export function ChapterText({ chapter }: { chapter: Chapter }) {
+interface ChapterTextProps {
+  chapter: Chapter;
+  articleRef: RefObject<HTMLElement | null>;
+}
+
+export function ChapterText({ chapter, articleRef }: ChapterTextProps) {
   const { book } = useReader();
   const blocks = useMemo(
     () =>
@@ -80,13 +85,13 @@ export function ChapterText({ chapter }: { chapter: Chapter }) {
   };
 
   return (
-    <article className={classes.article} lang={book.lang}>
+    <article ref={articleRef} className={classes.article} lang={book.lang}>
       <Title order={2} mb="md">
         {chapter.title}
       </Title>
       {blocks.map((block, index) =>
         block.kind === 'heading' ? (
-          <Title key={block.key} order={4} mt="lg" mb="xs">
+          <Title key={block.key} order={4} mt="lg" mb="xs" data-block={index}>
             {block.text}
           </Title>
         ) : (

@@ -3,16 +3,17 @@ import { IconChevronRight } from '@tabler/icons-react';
 import { useNavigate } from 'react-router';
 import { ListGroup } from '../../components/list/ListGroup';
 import { ListRow } from '../../components/list/ListRow';
-import { useReadChapters } from '../../db/hooks';
+import { useReadChapters, useReadingPositions } from '../../db/hooks';
 import { useMessages } from '../../i18n/context';
 import { BOOKS, firstLevelOf, LEVELS } from '../../reading/library';
-import { bookPath, readChapterIds } from '../../reading/progress';
+import { bookPath, bookPercent, readChapterIds } from '../../reading/progress';
 import { bookDetails } from './bookDetails';
 
 export function BookList() {
   const t = useMessages();
   const navigate = useNavigate();
   const read = useReadChapters();
+  const positions = useReadingPositions();
 
   if (BOOKS.length === 0) return <Text c="dimmed">{t.reading.noBooks}</Text>;
 
@@ -25,15 +26,24 @@ export function BookList() {
           <Stack key={level} gap="xs">
             <Title order={4}>{t.reading.levels[level]}</Title>
             <ListGroup>
-              {books.map((book) => (
-                <ListRow
-                  key={book.id}
-                  title={book.title}
-                  details={bookDetails(t, book, readChapterIds(read, book.id).size)}
-                  aside={<IconChevronRight size={18} color="var(--mantine-color-dimmed)" />}
-                  onClick={() => navigate(bookPath(book.id))}
-                />
-              ))}
+              {books.map((book) => {
+                const readIds = readChapterIds(read, book.id);
+                const position = positions?.find((candidate) => candidate.bookId === book.id);
+                return (
+                  <ListRow
+                    key={book.id}
+                    title={book.title}
+                    details={bookDetails(
+                      t,
+                      book,
+                      readIds.size,
+                      bookPercent(book, readIds, position),
+                    )}
+                    aside={<IconChevronRight size={18} color="var(--mantine-color-dimmed)" />}
+                    onClick={() => navigate(bookPath(book.id))}
+                  />
+                );
+              })}
             </ListGroup>
           </Stack>
         );
