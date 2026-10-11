@@ -3,7 +3,14 @@ import { newCourse } from './courses';
 import { database } from './database';
 import { newItem } from './items';
 import { getBlockProgress } from './progress';
-import { type Block, type Course, isAlive, type ReadChapter } from './types';
+import {
+  type Block,
+  type Course,
+  isAlive,
+  isReadingPosition,
+  type ReadChapter,
+  type ReadingPosition,
+} from './types';
 import { markChanged, writeLocally } from './write';
 
 export const readChapterId = (bookId: string, chapterId: string) => `${bookId}:${chapterId}`;
@@ -14,6 +21,36 @@ export async function markChapterRead(bookId: string, chapterId: string): Promis
     bookId,
     chapterId,
     readAt: Date.now(),
+    deletedAt: null,
+    ...markChanged(),
+  };
+  await writeLocally(() => database.reading.put(record));
+}
+
+export const readingPositionId = (bookId: string) => `position:${bookId}`;
+
+export interface PositionInput {
+  bookId: string;
+  chapterId: string;
+  paragraph: number;
+  wordsBefore: number;
+}
+
+export async function saveReadingPosition(input: PositionInput): Promise<void> {
+  const id = readingPositionId(input.bookId);
+  const current = await database.reading.get(id);
+  const unchanged =
+    current &&
+    isReadingPosition(current) &&
+    current.deletedAt === null &&
+    current.chapterId === input.chapterId &&
+    current.paragraph === input.paragraph;
+  if (unchanged) return;
+  const record: ReadingPosition = {
+    id,
+    kind: 'position',
+    ...input,
+    at: Date.now(),
     deletedAt: null,
     ...markChanged(),
   };

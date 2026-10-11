@@ -32,7 +32,7 @@ export const Paragraph = memo(function Paragraph({
   verse,
 }: ParagraphProps) {
   return (
-    <p className={classes.paragraph} data-verse={verse || undefined}>
+    <p className={classes.paragraph} data-block={index} data-verse={verse || undefined}>
       {sentences.map((sentence, sentenceIndex) => {
         const isTranslated = translated.includes(sentenceIndex);
         return (

@@ -6,7 +6,7 @@ import { exportBackup, importBackup } from './backup';
 import { database } from './database';
 import { clearLocalData } from './localData';
 import { recordCompletion } from './progress';
-import { addBookWord, markChapterRead } from './reading';
+import { addBookWord, markChapterRead, saveReadingPosition } from './reading';
 
 beforeEach(clearLocalData);
 
@@ -83,5 +83,18 @@ describe('read chapters', () => {
     const file = JSON.parse(JSON.stringify(await exportBackup()));
     delete file.reading;
     expect(await importBackup(file)).toEqual({ imported: 0, skipped: 0 });
+  });
+
+  it('keep one position per book and skip writes that change nothing', async () => {
+    const input = { bookId: 'legendy', chapterId: '02-smok', paragraph: 4, wordsBefore: 120 };
+    await saveReadingPosition(input);
+    await database.reading.update('position:legendy', { dirty: 0 });
+    await saveReadingPosition(input);
+    expect(await database.reading.get('position:legendy')).toMatchObject({ dirty: 0 });
+
+    await saveReadingPosition({ ...input, paragraph: 9, wordsBefore: 300 });
+    expect(await database.reading.toArray()).toMatchObject([
+      { id: 'position:legendy', kind: 'position', paragraph: 9, wordsBefore: 300, dirty: 1 },
+    ]);
   });
 });

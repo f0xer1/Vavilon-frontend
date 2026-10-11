@@ -1,9 +1,10 @@
 import { Card, Stack } from '@mantine/core';
-import { type ReactNode, Suspense, use, useEffect, useMemo } from 'react';
+import { type ReactNode, Suspense, use, useMemo, useRef } from 'react';
 import { Navigate, useParams } from 'react-router';
 import { Page } from '../../components/page/Page';
-import { useTranslateTo } from '../../db/hooks';
+import { useReadingPositions, useTranslateTo } from '../../db/hooks';
 import { UI_LOCALES, type UiLanguage } from '../../i18n/languages';
+import { wordsBeforeBlocks } from '../../reading/chapter';
 import {
   type Book,
   type ChapterInfo,
@@ -15,6 +16,7 @@ import { bookPath } from '../../reading/progress';
 import { ChapterEnd } from './ChapterEnd';
 import { ChapterText } from './ChapterText';
 import { ReaderContext } from './readerContext';
+import { useReadingPosition } from './useReadingPosition';
 
 export function ReaderScreen() {
   const { bookId, chapterId } = useParams();
@@ -40,17 +42,21 @@ interface ReaderProps {
 function Reader({ book, chapterId, next }: ReaderProps) {
   const chapter = use(loadChapter(book, chapterId));
   const target = useTranslateTo();
+  const positions = useReadingPositions();
+  const articleRef = useRef<HTMLElement>(null);
+  const wordsBefore = useMemo(() => wordsBeforeBlocks(chapter), [chapter]);
+  const position = positions?.find((candidate) => candidate.bookId === book.id);
+  const startAt =
+    !positions || !target ? undefined : position?.chapterId === chapterId ? position.paragraph : 0;
 
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, []);
+  useReadingPosition({ article: articleRef, bookId: book.id, chapterId, wordsBefore, startAt });
 
   if (!target) return null;
   return (
     <ReaderProvider book={book} target={target}>
       <Stack gap="lg">
         <Card padding="lg">
-          <ChapterText chapter={chapter} />
+          <ChapterText chapter={chapter} articleRef={articleRef} />
         </Card>
         <ChapterEnd chapter={chapter} next={next} />
       </Stack>

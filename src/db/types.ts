@@ -63,6 +63,20 @@ export interface ReadChapter extends SyncedRecord {
   readAt: number;
 }
 
+export interface ReadingPosition extends SyncedRecord {
+  kind: 'position';
+  bookId: string;
+  chapterId: string;
+  paragraph: number;
+  wordsBefore: number;
+  at: number;
+}
+
+export type ReadingRecord = ReadChapter | ReadingPosition;
+
+export const isReadingPosition = (record: ReadingRecord): record is ReadingPosition =>
+  'kind' in record && record.kind === 'position';
+
 export const SETTINGS_RECORD_ID = 'settings';
 
 export const COLLECTIONS = ['courses', 'blocks', 'items', 'events', 'settings', 'reading'] as const;

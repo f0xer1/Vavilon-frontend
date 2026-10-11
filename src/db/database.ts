@@ -5,7 +5,7 @@ import type {
   Collection,
   Course,
   Item,
-  ReadChapter,
+  ReadingRecord,
   SettingsRecord,
   SyncedRecord,
 } from './types';
@@ -27,7 +27,7 @@ class VavilonDatabase extends Dexie {
   items!: Table<Item, string>;
   events!: Table<BlockEvent, string>;
   settings!: Table<SettingsRecord, string>;
-  reading!: Table<ReadChapter, string>;
+  reading!: Table<ReadingRecord, string>;
   meta!: Table<MetaRow, string>;
   lookups!: Table<LookupRow, string>;
 

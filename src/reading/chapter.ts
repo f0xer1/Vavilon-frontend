@@ -40,6 +40,21 @@ export function wordCount(chapter: Chapter): number {
   return chapter.blocks.reduce((total, block) => total + block.text.split(/\s+/).length, 0);
 }
 
+export function wordsBeforeBlocks(chapter: Chapter): number[] {
+  let total = 0;
+  return chapter.blocks.map((block) => {
+    const before = total;
+    total += block.text.split(/\s+/).length;
+    return before;
+  });
+}
+
+const NUMBERED_TITLE = /^(\d+\.|rozdział|księga|część)(?=\s|$)/iu;
+
+export function chapterLabel(title: string, index: number): string {
+  return NUMBERED_TITLE.test(title) ? title : `${index + 1}. ${title}`;
+}
+
 export function readingMinutes(words: number): number {
   return Math.max(1, Math.round(words / WORDS_PER_MINUTE));
 }
