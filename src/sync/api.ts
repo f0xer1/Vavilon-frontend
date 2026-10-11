@@ -48,6 +48,27 @@ export interface SyncRequest {
   changes: SyncRecord[];
 }
 
+export const wordInfoSchema = z.object({
+  lemma: z.string(),
+  lemmaTranslation: z.string(),
+  inContext: z.string(),
+  grammar: z.string(),
+  phrase: z.string(),
+  phraseTranslation: z.string(),
+});
+
+export const sentenceInfoSchema = z.object({ translation: z.string() });
+
+export type WordInfo = z.infer<typeof wordInfoSchema>;
+export type SentenceInfo = z.infer<typeof sentenceInfoSchema>;
+
+export interface LookupRequest {
+  lang: string;
+  target: string;
+  sentence: string;
+  word: { text: string; start: number } | null;
+}
+
 const loginResponseSchema = z.object({ token: z.string().min(1), username: z.string() });
 
 const emptyResponseSchema = z.unknown();
@@ -105,4 +126,8 @@ export const api = {
     postJson('/api/auth/logout-all', { token }, emptyResponseSchema),
   sync: (token: string, body: SyncRequest) =>
     postJson('/api/sync', { token, body }, syncResponseSchema),
+  lookupWord: (token: string, body: LookupRequest) =>
+    postJson('/api/lookup', { token, body }, wordInfoSchema),
+  lookupSentence: (token: string, body: LookupRequest) =>
+    postJson('/api/lookup', { token, body }, sentenceInfoSchema),
 };

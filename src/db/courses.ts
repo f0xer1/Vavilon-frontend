@@ -3,8 +3,8 @@ import { database } from './database';
 import type { Course } from './types';
 import { cleanText, markChanged, markDeleted, newId, writeLocally } from './write';
 
-export async function createCourse(title: string): Promise<string> {
-  const course: Course = {
+export function newCourse(title: string): Course {
+  return {
     id: newId(),
     title: cleanText(title),
     remindOn: null,
@@ -12,6 +12,10 @@ export async function createCourse(title: string): Promise<string> {
     deletedAt: null,
     ...markChanged(),
   };
+}
+
+export async function createCourse(title: string): Promise<string> {
+  const course = newCourse(title);
   await writeLocally(() => database.courses.add(course));
   return course.id;
 }

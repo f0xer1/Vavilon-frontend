@@ -1,12 +1,20 @@
 import { useLiveQuery } from 'dexie-react-hooks';
 import { useEffect, useMemo, useState } from 'react';
+import type { UiLanguage } from '../i18n/languages';
 import { type Day, dayOf } from '../lib/day';
 import { type BlockInfo, buildBlockInfos, streaks } from '../lib/overview';
 import { DEFAULT_SETTINGS, type SrsSettings } from '../lib/srs';
 import { database } from './database';
 import { getMeta, type MetaKey, type MetaValues } from './meta';
-import { loadSettings, loadSpeakAnswers } from './settings';
-import { type Block, type BlockEvent, type Course, type Item, isAlive } from './types';
+import { loadSettings, loadSpeakAnswers, loadTranslateTo } from './settings';
+import {
+  type Block,
+  type BlockEvent,
+  type Course,
+  type Item,
+  isAlive,
+  type ReadChapter,
+} from './types';
 
 export function useSettings(): SrsSettings {
   return useLiveQuery(loadSettings, [], DEFAULT_SETTINGS);
@@ -14,6 +22,14 @@ export function useSettings(): SrsSettings {
 
 export function useSpeakAnswers(): boolean {
   return useLiveQuery(loadSpeakAnswers, [], true);
+}
+
+export function useTranslateTo(): UiLanguage | undefined {
+  return useLiveQuery(loadTranslateTo);
+}
+
+export function useReadChapters(): ReadChapter[] | undefined {
+  return useLiveQuery(async () => (await database.reading.toArray()).filter(isAlive));
 }
 
 function useNow(): Date {

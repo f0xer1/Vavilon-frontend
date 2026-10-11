@@ -16,6 +16,11 @@ export const UI_LANGUAGE_NAMES: Record<UiLanguage, string> = {
   pl: 'Polski',
 };
 
+export const UI_LANGUAGE_OPTIONS = UI_LANGUAGES.map((language) => ({
+  value: language,
+  label: UI_LANGUAGE_NAMES[language],
+}));
+
 export function isUiLanguage(value: unknown): value is UiLanguage {
   return UI_LANGUAGES.some((language) => language === value);
 }

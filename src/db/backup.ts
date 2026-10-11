@@ -23,6 +23,7 @@ const backupFileSchema = z.object({
   items: z.array(backupRecordSchema),
   events: z.array(backupRecordSchema),
   settings: z.array(backupRecordSchema),
+  reading: z.array(backupRecordSchema).default([]),
 });
 
 export type BackupFile = z.infer<typeof backupFileSchema>;
@@ -48,6 +49,7 @@ export async function exportBackup(): Promise<BackupFile> {
     items: withoutDirtyFlag(await database.items.toArray()),
     events: withoutDirtyFlag(await database.events.toArray()),
     settings: withoutDirtyFlag(await database.settings.toArray()),
+    reading: withoutDirtyFlag(await database.reading.toArray()),
   };
 }
 
