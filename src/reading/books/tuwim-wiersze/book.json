@@ -1,0 +1,87 @@
+{
+  "title": "Wiersze dla dzieci",
+  "lang": "pl-PL",
+  "level": "B1",
+  "order": 8,
+  "kind": "original",
+  "description": "Najbardziej znane wiersze Juliana Tuwima dla dzieci, które zna każdy Polak. Krótkie, rytmiczne i zabawne – idealne do czytania na głos.",
+  "author": "Julian Tuwim",
+  "verse": true,
+  "works": [
+    {
+      "title": "Lokomotywa",
+      "author": "Julian Tuwim",
+      "url": "https://wolnelektury.pl/katalog/lektura/tuwim-lokomotywa/"
+    },
+    {
+      "title": "Rzepka",
+      "author": "Julian Tuwim",
+      "url": "https://wolnelektury.pl/katalog/lektura/tuwim-rzepka/"
+    },
+    {
+      "title": "Ptasie radio",
+      "author": "Julian Tuwim",
+      "url": "https://wolnelektury.pl/katalog/lektura/tuwim-ptasie-radio/"
+    },
+    {
+      "title": "Okulary",
+      "author": "Julian Tuwim",
+      "url": "https://wolnelektury.pl/katalog/lektura/tuwim-okulary/"
+    },
+    {
+      "title": "Słoń Trąbalski",
+      "author": "Julian Tuwim",
+      "url": "https://wolnelektury.pl/katalog/lektura/tuwim-slon-trabalski/"
+    },
+    {
+      "title": "Zosia Samosia",
+      "author": "Julian Tuwim",
+      "url": "https://wolnelektury.pl/katalog/lektura/tuwim-zosia-samosia/"
+    },
+    {
+      "title": "Dyzio marzyciel",
+      "author": "Julian Tuwim",
+      "url": "https://wolnelektury.pl/katalog/lektura/tuwim-dyzio-marzyciel/"
+    },
+    {
+      "title": "Spóźniony słowik",
+      "author": "Julian Tuwim",
+      "url": "https://wolnelektury.pl/katalog/lektura/tuwim-spozniony-slowik/"
+    },
+    {
+      "title": "Abecadło",
+      "author": "Julian Tuwim",
+      "url": "https://wolnelektury.pl/katalog/lektura/tuwim-abecadlo/"
+    },
+    {
+      "title": "Warzywa",
+      "author": "Julian Tuwim",
+      "url": "https://wolnelektury.pl/katalog/lektura/tuwim-warzywa/"
+    },
+    {
+      "title": "Tańcowały dwa Michały",
+      "author": "Julian Tuwim",
+      "url": "https://wolnelektury.pl/katalog/lektura/tuwim-ptasie-plotki/"
+    },
+    {
+      "title": "Idzie Grześ",
+      "author": "Julian Tuwim",
+      "url": "https://wolnelektury.pl/katalog/lektura/tuwim-idzie-grzes/"
+    },
+    {
+      "title": "Skakanka",
+      "author": "Julian Tuwim",
+      "url": "https://wolnelektury.pl/katalog/lektura/tuwim-skakanka/"
+    },
+    {
+      "title": "Kotek",
+      "author": "Julian Tuwim",
+      "url": "https://wolnelektury.pl/katalog/lektura/tuwim-kotek/"
+    },
+    {
+      "title": "Pan Maluśkiewicz i wieloryb",
+      "author": "Julian Tuwim",
+      "url": "https://wolnelektury.pl/katalog/lektura/tuwim-pan-maluskiewicz-i-wieloryb/"
+    }
+  ]
+}

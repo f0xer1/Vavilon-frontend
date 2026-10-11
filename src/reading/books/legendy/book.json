@@ -2,6 +2,7 @@
   "title": "Legendy polskie",
   "lang": "pl-PL",
   "level": "A2",
-  "order": 1,
+  "order": 2,
+  "kind": "adapted",
   "description": "Osiem najbardziej znanych polskich legend opowiedzianych prostym językiem. Każda historia mówi też coś o dzisiejszej Polsce."
 }

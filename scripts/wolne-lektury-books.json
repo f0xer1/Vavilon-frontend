@@ -1,0 +1,123 @@
+[
+  {
+    "id": "tuwim-wiersze",
+    "title": "Wiersze dla dzieci",
+    "author": "Julian Tuwim",
+    "level": "B1",
+    "order": 8,
+    "verse": true,
+    "split": "whole",
+    "description": "Najbardziej znane wiersze Juliana Tuwima dla dzieci, które zna każdy Polak. Krótkie, rytmiczne i zabawne – idealne do czytania na głos.",
+    "works": [
+      "tuwim-lokomotywa",
+      "tuwim-rzepka",
+      "tuwim-ptasie-radio",
+      "tuwim-okulary",
+      "tuwim-slon-trabalski",
+      "tuwim-zosia-samosia",
+      "tuwim-dyzio-marzyciel",
+      "tuwim-spozniony-slowik",
+      "tuwim-abecadlo",
+      "tuwim-warzywa",
+      "tuwim-ptasie-plotki",
+      "tuwim-idzie-grzes",
+      "tuwim-skakanka",
+      "tuwim-kotek",
+      "tuwim-pan-maluskiewicz-i-wieloryb"
+    ]
+  },
+  {
+    "id": "nowele",
+    "title": "Nowele polskie",
+    "author": "Henryk Sienkiewicz, Bolesław Prus, Maria Konopnicka",
+    "year": "1879–1890",
+    "level": "B2",
+    "order": 9,
+    "split": "whole",
+    "description": "Sześć krótkich opowiadań ze szkolnego kanonu. Wzruszające historie o biedzie, tęsknocie i dobroci, opowiedziane XIX-wiecznym językiem.",
+    "works": ["janko-muzykant", "latarnik", "katarynka", "kamizelka", "antek", "nasza-szkapa"]
+  },
+  {
+    "id": "krol-macius-pierwszy",
+    "title": "Król Maciuś Pierwszy",
+    "author": "Janusz Korczak",
+    "year": "1923",
+    "level": "B2",
+    "order": 10,
+    "split": "parts",
+    "description": "Powieść o małym chłopcu, który zostaje królem i próbuje zmienić świat. Zabawna i mądra książka dla młodzieży i dorosłych.",
+    "works": ["krol-macius-pierwszy"]
+  },
+  {
+    "id": "szatan-z-siodmej-klasy",
+    "title": "Szatan z siódmej klasy",
+    "author": "Kornel Makuszyński",
+    "year": "1937",
+    "level": "B2",
+    "order": 11,
+    "split": "headings",
+    "description": "Kryminał z humorem: najsprytniejszy uczeń siódmej klasy rozwiązuje zagadkę ukrytego skarbu. Jedna z najpopularniejszych polskich lektur.",
+    "works": ["makuszynski-szatan-z-siodmej-klasy"]
+  },
+  {
+    "id": "w-pustyni-i-w-puszczy",
+    "title": "W pustyni i w puszczy",
+    "author": "Henryk Sienkiewicz",
+    "year": "1911",
+    "level": "B2–C1",
+    "order": 12,
+    "split": "headings",
+    "description": "Przygody Stasia i Nel porwanych w Afryce. Klasyczna powieść przygodowa, którą czyta każdy polski uczeń.",
+    "works": ["w-pustyni-i-w-puszczy"]
+  },
+  {
+    "id": "przedwiosnie",
+    "title": "Przedwiośnie",
+    "author": "Stefan Żeromski",
+    "year": "1924",
+    "level": "C1",
+    "order": 13,
+    "split": "parts",
+    "description": "Powieść o młodym Polaku, który po rewolucji w Rosji przyjeżdża do odrodzonej Polski. Ważny głos w sporze o to, jaka ma być Polska.",
+    "works": ["przedwiosnie"]
+  },
+  {
+    "id": "sklepy-cynamonowe",
+    "title": "Sklepy cynamonowe",
+    "author": "Bruno Schulz",
+    "year": "1934",
+    "level": "C2",
+    "order": 14,
+    "split": "whole",
+    "description": "Opowiadania o dzieciństwie w małym galicyjskim mieście, pisane niezwykle bogatym, poetyckim językiem. Wyzwanie nawet dla Polaków.",
+    "works": [
+      "sklepy-cynamonowe-sierpien",
+      "sklepy-cynamonowe-nawiedzenie",
+      "sklepy-cynamonowe-ptaki",
+      "sklepy-cynamonowe-manekiny",
+      "sklepy-cynamonowe-traktat-o-manekinach-albo-wtora-ksiega-rodzaju",
+      "sklepy-cynamonowe-traktat-o-manekinach-ciag-dalszy",
+      "sklepy-cynamonowe-traktat-o-manekinach-dokonczenie",
+      "sklepy-cynamonowe-nemrod",
+      "sklepy-cynamonowe-pan",
+      "sklepy-cynamonowe-pan-karol",
+      "sklepy-cynamonowe-sklepy-cynamonowe",
+      "sklepy-cynamonowe-ulica-krokodyli",
+      "sklepy-cynamonowe-karakony",
+      "sklepy-cynamonowe-wichura",
+      "sklepy-cynamonowe-noc-wielkiego-sezonu"
+    ]
+  },
+  {
+    "id": "pan-tadeusz",
+    "title": "Pan Tadeusz",
+    "author": "Adam Mickiewicz",
+    "year": "1834",
+    "level": "C2",
+    "order": 15,
+    "verse": true,
+    "split": "headings",
+    "description": "Polska epopeja narodowa wierszem: życie szlachty na Litwie w latach 1811–1812. Każdy Polak zna jej początek: „Litwo! Ojczyzno moja!”.",
+    "works": ["pan-tadeusz"]
+  }
+]

@@ -13,6 +13,15 @@ describe('segment', () => {
     expect(sentences.map((sentence) => sentence.text).join('')).toBe(paragraph);
   });
 
+  it('treats line breaks of verse as spaces when finding sentences', () => {
+    const sentences = sentencesOf(
+      'Stoi na stacji lokomotywa,\nCiężka, ogromna i pot z niej spływa.',
+      'pl-PL',
+    );
+    expect(sentences).toHaveLength(1);
+    expect(sentences[0]?.text).toContain('\n');
+  });
+
   it('marks words with their offset in the sentence', () => {
     const tokens = tokensOf('Król Krak, „dobry władca”.', 'pl-PL');
     const words = tokens.filter((token) => token.isWord);

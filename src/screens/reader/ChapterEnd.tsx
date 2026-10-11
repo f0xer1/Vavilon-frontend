@@ -5,10 +5,11 @@ import { useReadChapters } from '../../db/hooks';
 import { markChapterRead } from '../../db/reading';
 import { useMessages } from '../../i18n/context';
 import type { Chapter } from '../../reading/chapter';
+import type { ChapterInfo } from '../../reading/library';
 import { bookPath, chapterPath, readChapterIds } from '../../reading/progress';
 import { useReader } from './readerContext';
 
-export function ChapterEnd({ chapter, next }: { chapter: Chapter; next: Chapter | undefined }) {
+export function ChapterEnd({ chapter, next }: { chapter: Chapter; next: ChapterInfo | undefined }) {
   const t = useMessages();
   const navigate = useNavigate();
   const { book } = useReader();

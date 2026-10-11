@@ -57,8 +57,10 @@ export function chunksOf(tokens: Token[]): Token[][] {
 
 export function sentencesOf(paragraph: string, lang: string): Sentence[] {
   const segmenter = new Intl.Segmenter(lang, { granularity: 'sentence' });
-  return [...segmenter.segment(paragraph)].map(({ segment, index }) => {
-    const tokens = tokensOf(segment, lang);
-    return { text: segment, start: index, tokens, chunks: chunksOf(tokens) };
+  const sentences = [...segmenter.segment(paragraph.replaceAll('\n', ' '))];
+  return sentences.map(({ segment, index }) => {
+    const text = paragraph.slice(index, index + segment.length);
+    const tokens = tokensOf(text, lang);
+    return { text, start: index, tokens, chunks: chunksOf(tokens) };
   });
 }

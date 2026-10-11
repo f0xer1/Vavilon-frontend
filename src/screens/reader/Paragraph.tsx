@@ -19,6 +19,7 @@ interface ParagraphProps {
   translated: readonly number[];
   onWord: (event: MouseEvent<HTMLButtonElement>) => void;
   renderActive?: RenderActiveWord;
+  verse?: boolean;
 }
 
 export const Paragraph = memo(function Paragraph({
@@ -28,9 +29,10 @@ export const Paragraph = memo(function Paragraph({
   translated,
   onWord,
   renderActive,
+  verse,
 }: ParagraphProps) {
   return (
-    <p className={classes.paragraph}>
+    <p className={classes.paragraph} data-verse={verse || undefined}>
       {sentences.map((sentence, sentenceIndex) => {
         const isTranslated = translated.includes(sentenceIndex);
         return (
@@ -70,7 +72,9 @@ export const Paragraph = memo(function Paragraph({
                 ),
               )}
             </span>
-            {isTranslated && <SentenceTranslation sentence={sentence.text.trimEnd()} />}
+            {isTranslated && (
+              <SentenceTranslation sentence={sentence.text.replaceAll('\n', ' ').trimEnd()} />
+            )}
           </Fragment>
         );
       })}

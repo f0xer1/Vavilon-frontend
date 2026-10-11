@@ -2,6 +2,7 @@ import { Divider, Group, Loader, Stack, Text } from '@mantine/core';
 import { SpeakButton } from '../../components/speech/SpeakButton';
 import { useMessages } from '../../i18n/context';
 import { lookupKey, lookupWord } from '../../reading/lookup';
+import { contextAt } from '../../reading/pieces';
 import type { Token } from '../../reading/segment';
 import { useLookup } from '../../reading/useLookup';
 import type { WordInfo } from '../../sync/api';
@@ -13,7 +14,13 @@ const sameText = (a: string, b: string) => a.trim().toLowerCase() === b.trim().t
 export function WordDetails({ sentence, word }: { sentence: string; word: Token }) {
   const t = useMessages();
   const { book, lang, target } = useReader();
-  const request = { lang, target, sentence, word: { text: word.text, start: word.start } };
+  const piece = contextAt(sentence, word.start);
+  const request = {
+    lang,
+    target,
+    sentence: piece.text.trimEnd(),
+    word: { text: word.text, start: word.start - piece.start },
+  };
   const state = useLookup(lookupKey(request), () => lookupWord(request));
 
   return (

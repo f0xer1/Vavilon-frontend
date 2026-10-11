@@ -1,3 +1,4 @@
+import bookIndex from 'virtual:book-index';
 import { z } from 'zod';
 import { type Chapter, parseChapter } from './chapter';
 
@@ -8,61 +9,70 @@ export function lookupLanguageOf(locale: string): string | null {
   return LOOKUP_LANGUAGES.some((supported) => supported === language) ? language : null;
 }
 
-const BookMetaSchema = z.strictObject({
+export const LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'] as const;
+
+export type Level = (typeof LEVELS)[number];
+
+const LEVEL_PATTERN = /^(A1|A2|B1|B2|C1|C2)(–(A1|A2|B1|B2|C1|C2))?$/;
+
+const WorkSchema = z.strictObject({
   title: z.string().min(1),
-  lang: z.string().refine((locale) => lookupLanguageOf(locale) !== null),
-  level: z.string().min(1),
-  order: z.int(),
-  description: z.string().min(1),
+  author: z.string().min(1),
+  url: z.url(),
 });
+
+const BookMetaSchema = z
+  .strictObject({
+    title: z.string().min(1),
+    lang: z.string().refine((locale) => lookupLanguageOf(locale) !== null),
+    level: z.string().regex(LEVEL_PATTERN),
+    order: z.int(),
+    kind: z.enum(['adapted', 'original']),
+    description: z.string().min(1),
+    author: z.string().min(1).optional(),
+    year: z.string().min(4).optional(),
+    verse: z.boolean().optional(),
+    works: z.array(WorkSchema).optional(),
+  })
+  .refine((meta) => meta.kind === 'adapted' || (meta.works?.length ?? 0) > 0);
+
+export interface ChapterInfo {
+  id: string;
+  title: string;
+  words: number;
+}
 
 export interface Book extends z.infer<typeof BookMetaSchema> {
   id: string;
-  chapterIds: string[];
+  chapters: ChapterInfo[];
 }
 
-const metaFiles = import.meta.glob('./books/*/book.json', { eager: true, import: 'default' });
-const chapterFiles = import.meta.glob<string>('./books/*/*.md', {
-  query: '?raw',
-  import: 'default',
-});
-
-const bookIdOf = (path: string) => path.split('/')[2] ?? '';
-const chapterIdOf = (path: string) => (path.split('/')[3] ?? '').replace(/\.md$/, '');
-const chapterPath = (bookId: string, chapterId: string) => `./books/${bookId}/${chapterId}.md`;
-
-function chapterIdsOf(bookId: string): string[] {
-  return Object.keys(chapterFiles)
-    .filter((path) => bookIdOf(path) === bookId)
-    .map(chapterIdOf)
-    .sort();
-}
-
-export const BOOKS: Book[] = Object.entries(metaFiles)
-  .map(([path, meta]) => {
-    const id = bookIdOf(path);
-    return { id, ...BookMetaSchema.parse(meta), chapterIds: chapterIdsOf(id) };
-  })
-  .filter((book) => book.chapterIds.length > 0)
+export const BOOKS: Book[] = bookIndex
+  .map(({ id, meta, chapters }) => ({ id, ...BookMetaSchema.parse(meta), chapters }))
+  .filter((book) => book.chapters.length > 0)
   .sort((a, b) => a.order - b.order);
 
 export function findBook(id: string | undefined): Book | undefined {
   return BOOKS.find((book) => book.id === id);
 }
 
-const loadedBooks = new Map<string, Promise<Chapter[]>>();
+export const firstLevelOf = (book: Book) => book.level.slice(0, 2) as Level;
 
-async function readChapters(book: Book): Promise<Chapter[]> {
-  return Promise.all(
-    book.chapterIds.map(async (chapterId) => {
-      const load = chapterFiles[chapterPath(book.id, chapterId)];
-      return parseChapter(chapterId, load ? await load() : '');
-    }),
-  );
+const chapterFiles = import.meta.glob<string>('./books/*/*.md', {
+  query: '?raw',
+  import: 'default',
+});
+
+const loadedChapters = new Map<string, Promise<Chapter>>();
+
+async function readChapter(book: Book, chapterId: string): Promise<Chapter> {
+  const load = chapterFiles[`./books/${book.id}/${chapterId}.md`];
+  return parseChapter(chapterId, load ? await load() : '', { verse: book.verse === true });
 }
 
-export function loadChapters(book: Book): Promise<Chapter[]> {
-  const loaded = loadedBooks.get(book.id) ?? readChapters(book);
-  loadedBooks.set(book.id, loaded);
+export function loadChapter(book: Book, chapterId: string): Promise<Chapter> {
+  const key = `${book.id}/${chapterId}`;
+  const loaded = loadedChapters.get(key) ?? readChapter(book, chapterId);
+  loadedChapters.set(key, loaded);
   return loaded;
 }

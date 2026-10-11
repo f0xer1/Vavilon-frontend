@@ -43,6 +43,7 @@ src/
   reading/              books: loading, chapter parsing, sentence and word splitting, word lookup with a local cache
     books/<book>/       a book: book.json and one Markdown file per chapter
 test/                   repository checks: no key-like strings or .env files in git
+scripts/                book import from Wolne Lektury
 ```
 
 ## How it works
@@ -54,20 +55,39 @@ test/                   repository checks: no key-like strings or .env files in 
 
 ## Books
 
-Library → Books holds short books that ship with the app (the same for everyone; nobody uploads books). A book is a folder in `src/reading/books/`:
+Library → Books holds books that ship with the app — the same for everyone; nobody uploads books. They form a path from A1 to native level and are grouped by level:
+
+| Level | Book | Kind |
+|---|---|---|
+| A1 | Nowy dom | adapted |
+| A2 | Legendy polskie | adapted |
+| A2–B1 | Polskie święta i tradycje | adapted |
+| B1 | Symbole i geografia Polski · Krótka historia Polski · Wielcy Polacy | adapted |
+| B1–B2 | Jak działa Polska | adapted |
+| B1 | Julian Tuwim — Wiersze dla dzieci | original |
+| B2 | Nowele polskie (Sienkiewicz, Prus, Konopnicka) · Janusz Korczak — Król Maciuś Pierwszy · Kornel Makuszyński — Szatan z siódmej klasy | original |
+| B2–C1 | Henryk Sienkiewicz — W pustyni i w puszczy | original |
+| C1 | Stefan Żeromski — Przedwiośnie | original |
+| C2 | Bruno Schulz — Sklepy cynamonowe · Adam Mickiewicz — Pan Tadeusz | original |
+
+- **Adapted** books are written for Vavilon with AI and graded for their level: real topics (everyday life, legends, holidays, symbols, history, the state, famous Poles — what the Karta Polaka interview asks about), simplified language; the app says so on the book page.
+- **Original** books are unabridged public-domain texts from [Wolne Lektury](https://wolnelektury.pl). The book page shows "Książka pochodzi z serwisu Wolne Lektury", the license and a link to every work, as their rules require.
+
+A book is a folder in `src/reading/books/`:
 
 ```
 src/reading/books/legendy/
-  book.json                 { "title", "lang": "pl-PL", "level": "A2", "order": 1, "description" }
+  book.json                 { title, lang, level, order, kind, description, author?, year?, verse?, works? }
   01-lech-czech-i-rus.md    # Title, then paragraphs separated by blank lines (## for a subheading)
   02-smok-wawelski.md
 ```
 
-- Chapters are ordered by file name and loaded lazily; the service worker precaches them, so reading works offline.
-- Text is split into sentences and words with `Intl.Segmenter`. Tapping a word shows a tooltip from `POST /api/lookup`: dictionary form, meaning, meaning in this sentence, grammar and a fixed expression if the word is part of one; the sentence can be translated under itself. Answers are cached on the device, so a second tap works offline. The language of the answers is set in Profile → Books for every book.
+- `npm run books:import [-- <id>…]` (re)imports the originals listed in `scripts/wolne-lektury-books.json`: it downloads the plain text through the Wolne Lektury API, drops the header and the license footer, and splits it into chapters (`whole` = one chapter per work, `headings` = at "Rozdział …", "Księga …", "1. …", `parts` = at runs of blank lines). `verse: true` keeps line breaks.
+- At build time a Vite plugin (`virtual:book-index`) reads every `book.json` and chapter title and word count, so lists never load book text. Each chapter is its own chunk in `assets/books/`, loaded when it is opened and then cached by the service worker (not precached — the books are several megabytes).
+- Text is split into sentences and words with `Intl.Segmenter`. Tapping a word shows a tooltip from `POST /api/lookup`: dictionary form, meaning, meaning in this sentence, grammar and a fixed expression if the word is part of one; the sentence can be translated under itself. A sentence longer than 600 characters is cut at clause breaks: a word is looked up with as much of its sentence around it as fits, a sentence is translated piece by piece. Answers are cached on the device, so a second tap works offline. The language of the answers is set in Profile → Books for every book.
 - "+" adds a card (dictionary form → meaning) to a course named after the book, into its newest block that is not being learned yet ("Words 1", then "Words 2" once that one is in reviews), so adding a word never resets a block's progress. A word the course already has is not added twice.
 - Read chapters are a synced collection (`reading`), one record per chapter.
-- `src/reading/books.test.ts` checks every book: file names, a title per chapter, no Markdown beyond headings, and every sentence short enough for a lookup.
+- `src/reading/books.test.ts` checks every book: file names, titles matching the index, sources of originals, no Markdown beyond headings, and every word and sentence piece fitting into a lookup.
 
 ## Deploy (Vercel)
 

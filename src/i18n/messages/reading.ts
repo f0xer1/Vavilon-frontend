@@ -2,6 +2,20 @@ import { countOf } from '../plural';
 
 const en = {
   noBooks: 'No books yet',
+  levels: {
+    A1: 'A1 · Beginner',
+    A2: 'A2 · Elementary',
+    B1: 'B1 · Intermediate',
+    B2: 'B2 · Upper intermediate',
+    C1: 'C1 · Advanced',
+    C2: 'C2 · Native-like',
+  },
+  adapted: 'Adapted',
+  adaptedNote:
+    'Written for Vavilon with AI and graded for this level. Real topics, simplified language.',
+  original: 'Original',
+  originalNote: 'The original text, unabridged and unsimplified.',
+  publicDomain: 'Public domain',
   chapters: (count: number) => countOf('en', count, { one: 'chapter', other: 'chapters' }),
   readOf: (read: number, total: number) => `${read} of ${total} read`,
   minutes: (count: number) => `~${count} min`,
@@ -35,6 +49,20 @@ const en = {
 
 const uk: typeof en = {
   noBooks: 'Книжок поки немає',
+  levels: {
+    A1: 'A1 · Початковий',
+    A2: 'A2 · Елементарний',
+    B1: 'B1 · Середній',
+    B2: 'B2 · Вище середнього',
+    C1: 'C1 · Просунутий',
+    C2: 'C2 · Як носій',
+  },
+  adapted: 'Адаптовано',
+  adaptedNote:
+    'Написано для Vavilon за допомогою ШІ й адаптовано під цей рівень. Справжні теми, спрощена мова.',
+  original: 'Оригінал',
+  originalNote: 'Оригінальний текст, без скорочень і спрощень.',
+  publicDomain: 'Суспільне надбання',
   chapters: (count: number) =>
     countOf('uk', count, { one: 'розділ', few: 'розділи', many: 'розділів', other: 'розділу' }),
   readOf: (read: number, total: number) => `прочитано ${read} з ${total}`,
@@ -69,6 +97,20 @@ const uk: typeof en = {
 
 const pl: typeof en = {
   noBooks: 'Na razie nie ma książek',
+  levels: {
+    A1: 'A1 · Początkujący',
+    A2: 'A2 · Podstawowy',
+    B1: 'B1 · Średnio zaawansowany',
+    B2: 'B2 · Wyższy średnio zaawansowany',
+    C1: 'C1 · Zaawansowany',
+    C2: 'C2 · Biegły',
+  },
+  adapted: 'Adaptacja',
+  adaptedNote:
+    'Napisane dla Vavilon z pomocą AI i dostosowane do tego poziomu. Prawdziwe tematy, uproszczony język.',
+  original: 'Oryginał',
+  originalNote: 'Oryginalny tekst, bez skrótów i uproszczeń.',
+  publicDomain: 'Domena publiczna',
   chapters: (count: number) =>
     countOf('pl', count, {
       one: 'rozdział',

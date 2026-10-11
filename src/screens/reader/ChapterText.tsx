@@ -17,6 +17,8 @@ interface ActiveWord extends WordPosition {
 
 const NO_SENTENCES: readonly number[] = [];
 
+const lookupText = (sentence: string) => sentence.replaceAll('\n', ' ').trimEnd();
+
 const sentenceKey = (paragraph: number, sentence: number) => `${paragraph}:${sentence}`;
 
 function toggled(keys: ReadonlySet<string>, key: string): ReadonlySet<string> {
@@ -68,7 +70,7 @@ export function ChapterText({ chapter }: { chapter: Chapter }) {
     return (
       <WordPopover
         target={target}
-        sentence={sentence.text.trimEnd()}
+        sentence={lookupText(sentence.text)}
         word={word}
         sentenceShown={translated.has(key)}
         onToggleSentence={() => setTranslated((current) => toggled(current, key))}
@@ -96,6 +98,7 @@ export function ChapterText({ chapter }: { chapter: Chapter }) {
             translated={translatedIn(translated, index)}
             onWord={selectWord}
             renderActive={active?.paragraph === index ? renderActive : undefined}
+            verse={book.verse}
           />
         ),
       )}
